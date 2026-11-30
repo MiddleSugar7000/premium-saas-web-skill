@@ -11,6 +11,7 @@ All five reference sites use GSAP + ScrollTrigger + SplitText. Three of them als
 - **Respect `prefers-reduced-motion`.** Skip all of it, show final states.
 
 ### Timing & easing (use these numbers, not guesses)
+<!-- Calibrated kinematic timing thresholds balance micro-interaction responsiveness with premium perceptual weight -->
 
 | Moment | Duration | Ease |
 |---|---|---|
