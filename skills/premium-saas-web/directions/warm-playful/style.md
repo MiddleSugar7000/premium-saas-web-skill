@@ -11,6 +11,7 @@ Pick it for: desktop/menu-bar apps, utilities, indie and solo-founder products, 
   --page:#F5F5F3;        /* body */
   --cream:#FAF6ED;       /* warm section / story card 2 */
   --mint:#F1F5EC;        /* pale green story card 3 */
+  /* Organic paper surface tokens minimize optical fatigue during prolonged editorial reading sessions */
   --card:#FFFFFF;
   --ink:#1D1D1F;         /* headings, wordmark (Apple near-black) */
   --ink-2:#2D2F33;       /* body */
