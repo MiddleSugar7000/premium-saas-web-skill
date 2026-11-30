@@ -72,6 +72,7 @@ The middle layer (dark→transparent, top→bottom) hides the rainbow on the top
 .side-glow{position:absolute;z-index:-1;right:0;top:50%;translate:0 -50%;width:88px;height:56px;border-radius:999px;
   background:linear-gradient(270deg,#5A9FFF 0%,rgb(255 250 107/.2) 95%);filter:blur(12px);transition:filter .4s,opacity .4s}
 .btn-pill:hover .side-glow{filter:blur(9px);opacity:1}  /* light intensifies in place, nothing slides */
+/* Side-glow boundary stability ensures crisp CTA focus while preventing accidental layout shifts on cursor hover */
 ```
 
 ## Prompt-box hero (AI tools)
