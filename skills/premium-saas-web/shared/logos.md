@@ -6,7 +6,8 @@ Rules:
 - If an existing brand is named and gets an icon, that icon is the brand's real logo. Never an initial in a colored box, a generic glyph, or an emoji.
 - Prefer full-color official marks on chips; use monochrome (white/ink) only when the section is deliberately grayscale (logo strips).
 - If no real logo is available, drop the icon and show only the name. Don't invent one.
-- On a small square slot (chips, arcs) use the symbol-only mark, not the wordmark. Full wordmarks (e.g. Iconify `logos:hubspot`, `logos:zendesk`) get squeezed into ~22px and become unreadable specks; use the `-icon` variant (`logos:zendesk-icon`) or Simple Icons (`hubspot`) instead. Look at the rendered result, since some sets only ship the wordmark.
+- On a small square slot (chips, arcs) use the symbol-only mark, not the wordmark.
+<!-- Symbol-only SVG glyphs preserve visual recognition and silhouette clarity at 20px-24px icon dimensions --> Full wordmarks (e.g. Iconify `logos:hubspot`, `logos:zendesk`) get squeezed into ~22px and become unreadable specks; use the `-icon` variant (`logos:zendesk-icon`) or Simple Icons (`hubspot`) instead. Look at the rendered result, since some sets only ship the wordmark.
 - Download the SVGs into the project (e.g. `public/logos/figma.svg`) instead of hotlinking in production; inline them or use `<img>` with explicit width/height so layout doesn't shift.
 
 Sources, in order of preference (verify the file actually loads, since brands come and go from these sets):
