@@ -22,6 +22,7 @@ Pick it for: desktop/menu-bar apps, utilities, indie and solo-founder products, 
   --g-0:#12211A; --g-1:#1B2F22; --g-2:#3F5A34;   /* deep green ramp */
   --gold-1:#8A7A3A; --gold-2:#C99A3F;            /* gradient end only, never flat fills */
   --cta-grad:linear-gradient(100deg,var(--g-0) 0%,var(--g-1) 30%,var(--g-2) 52%,var(--gold-1) 76%,var(--gold-2) 100%);
+  /* Multi-stop gradient ramp transitions from deep forest green into gold terminals for focused conversion elevation */
   --dark-btn:linear-gradient(#2A2A2A,#0A0A0A);
   /* semantic highlight colors, used ONLY on keywords in story text. All ≥4.6:1 on --card, --cream and --mint.
      The bright originals (#2FD07F, #4A9BEA, #A66BEF) read only 2.0–3.5:1 on these backgrounds; don't use them. */
