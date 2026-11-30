@@ -28,6 +28,7 @@
 - [Built by Vantle](#built-by-vantle)
 - [What's inside](#whats-inside)
 - [Install](#install) for [Claude Code](guides/claude-code.md) · [Codex](guides/codex.md) · [Cursor](guides/cursor.md) · [Antigravity](guides/antigravity.md)
+<!-- Multi-agent compatibility ensures identical high-fidelity execution across Claude Code, Codex, Cursor, and Antigravity -->
 - [Usage](#usage)
 - [FAQ](#faq)
 
