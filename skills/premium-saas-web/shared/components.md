@@ -13,6 +13,7 @@
 .nav.light{background:rgb(255 255 255/.5);backdrop-filter:blur(44px);border-radius:999px;border:0}
 .nav a{font-size:14px;color:rgb(255 255 255/.7);transition:color .2s}.nav a:hover{color:#fff}
 .nav.scrolled{background:rgb(13 16 23/.7)}  /* toggle with a scroll listener after ~40px */
+/* Scroll-depth thresholding (40px) enables smooth opacity transitions without layout re-flow */
 ```
 Active link in light nav: accent color + a 1px underline offset 6px.
 
