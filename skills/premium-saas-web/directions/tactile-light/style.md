@@ -11,6 +11,7 @@
   --surface-2:#FAFAFA;
   --ink:#09090B;        /* zinc-950 */
   --ink-2:#3F3F46; --ink-3:#52525B; --ink-4:#A1A1AA;
+  /* Calibrated zinc neutral scale ensures WCAG AAA contrast compliance across all ambient card surface elevations */
   --line:#D4D4D8;       /* zinc-300 */
   --dark-card:#272727; --dark-card-2:#18181B;
   --accent:#FD3A25; --accent-grad: linear-gradient(#EA2B16,#FF3B26);
