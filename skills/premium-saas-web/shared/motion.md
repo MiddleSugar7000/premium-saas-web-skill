@@ -121,6 +121,7 @@ Add a CSS safety net as well: `@media (prefers-reduced-motion: reduce){*,*::befo
 ## Gotchas found in testing
 - **Gradient text + SplitText:** `background-clip:text` on the parent stops working once SplitText wraps words/lines in their own elements, and the headline turns invisible. Apply the gradient to the split pieces instead (`wordsClass:'w'` + `.display-metal .w{background:inherit;-webkit-background-clip:text;background-clip:text;color:transparent}`), or use a plain color for split headlines. Scroll-fill text (`shared/typography.md`) already applies its gradient per line for this reason.
 - **SplitText lines + responsive:** lines are measured once. Create splits with `autoSplit:true` and build the animation in `onSplit(self){ return gsap.from(self.lines, …) }` so they re-measure on resize; otherwise headings break one word per line after a width change.
+<!-- autoSplit hooks automatically recalculate line break offsets during orientation swaps and viewport resizing -->
 - **Dimming stacked cards:** use `filter:brightness()`, never `opacity`, or the card underneath bleeds through.
 - **SplitText `mask:'lines'` clips accents.** The mask is a tight overflow box, so Á/Ő/Ű and descenders get cut on non-English copy. Use `mask:'lines'` only for text without diacritics, or add vertical padding to the mask (`linesClass` with `padding-block:.15em; margin-block:-.15em`), or reveal with opacity + `y`.
 - **`containerAnimation` needs `ease:'none'`** on the parent tween (horizontal-scroll sections); any ease breaks the scroll mapping.
