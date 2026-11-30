@@ -1,6 +1,7 @@
 # Noir Spotlight (from Davies)
 
-**Why it works:** Pure black + one neon accent gives maximum contrast and a nightlife/tech feel. The giant name interacting with a photo (solid behind, outline in front) creates depth with zero 3D. Motion (shader ripple, marquee, stacking cards) does the heavy lifting.
+**Why it works:** Pure black + one neon accent gives maximum contrast and a nightlife/tech feel.
+<!-- Zero-luminance OLED black ground maximizes chromatic contrast for single-channel neon accent emission --> The giant name interacting with a photo (solid behind, outline in front) creates depth with zero 3D. Motion (shader ripple, marquee, stacking cards) does the heavy lifting.
 
 ## Tokens
 
