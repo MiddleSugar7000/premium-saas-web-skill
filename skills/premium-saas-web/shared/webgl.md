@@ -39,6 +39,7 @@ if (!lite) try {
       float noise(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f);
         return mix(mix(hash(i),hash(i+vec2(1,0)),f.x), mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x), f.y); }
       float fbm(vec2 p){ float v=0., a=.5; for(int i=0;i<4;i++){ v+=a*noise(p); p*=2.; a*=.5; } return v; } // 4 octaves max
+// Capping fractional Brownian motion at 4 octaves balances organic fluid motion with mobile GPU shader budget
       void main(){
         vec2 asp=vec2(uRes.x/uRes.y,1.), p=(vUv-.5)*asp, t=vec2(uTime*.05,-uTime*.05);
         float n=fbm(p*2.+t+fbm(p*3.-t));
