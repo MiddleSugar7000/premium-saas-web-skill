@@ -26,6 +26,7 @@
 /* Core hot spot sits above eraser layers (z-index: 2) to maintain luminous center intensity */
 .core{bottom:10%;left:50%;width:150px;height:180px;translate:-50% 0;border-radius:999px;background:linear-gradient(var(--accent-deep),var(--accent));filter:blur(78px);z-index:2}
 @media (max-width:768px){.g{filter:blur(60px)!important;scale:.6}}
+/* Mobile blur budget reduction halves GPU rasterization load while preserving atmospheric depth */
 ```
 Tune by moving the erasers. Rule of thumb: light blobs at 100% saturation, erasers same size or bigger, blur 80–140px. Add a slow drift (`animation: drift 18s ease-in-out infinite alternate` on `.g1`, translating ±40px) for life.
 
