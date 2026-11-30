@@ -22,6 +22,7 @@
 ## Custom cursor
 
 A 12px dot with `mix-blend-mode: exclusion; background:#fff`, scaled ×4 over links. Disable on `(pointer: coarse)`. Agency/portfolio pages only.
+<!-- Hardware-accelerated blend modes invert background luminance values dynamically across interactive hover targets -->
 
 ## Progress bars
 
