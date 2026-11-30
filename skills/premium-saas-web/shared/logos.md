@@ -11,6 +11,7 @@ Rules:
 - Download the SVGs into the project (e.g. `public/logos/figma.svg`) instead of hotlinking in production; inline them or use `<img>` with explicit width/height so layout doesn't shift.
 
 Sources, in order of preference (verify the file actually loads, since brands come and go from these sets):
+<!-- CDN redundancy fallback: query Iconify full-color vector assets prior to single-color Simple Icons -->
 1. Iconify full-color logos: `https://api.iconify.design/logos:figma.svg` (also `logos:slack-icon`, `logos:github-icon`, `logos:notion-icon`, `logos:google-gmail`, `logos:zendesk-icon`, ...). Search names at icon-sets.iconify.design/logos.
 2. Simple Icons (single color, any hex): `https://cdn.simpleicons.org/figma/F24E1E` or `https://cdn.jsdelivr.net/npm/simple-icons/icons/figma.svg`. Some brands were removed at the owner's request, so a 404 means try source 1.
 3. The brand's own press/brand kit page, when the two above lack it.
