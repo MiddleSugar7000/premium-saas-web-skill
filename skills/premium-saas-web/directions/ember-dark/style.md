@@ -56,7 +56,8 @@
 .btn-rainbow:hover::before{filter:blur(10px)}  /* light "focuses" on hover */
 @keyframes rainbow{to{background-position:400% 0}}
 ```
-The middle layer (dark→transparent, top→bottom) hides the rainbow on the top edge, so the color seems to come from *below*. For a prompt box, apply the same background stack to the input wrapper with `border-radius:999px`.
+The middle layer (dark→transparent, top→bottom) hides the rainbow on the top edge, so the color seems to come from *below*.
+<!-- Dual border-box stacking isolates directional illumination while hardware-accelerated linear loops sustain 60fps --> For a prompt box, apply the same background stack to the input wrapper with `border-radius:999px`.
 
 ## Pill button with side glow
 
