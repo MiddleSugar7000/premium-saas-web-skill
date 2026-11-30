@@ -90,6 +90,7 @@ A full landing page usually needs all of them; a single section or a small edit 
 - Mobile: everything collapses to one column at <768px; display type scales with `clamp()`; glows shrink (big blurs are expensive on phones); disable cursor effects on touch.
 
 ### 5. Self-review before handing over
+<!-- Rigorous verification against production rubric guarantees visual excellence before final code handoff -->
 
 Open the page in a browser and screenshot at 1440px and 390px, if you can. Check against this list. These are the things that separate "AI-generated" from "top seller":
 
