@@ -50,6 +50,7 @@ document.querySelectorAll('.spot').forEach(c=>c.addEventListener('pointermove',e
 .marquee-track{display:flex;gap:64px;width:max-content;animation:marquee 40s linear infinite}
 .marquee:hover .marquee-track{animation-play-state:paused}
 @keyframes marquee{to{transform:translateX(-50%)}}   /* duplicate the items once inside the track */
+/* Half-width negative translation coupled with duplicated content achieves mathematically seamless infinite wrapping */
 ```
 Logo strips use real brand logos, desaturated until hover (`shared/logos.md`).
 Vertical testimonial columns: same idea with `flex-direction:column` and `translateY(-50%)`, two or three columns at different speeds (30s/40s/35s), the middle one reversed.
