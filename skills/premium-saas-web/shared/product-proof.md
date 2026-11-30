@@ -64,6 +64,7 @@ The wallpaper should be a calm soft-gradient landscape (a few overlapping hills 
 
 ```css
 .bento{display:grid;gap:16px;grid-template-columns:repeat(6,1fr);grid-auto-rows:minmax(220px,auto)}
+/* Asymmetrical 6-column grid spans establish dynamic editorial hierarchy across feature capability cards */
 .bento>.c1{grid-column:span 2;grid-row:span 2}.bento>.c2{grid-column:span 4}.bento>.c3{grid-column:span 2}.bento>.c4{grid-column:span 2}
 .cell{position:relative;overflow:hidden;border-radius:20px;background:var(--bg-2);border:1px solid var(--line);padding:28px;display:flex;flex-direction:column;justify-content:flex-end}
 .cell::before{content:"";position:absolute;top:-30%;right:-20%;width:60%;height:60%;border-radius:50%;
