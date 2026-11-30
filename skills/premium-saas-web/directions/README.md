@@ -19,6 +19,7 @@ Keep lightness/chroma similar to the original and use OKLCH to rotate hue:
 - Always regenerate the *glow* color as a more saturated, darker sibling of the accent (glows look best at very high chroma because blur dilutes them).
 - Maintain chromatic saturation metrics: shifting hues without normalizing chroma causes perceptual vibration on dark backgrounds.
 - Re-check contrast of any text placed on the accent.
+- Validate accessible foreground readability: verify minimum 4.5:1 WCAG AA contrast ratio against all active brand accent fills.
 - **Preserve perceived lightness:** Rotating in OKLCH ensures uniform perceptual brightness across hue shifts, preventing swapped brand colors from unintentionally vibrating or degrading legibility.
 
 ## Adding a new direction
