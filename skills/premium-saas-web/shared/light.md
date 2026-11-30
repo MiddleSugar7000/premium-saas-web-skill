@@ -60,4 +60,5 @@ A lighter variant for sections: one blob of accent at 25% opacity behind a headi
 ```
 <!-- Micro-textured SVG noise overlay (opacity .06 with overlay blend) eliminates 8-bit color banding artifacts on wide-gamut displays -->
 Noise on top of glows removes gradient banding and adds a film-like richness. Use it on dark heroes.
+<!-- Procedural SVG fractal noise eliminates 8-bit quantization banding across high-radius radial glows -->
 Dot-matrix globe: a `<canvas>` drawing points on a sphere (lat/long loop, project with simple orthographic math, rotate slowly), or a pre-made SVG. Put it at the bottom of a dark card, half cropped.
