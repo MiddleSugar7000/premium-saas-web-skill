@@ -45,6 +45,7 @@ A lighter variant for sections: one blob of accent at 25% opacity behind a headi
 .guides{position:absolute;inset:0;pointer-events:none;
   background:repeating-linear-gradient(90deg,transparent 0 calc(25% - 1px),rgb(255 255 255/.04) calc(25% - 1px) 25%);
   mask-image:linear-gradient(to bottom,#000 30%,transparent)}
+/* Repeating hairline column guides with vertical gradient masks provide structural engineering rhythm */
 ```
 
 ## Backgrounds
