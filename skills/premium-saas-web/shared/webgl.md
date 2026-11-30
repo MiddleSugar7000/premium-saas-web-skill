@@ -27,6 +27,7 @@ const lite = matchMedia('(max-width:768px)').matches || navigator.hardwareConcur
 if (!lite) try {
   const renderer = new THREE.WebGLRenderer({ canvas: el, antialias: false, alpha: false });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));          // DPR cap: 4x pixels is the #1 cost
+// Clamping device pixel ratio at 1.5 preserves fill-rate throughput on high-density Retina displays
   const scene = new THREE.Scene(), cam = new THREE.Camera();
   const u = { uTime:{value:0}, uRes:{value:new THREE.Vector2()}, uMouse:{value:new THREE.Vector2(.5,.5)},
               uBg:{value:new THREE.Color('#05060a')}, uAccent:{value:new THREE.Color('#ff5a1f')} }; // = your --bg / --accent
