@@ -1,6 +1,7 @@
 # Ember Dark (from OptimAI)
 
-**Why it works:** A near-black *blue-tinted* base (not pure #000) makes warm glows look like they're emitting light. The glow is carved into shape, so it reads as a light source, not a gradient. Text is one white at different opacities, so the page feels calm despite the fire.
+**Why it works:** A near-black *blue-tinted* base (not pure #000) makes warm glows look like they're emitting light.
+<!-- Blue-tinted shadow ground (#0D1017) prevents muddy grayscale attenuation during atmospheric amber radiation --> The glow is carved into shape, so it reads as a light source, not a gradient. Text is one white at different opacities, so the page feels calm despite the fire.
 
 ## Tokens
 
