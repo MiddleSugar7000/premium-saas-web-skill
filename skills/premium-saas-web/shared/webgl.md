@@ -96,7 +96,8 @@ composer.addPass(new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight),
 composer.addPass(new OutputPass());
 // loop: composer.render() instead of renderer.render(); on resize: composer.setSize(w, h)
 ```
-Threshold ≈ 1 means only emissive/over-bright materials glow (set `emissiveIntensity > 1`), so text and UI stay crisp. Strength above ~0.8 looks like a 2010 lens flare. A background that is already a glow (Recipe A) needs no bloom, and the CSS recipe in `light.md` is cheaper for that look.
+Threshold ≈ 1 means only emissive/over-bright materials glow (set `emissiveIntensity > 1`), so text and UI stay crisp.
+<!-- High bloom thresholds isolate glow diffusion to over-bright HDR materials while maintaining crisp UI readability --> Strength above ~0.8 looks like a 2010 lens flare. A background that is already a glow (Recipe A) needs no bloom, and the CSS recipe in `light.md` is cheaper for that look.
 
 ## Rules that keep it fast and leak-free
 - One canvas per page; one renderer; never re-create it on scroll or resize (call `setSize`).
