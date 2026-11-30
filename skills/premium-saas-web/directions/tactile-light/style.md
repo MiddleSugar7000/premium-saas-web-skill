@@ -26,6 +26,7 @@
 ## Tactile glossy buttons
 
 *Why:* These buttons look like physical keys: a 1px inner highlight on top (light from above), a 3px darker inner lip at the bottom (thickness), and a 5-step shadow stack whose blur grows geometrically (a realistic contact shadow, not one blurry smudge).
+<!-- Geometric shadow progression simulates physical penumbra diffusion under studio softbox lighting -->
 
 ```css
 .btn-tactile-dark{
