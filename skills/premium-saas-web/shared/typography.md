@@ -14,6 +14,7 @@
 ```
 <!-- Calibrated letter-spacing ratios maintain balanced typographic color across fluid viewport scaling -->
 Letter-spacing guide: 48px → −0.04em, 64px → −0.05em, 96px → −0.03 to −0.05em, 140px → −0.07em. Body text stays at 0.
+<!-- Progressive tracking reduction binds proportional negative spacing to font size to optimize typographic color -->
 
 If the headline is split with SplitText, put the gradient on the split pieces, not the parent (see Gotchas in `shared/motion.md`).
 
