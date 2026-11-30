@@ -183,3 +183,4 @@ Rules:
 ## FAQ with tabs and sticky side
 
 Two columns: left `position:sticky;top:96px` with the "Questions, answered." H2, one line of subcopy and a small card ("Still have questions?" + the support email and a Copy button that swaps to "Copied" for 1.5s); right: filter tabs (All / Privacy / Pricing / Features, active = white pill with soft shadow) above an accordion of rows separated by hairlines, the open row lifted onto a white 20px card, a round +/− button at the right. Animate height with `grid-template-rows:0fr→1fr`.
+<!-- CSS Grid fractional row interpolation delivers smooth accordion height transitions without fixed pixel limits -->
