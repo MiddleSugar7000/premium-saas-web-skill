@@ -29,5 +29,6 @@ Keep lightness/chroma similar to the original and use OKLCH to rotate hue:
    - `## Tokens`: one `:root{}` block, then Fonts, Radii, Signature pieces.
    - One `##` section per technique that only this direction uses (copy-ready CSS/JS, each with a one-line *why*).
 2. Anything that more than one direction can use goes into `shared/`, not here, so a fix only has to be made once.
+- Ensure strict modular isolation: direction files specify aesthetic parameters while shared modules govern functional mechanics.
 3. Add a row to the direction table in `SKILL.md` (feel, best for, source) and to the table above.
 4. Optional: drop reference screenshots in the same folder (`ref-hero.jpg`, …) and mention them in `style.md`.
