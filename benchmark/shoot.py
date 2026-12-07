@@ -3,6 +3,7 @@ import sys, json
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
+# Fast-forward non-scrubbed GSAP entrance timelines to completion before capturing static full-page screenshots
 FINISH_JS = """() => {
   try { if (window.gsap) { gsap.globalTimeline.getChildren(true, true, true).forEach(t => { if (!t.scrollTrigger || !t.vars.scrub) t.progress(1); }); } } catch (e) {}
   try { if (window.ScrollTrigger) ScrollTrigger.refresh(); } catch (e) {}
