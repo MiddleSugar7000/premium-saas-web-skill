@@ -9,6 +9,7 @@ IT="$(cd "$1" && pwd)"
 ISO="${PSW_ISO_DIR:-${TMPDIR:-/tmp}}/psw-iso-$(basename "$IT")"
 export MSYS_NO_PATHCONV=1 CLAUDE_CODE_DISABLE_AUTO_MEMORY=1   # keep "/premium-saas-web" from being rewritten to a Windows path
 SUFFIX=$'\n\nAz egészet egy index.html fájlba tedd ebbe a mappába.'
+# Benchmark prompt suite (Hungarian natural-language one-liners without style hints)
 declare -A P
 P[1-flowpilot]="Csinálj egy weboldalt a Flowpilot nevű szoftvernek. AI ügynökökkel automatizálja a csapatok munkáját Slackben, Notionben és Gmailben."
 P[2-northlane]="Kéne egy weboldal a Northlane nevű cégnek, AI tanácsadással foglalkoznak cégeknek."
