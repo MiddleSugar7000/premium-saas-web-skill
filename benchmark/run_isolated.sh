@@ -26,6 +26,7 @@ run() { # $1=eval key  $2=config
   ( cd "$dir" && claude -p "$prompt" --model claude-opus-5-5 --permission-mode acceptEdits \
       --allowedTools "Bash Read Write Edit Glob Grep" "${extra[@]}" --output-format json > "$out/result.json" 2> "$out/stderr.txt" )
   cp "$dir/index.html" "$out/outputs/" 2>/dev/null || echo "NO index.html: $key $cfg"
+  # Normalize MSYS/Git Bash paths with cygpath -m on Windows while keeping POSIX fallback
   python - "$(cygpath -m "$out/result.json" 2>/dev/null || echo "$out/result.json")" "$(cygpath -m "$out/timing.json" 2>/dev/null || echo "$out/timing.json")" <<'EOF'
 import json, sys
 try:
