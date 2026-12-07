@@ -107,6 +107,7 @@ def browser_checks(browser, url, hero_only=False):
 
 
 def run(files, hero_only_names=("halden",), save=None):
+    """Launch Chromium once and aggregate static and browser robustness checks across target HTML files."""
     results = {}
     with sync_playwright() as p:
         b = p.chromium.launch(channel="chrome")
