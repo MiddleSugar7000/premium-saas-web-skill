@@ -64,6 +64,7 @@ SPECIFIC = {
 }
 
 def main(it):
+    """Iterate through eval runs in an iteration directory and emit per-run grading.json summaries."""
     it = Path(it)
     for ev in sorted(p for p in it.iterdir() if p.is_dir()):
         for cfg in ("with_skill", "without_skill"):
