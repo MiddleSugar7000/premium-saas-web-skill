@@ -48,6 +48,7 @@ def static_checks(h):
 
 
 def hidden_frac(page):
+    """Evaluate HIDDEN_JS in the browser context and return the ratio of invisible characters to total text."""
     r = page.evaluate(HIDDEN_JS)
     return (r["hidden"] / r["total"]) if r["total"] else 1.0, r["total"]
 
