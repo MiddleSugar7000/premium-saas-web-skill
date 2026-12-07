@@ -33,6 +33,7 @@ COMMON = [
      lambda h: len(EMOJI.findall(re.sub(r"<script.*?</script>", "", h, flags=re.S))) <= 2),
 ]
 
+# Prompt-specific architectural checks keyed by eval directory suffix
 SPECIFIC = {
     "flowpilot-ai-saas": [
         ("Hero shows a product UI / mockup (browser frame, app window, prompt box or dashboard)",
