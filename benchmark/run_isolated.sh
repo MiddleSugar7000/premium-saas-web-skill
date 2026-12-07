@@ -41,6 +41,7 @@ EOF
 }
 
 KEYS="${PSW_KEYS:-${!P[@]}}"; CFGS="${PSW_CONFIGS:-with_skill without_skill}"
+# Fan out all (eval_key, config) pairs concurrently and wait for all background jobs
 for key in $KEYS; do
   for cfg in $CFGS; do run "$key" "$cfg" & done
 done
