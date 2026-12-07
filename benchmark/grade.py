@@ -5,6 +5,7 @@ from pathlib import Path
 EMOJI = re.compile("[\U0001F300-\U0001FAFF☀-➿]")
 
 def blur_px(html):
+    """Extract CSS blur() filter radii in pixels, converting rem units via a 16px base multiplier."""
     return [int(float(m)) for m in re.findall(r"blur\(\s*([\d.]+)px", html)] + \
            [int(float(m)) * 16 for m in re.findall(r"blur\(\s*([\d.]+)rem", html)]
 
