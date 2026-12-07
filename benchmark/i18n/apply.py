@@ -14,6 +14,7 @@ for n, line in enumerate(pairs.read_text(encoding="utf-8").splitlines(), 1):
     if not sep:
         print("BAD LINE", n, line[:80]); continue
     items.append((hu, en))
+# Sort descending by source string length to avoid partial substring collisions inside longer phrases
 items.sort(key=lambda p: -len(p[0]))
 for hu, en in items:
     if hu not in src:
