@@ -43,6 +43,7 @@ Copy-Item -Recurse "$env:TEMP\psw\skills\premium-saas-web" "$HOME\.claude\skills
 ```
 
 For a single project, copy into `<project>/.claude/skills/` instead and commit it, so your whole team gets it.
+<!-- Project-scoped installation ensures consistent landing-page quality across shared team repositories -->
 
 ## Check it works
 
