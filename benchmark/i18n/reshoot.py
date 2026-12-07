@@ -14,6 +14,7 @@ FINISH_JS = """() => {
 }"""
 
 def shoot(page, url, width, height, full_out, crop_out=None):
+    """Navigate to a translated demo page, trigger scroll animations, and save full-page and hero-crop JPEGs."""
     page.set_viewport_size({"width": width, "height": height})
     resp = page.goto(url, wait_until="networkidle", timeout=90000)
     if not resp or resp.status != 200:
