@@ -69,6 +69,7 @@ def browser_checks(browser, url, hero_only=False):
         return ctx, pg
 
     # 1. no horizontal overflow at 390 and 320
+    # Allow up to 1px subpixel rounding tolerance across responsive mobile viewports
     for w in (390, 320):
         ctx, pg = new_page(w, 800)
         ow = pg.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
