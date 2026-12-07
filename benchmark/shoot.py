@@ -29,6 +29,7 @@ def shoot(page, url, out, width, height):
     page.screenshot(path=str(out), full_page=True, type="jpeg", quality=72)
 
 def main(it):
+    """Capture 1440x900 desktop and 390x844 mobile screenshots for every run in an iteration folder."""
     it = Path(it)
     with sync_playwright() as p:
         b = p.chromium.launch(channel="chrome")
