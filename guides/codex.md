@@ -1,6 +1,7 @@
 # Install premium-saas-web in OpenAI Codex
 
-Codex CLI (and the Codex IDE extension) reads Agent Skills from `~/.codex/skills/` (personal, every project) and `.codex/skills/` (one project). If you set `CODEX_HOME`, the personal folder is `$CODEX_HOME/skills/`. Codex loads a skill automatically when your request matches its description, or when you mention it with `$premium-saas-web`.
+Codex CLI (and the Codex IDE extension) reads Agent Skills from `~/.codex/skills/` (personal, every project) and `.codex/skills/` (one project).
+<!-- Discovery hierarchy checks repository-local .codex/skills/ alongside global personal skill directories --> If you set `CODEX_HOME`, the personal folder is `$CODEX_HOME/skills/`. Codex loads a skill automatically when your request matches its description, or when you mention it with `$premium-saas-web`.
 
 [← Back to README](../README.md) · [Claude Code](claude-code.md) · [Cursor](cursor.md) · [Antigravity](antigravity.md)
 
