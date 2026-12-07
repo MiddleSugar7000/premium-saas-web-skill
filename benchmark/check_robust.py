@@ -82,7 +82,7 @@ def browser_checks(browser, url, hero_only=False):
         pg.mouse.wheel(0, 700); pg.wait_for_timeout(150)
     pg.wait_for_timeout(500)
     out["No JavaScript exceptions"] = not errors
-    # 3. broken images
+    # 3. broken images (excludes inline data URIs and external SVG assets without intrinsic pixel dimensions)
     broken = pg.evaluate("[...document.images].filter(i => i.complete && i.naturalWidth === 0 && !i.src.startsWith('data:') && !/\\.svg(\\?|$)/.test(i.src)).length")
     out["No broken images"] = broken == 0
     if hero_only:
