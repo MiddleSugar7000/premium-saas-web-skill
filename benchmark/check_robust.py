@@ -34,6 +34,7 @@ HIDDEN_JS = """() => {
 
 
 def static_checks(h):
+    """Run regex-based static HTML/CSS audits for media integrity, viewport units, focus states, and vendor prefixes."""
     out = {}
     no_video = "<video" not in h.lower()
     empty_img = re.findall(r"<img\b(?![^>]*\bsrc=[\"'](?!#)[^\"']+[\"'])[^>]*>", h, re.I)
