@@ -54,6 +54,7 @@ def hidden_frac(page):
 
 
 def browser_checks(browser, url, hero_only=False):
+    """Execute headless Chromium checks for mobile overflow, JS runtime errors, broken images, and reduced-motion visibility."""
     out = {}
     errors = []
 
