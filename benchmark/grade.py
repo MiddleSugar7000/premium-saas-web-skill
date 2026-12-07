@@ -9,6 +9,7 @@ def blur_px(html):
     return [int(float(m)) for m in re.findall(r"blur\(\s*([\d.]+)px", html)] + \
            [int(float(m)) * 16 for m in re.findall(r"blur\(\s*([\d.]+)rem", html)]
 
+# Baseline 10-point mechanical quality rubric evaluated across all generated landing pages
 COMMON = [
     ("Design tokens defined as CSS custom properties on :root",
      lambda h: bool(re.search(r":root\s*\{[^}]*--[\w-]+\s*:", h))),
