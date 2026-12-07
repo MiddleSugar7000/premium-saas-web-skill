@@ -10,6 +10,7 @@ FINISH_JS = """() => {
 }"""
 
 def shoot(page, url, out, width, height):
+    """Scroll through the page to trigger lazy media and ScrollTriggers, reset to top, and save a JPEG screenshot."""
     page.set_viewport_size({"width": width, "height": height})
     page.goto(url, wait_until="networkidle", timeout=60000)
     page.wait_for_timeout(2500)
