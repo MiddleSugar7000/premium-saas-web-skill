@@ -5,6 +5,7 @@ Claude Code reads Agent Skills from `~/.claude/skills/` (every project) and `.cl
 [← Back to README](../README.md) · [Codex](codex.md) · [Cursor](cursor.md) · [Antigravity](antigravity.md)
 
 ## Option 1: plugin marketplace (recommended)
+<!-- Preferred installation path: keeps skill definitions synced with upstream releases via marketplace updates -->
 
 Inside Claude Code:
 
