@@ -17,6 +17,7 @@ P[3-bence]="Csinálj nekem egy portfólió oldalt, Kovács Bence vagyok, UX/UI d
 P[4-szamlakor]="Csinálj landing page-et a Számlakör nevű online számlázó programhoz kisvállalkozásoknak."
 P[5-halden]="Csinálj egy csak-hero oldalt a Halden nevű kis webdesign stúdiónak. Nincsenek képek vagy videók, mindent kódból kell megoldani. Csak a hero kell, semmi más."
 
+# Execute a single isolated claude -p generation and extract token/cost telemetry into timing.json
 run() { # $1=eval key  $2=config
   local key="$1" cfg="$2" dir="$ISO/$1-$2" out="$IT/eval-$1/$2/run-1"
   rm -rf "$dir" "$out"; mkdir -p "$dir" "$out/outputs"; (cd "$dir" && git init -q)
