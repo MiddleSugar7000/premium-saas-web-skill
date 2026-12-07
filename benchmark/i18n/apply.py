@@ -22,6 +22,7 @@ for hu, en in items:
     src = src.replace(hu, en)
 src = src.replace('<html lang="hu">', '<html lang="en">')
 page.write_text(src, encoding="utf-8", newline="\n")
+# Scan output for residual Hungarian diacritics to flag untranslated copy
 left = [(i + 1, l.strip()[:110]) for i, l in enumerate(src.splitlines()) if re.search(r"[áéíóöőúüűÁÉÍÓÖŐÚÜŰ]", l)]
 print(f"{len(left)} lines still contain Hungarian accents")
 for i, l in left[:60]:
