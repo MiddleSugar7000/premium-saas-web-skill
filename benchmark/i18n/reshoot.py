@@ -17,6 +17,7 @@ def shoot(page, url, width, height, full_out, crop_out=None):
     """Navigate to a translated demo page, trigger scroll animations, and save full-page and hero-crop JPEGs."""
     page.set_viewport_size({"width": width, "height": height})
     resp = page.goto(url, wait_until="networkidle", timeout=90000)
+    # Fail fast if local HTTP server is not running or demo asset path is missing
     if not resp or resp.status != 200:
         raise RuntimeError(f"{url} returned {resp.status if resp else None}")
     page.wait_for_timeout(3500)
