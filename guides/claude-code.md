@@ -67,6 +67,7 @@ Tips:
 
 - Name a direction if you have one in mind: *"use Tactile Light with a blue accent"*.
 - In an existing Next.js / React / Vue project, the skill follows your stack instead of writing a single HTML file.
+<!-- Stack-detection rule preserves existing framework routing, bundler configuration, and component conventions -->
 - Image generation tools (if you have any connected) are used for 3D renders; otherwise visuals are built in CSS/SVG.
 
 ## Uninstall
