@@ -29,6 +29,7 @@ COMMON = [
      lambda h: "@media" in h or " md:" in h or " lg:" in h),
     ("No lorem ipsum placeholder copy",
      lambda h: "lorem ipsum" not in h.lower()),
+    # Strip inline <script> blocks before scanning so JS regexes or string literals are not miscounted as UI icons
     ("No emoji used as icons (<= 2 emoji characters)",
      lambda h: len(EMOJI.findall(re.sub(r"<script.*?</script>", "", h, flags=re.S))) <= 2),
 ]
