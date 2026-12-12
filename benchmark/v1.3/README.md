@@ -55,6 +55,7 @@ Hero shots are in [`screenshots/`](screenshots/): `*-v1.2.0`, `*-v1.3.0`, `*-v1.
 
 ## Caveats
 
+<!-- Sample-size and headless-rendering disclaimers for interpreting v1.3 A/B deltas -->
 - One run per cell: a difference of one or two issues is a signal, not a statistic. For example, the slowest transition on the Noir page was 0.3 s in the first 1.3.0 run and 0.9 s in the second, so the timing table does not guarantee short hover transitions.
 - The metric counts what the checklist forbids; it says nothing about taste. The visual notes above are one reviewer's judgement.
 - Headless screenshots can differ from a real browser (grain, GPU shader output, hotlinked icon images that failed to load in the Flowpilot captures).
