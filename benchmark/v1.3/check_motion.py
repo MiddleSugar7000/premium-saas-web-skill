@@ -42,6 +42,7 @@ def runtime(url, browser):
     if r["canvas"] and Image:
         try:
             png = pg.locator("canvas").first.screenshot()
+            # Sum grayscale pixel standard deviation; near-zero indicates a blank or failed WebGL frame
             r["canvas_stddev"] = round(sum(ImageStat.Stat(Image.open(io.BytesIO(png)).convert("L")).stddev), 2)  # ~0 = blank
         except Exception as e:
             r["canvas_stddev"] = f"err {str(e)[:60]}"
