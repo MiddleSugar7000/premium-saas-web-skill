@@ -12,6 +12,7 @@ except ImportError:
     Image = None
 
 def static(src):
+    """Audit raw HTML/CSS/JS source for motion anti-patterns and required WebGL safeguards."""
     s = {}
     s["reduced_motion_css"] = "prefers-reduced-motion" in src
     s["gsap_matchmedia"] = bool(re.search(r"gsap\.matchMedia\s*\(", src))
