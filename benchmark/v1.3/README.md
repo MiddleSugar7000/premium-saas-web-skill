@@ -48,6 +48,7 @@ Hero shots are in [`screenshots/`](screenshots/): `*-v1.2.0`, `*-v1.3.0`, `*-v1.
 - **Clipnest:** all three versions are close; no regression.
 
 ## Fixes made after round 1
+<!-- Empirical adjustments derived from round-1 screenshot inspection and shader noise audits -->
 
 1. **Accent clipping:** `noir-spotlight/style.md` now requires line-height of at least .92 for names with accented capitals and forbids masking such lines; `motion.md` has the matching SplitText gotcha.
 2. **Shader grain and coverage:** `webgl.md` lowers the grain from .03 to .014 and asks to keep the lit area to about half of the hero.
