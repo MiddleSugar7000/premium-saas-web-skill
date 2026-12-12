@@ -4,6 +4,7 @@ f=sys.argv[1]; L=open(f,encoding='utf-8').read().splitlines()
 bs=next(i for i,l in enumerate(L) if '<body' in l)
 for i,l in enumerate(L[:bs],1):
     if re.search(r'<title|<meta (name|property)="(description|og:|twitter:)|<html',l): print(i,l)
+# Filter out pure vector geometry tags unless they contain non-ASCII characters
 skip=re.compile(r'^\s*<(symbol|path|circle|stop|rect|linearGradient|radialGradient|use|g |/g|line |defs|/defs|animate)')
 insc=False
 for i,l in enumerate(L[bs:],bs+1):
