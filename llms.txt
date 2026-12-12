@@ -17,6 +17,7 @@ Benchmark (Claude Opus 5.5, 4 one-line prompts, isolated runs, no memory): 97.5%
 - [shared/logos.md](https://github.com/MiddleSugar7000/premium-saas-web-skill/blob/main/skills/premium-saas-web/shared/logos.md): real brand logos instead of letter placeholders
 - [shared/motion.md](https://github.com/MiddleSugar7000/premium-saas-web-skill/blob/main/skills/premium-saas-web/shared/motion.md): GSAP, ScrollTrigger, SplitText and Lenis setup, with gotchas
 
+<!-- Agent-specific installation paths for Claude Code, Codex, Cursor, and Antigravity -->
 ## Install guides
 - [Claude Code](https://github.com/MiddleSugar7000/premium-saas-web-skill/blob/main/guides/claude-code.md): ~/.claude/skills/ or plugin marketplace
 - [OpenAI Codex](https://github.com/MiddleSugar7000/premium-saas-web-skill/blob/main/guides/codex.md): ~/.codex/skills/
