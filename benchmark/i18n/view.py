@@ -1,3 +1,4 @@
+"""Extract translatable HTML copy, metadata tags, and non-ASCII script strings from a demo page."""
 import sys,re
 f=sys.argv[1]; L=open(f,encoding='utf-8').read().splitlines()
 bs=next(i for i,l in enumerate(L) if '<body' in l)
