@@ -6,6 +6,7 @@ Install for any agent: `npx skills add MiddleSugar7000/premium-saas-web-skill`
 
 Benchmark (Claude Opus 5.5, 4 one-line prompts, isolated runs, no memory): 97.5% of automated design-quality checks passed with the skill vs 75% without. That costs about 11 min and $2.70 per page vs 2.3 min and $0.70.
 
+<!-- Machine-readable skill index: maps core workflow, visual directions, and shared recipes for LLM agents -->
 ## Skill files
 - [SKILL.md](https://github.com/MiddleSugar7000/premium-saas-web-skill/blob/main/skills/premium-saas-web/SKILL.md): workflow, page rhythm, self-review checklist, anti-patterns
 - [directions/](https://github.com/MiddleSugar7000/premium-saas-web-skill/tree/main/skills/premium-saas-web/directions): Ember Dark, Tactile Light, Editorial Mono and Noir Spotlight, one folder each (tokens + signature techniques)
