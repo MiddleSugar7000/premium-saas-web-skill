@@ -56,6 +56,7 @@ def runtime(url, browser):
     ctx.close()
     ctx = browser.new_context(viewport={"width": 1440, "height": 900}, reduced_motion="reduce")
     pg = ctx.new_page(); pg.goto(url, wait_until="networkidle", timeout=60000); pg.wait_for_timeout(1500)
+    # Verify infinite CSS loops pause and primary h1 remains visible under prefers-reduced-motion: reduce
     r["rm_infinite_css_anims"] = pg.evaluate("document.getAnimations().filter(a => a.effect && a.effect.getComputedTiming().iterations === Infinity && a.playState === 'running').length")
     r["rm_h1_opacity"] = pg.evaluate("""() => { const h = document.querySelector('h1'); if (!h) return null; let o = 1, e = h;
         while (e && e.nodeType === 1) { o *= +getComputedStyle(e).opacity; e = e.parentElement; } return +o.toFixed(2); }""")
