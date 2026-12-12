@@ -18,6 +18,7 @@ Ideas came from the Three.js, GSAP, motion-design and genjutsu skills; only tech
 
 ## Method
 
+<!-- Controlled A/B comparison across 3 representative directions: Ember Dark, Noir Spotlight, and Warm Playful -->
 - **Prompts (3):** Flowpilot (Ember Dark, SaaS), Bence Kovács portfolio (Noir Spotlight; this prompt adds "dark, moody look with a WebGL shader background in the hero" so the WebGL recipe is actually exercised), Clipnest (Warm Playful, control that must not get worse).
 - **Configurations:** skill 1.2.0 (snapshot) vs 1.3.0, one run each, then a second run of 1.3.0 after two fixes found in round 1 (see below). Subagents ran on Claude Sonnet, each reading only its own skill folder. These are not the isolated `claude -p` runs of the main benchmark.
 - **Scoring:** [`check_motion.py`](check_motion.py) (Playwright, no model calls) counts what the skill's checklist forbids: no reduced-motion handling, `transition: all`, `scale(0)`, width/height tweens, console errors, mobile overflow, CSS loops running under reduced motion, a hidden h1 under reduced motion, and for WebGL pages: no visibility pause, no DPR cap, no mobile/low-core gate, no `try/catch`, blank canvas. Visual comparison was done by eye from 1440 px hero screenshots.
