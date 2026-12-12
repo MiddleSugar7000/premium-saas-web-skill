@@ -81,6 +81,7 @@ def issues(s, r):
     return n
 
 def main():
+    """Iterate target HTML files, emit per-run checks_motion.json reports, and print summary table."""
     it = Path(sys.argv[1]); pat = sys.argv[2] if len(sys.argv) > 2 else "eval-*/*/outputs/index.html"
     rows = []
     with sync_playwright() as p:
