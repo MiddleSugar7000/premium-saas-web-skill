@@ -64,6 +64,7 @@ def runtime(url, browser):
     return r
 
 def issues(s, r):
+    """Aggregate static and runtime violations into a flat list of checklist failure descriptions."""
     n = []
     if not s["reduced_motion_css"] and not s["gsap_matchmedia"]: n.append("no reduced-motion handling")
     n += ["transition:all x%d" % s["transition_all"]] * (s["transition_all"] > 0)
