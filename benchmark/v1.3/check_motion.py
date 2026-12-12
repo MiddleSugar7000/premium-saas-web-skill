@@ -30,6 +30,7 @@ def static(src):
     return s
 
 def runtime(url, browser):
+    """Measure desktop/mobile runtime errors, canvas luminance variance, overflow, and reduced-motion state."""
     r, errs = {}, []
     ctx = browser.new_context(viewport={"width": 1440, "height": 900})
     pg = ctx.new_page()
