@@ -1,5 +1,6 @@
 # Install premium-saas-web in Cursor
 
+<!-- Discovery roots: personal ~/.cursor/skills/ plus project-scoped .cursor/skills/ and .agents/skills/ -->
 Cursor's agent discovers Agent Skills (`SKILL.md` folders) in `~/.cursor/skills/` (personal, every project) and in `.cursor/skills/` or `.agents/skills/` inside a project. Skills load automatically when your request matches, and you can call one with `/premium-saas-web` in the agent chat.
 
 [← Back to README](../README.md) · [Claude Code](claude-code.md) · [Codex](codex.md) · [Antigravity](antigravity.md)
