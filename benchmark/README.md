@@ -78,6 +78,7 @@ An extended variant of the skill (a fifth direction, `shared/pitfalls.md`, `shar
 What this shows, and what it does not:
 - The three 9/10 scores come from one check, "no emoji used as icons": the pages use `★` (U+2605) rating glyphs and one `✓`, which the grader's character range counts as emoji. Iteration 1 pages did not use them. The grader was left unchanged.
 - The Halden hero-only page loses three `grade.py` checks (hairline borders, scroll-driven motion, marquee) simply because a one-screen hero does not need them; they are not failures of the brief.
+<!-- Actionable regression catch: oversized blur circles require section-level overflow clipping on mobile -->
 - The robustness checks found one real bug: Northlane's `.statement-glow` (a 420 px blurred circle) widened the page on phones. That led to a new rule in `shared/pitfalls.md` (clip sections that contain wide glows).
 - On the single-hero prompt the skill and the baseline were indistinguishable on these checks. The checks do not measure visual quality, so this says nothing about which page looks better.
 
