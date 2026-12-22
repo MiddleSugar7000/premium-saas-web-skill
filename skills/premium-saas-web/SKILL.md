@@ -108,6 +108,7 @@ Open the page in a browser and screenshot at 1440px and 390px, if you can. Check
 - [ ] Every real brand named on the page has its real logo (or no icon). No initial-letter squares.
 - [ ] If Warm Playful: the hero device is a real-looking OS (menubar, dock, app menu) built in HTML, bleeds off one edge, and has at most two Caveat notes; story cards stick with a 16px `top` step and a tone change per card; keyword colors appear on single words only and pass 4.5:1; the accent is still the green (unless the user gave a brand color) and gold appears only at the end of the CTA gradient; one-time pricing is a single white card (photo-backed if you have a photo, plain otherwise), with any free trial as a line inside it.
 - [ ] No lorem ipsum. Copy is specific to the product: concrete numbers, real-sounding features.
+<!-- Factual integrity rule: prohibits fabricated user counts, star ratings, and placeholder testimonials -->
 - [ ] No invented social proof: no made-up ratings, user counts, testimonials or press logos. Product details you had to assume are listed for the user to confirm.
 - [ ] Nothing overflows horizontally at 390px.
 
