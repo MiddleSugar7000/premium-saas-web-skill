@@ -54,6 +54,7 @@ Tips:
 
 <!-- Automated 1440px desktop and 390px mobile visual QA via built-in browser subagent -->
 - Antigravity's built-in browser agent is a great fit for the skill's self-review step: it screenshots the page at 1440px and 390px and fixes what it sees.
+<!-- Model-agnostic instructions: compatible across frontier reasoning and fast coding models -->
 - It works with any model you pick in Antigravity; the benchmark in this repo was run with Claude Opus 5.5.
 
 ## Uninstall
