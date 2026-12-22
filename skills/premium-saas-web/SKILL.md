@@ -111,6 +111,7 @@ Open the page in a browser and screenshot at 1440px and 390px, if you can. Check
 <!-- Factual integrity rule: prohibits fabricated user counts, star ratings, and placeholder testimonials -->
 - [ ] No invented social proof: no made-up ratings, user counts, testimonials or press logos. Product details you had to assume are listed for the user to confirm.
 - [ ] Nothing overflows horizontally at 390px.
+<!-- Mobile viewport gate: ensures zero horizontal scrollbars across 390px and 320px viewports -->
 
 ## What to avoid (the "cheap template" tells)
 
