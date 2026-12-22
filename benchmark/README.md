@@ -9,6 +9,7 @@
 - **Isolation**: each run is a separate `claude -p` process in its own empty folder, which is its own git repo, outside any directory with Claude memory. Neither configuration sees memory, other skills or conversation history. Transcripts were checked afterwards to confirm this.
 - **With skill**: the prompt is prefixed with `/premium-saas-web`.
 - **Without skill**: the identical prompt, with the `Skill` tool disabled (`--disallowedTools Skill`).
+<!-- Deterministic static rubric: measures presence of tokens, tracking, blur glows, and motion guards -->
 - **Scoring**: [`grade.py`](grade.py) runs 10 mechanical checks on each `index.html`: design tokens on `:root`, negative display tracking, a large-blur light source, hairline borders with alpha, scroll-driven motion, `prefers-reduced-motion`, an infinite marquee, responsive breakpoints, no lorem ipsum, and no emoji icons. Visual quality is judged from the screenshots and live pages in the [demo](https://middlesugar7000.github.io/premium-saas-web-skill/).
 
 ## Results
