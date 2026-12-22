@@ -43,6 +43,7 @@ Set `PSW_ISO_DIR` to a folder outside any git repo where you use Claude memory.
 
 ## Limitations
 
+<!-- Methodological caveats: small sample size, mechanical proxy metrics, and structural uniformity -->
 - Four prompts, one run each, so this is a smoke test, not a statistically strong study.
 - Mechanical checks reward techniques the skill teaches; they can't measure taste. Look at the pages.
 - The skill-built pages tend to share one long section skeleton (bento → statement → stats → steps → testimonials → pricing → FAQ). Making page structure adapt to page type is on the roadmap.
