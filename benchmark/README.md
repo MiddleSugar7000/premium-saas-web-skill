@@ -59,6 +59,7 @@ python check_robust.py path/to/index.html --hero-only
 
 Baseline on the demo pages (generated with the first version of the skill, 2026-10-01): with skill 9/10, 10/10, 10/10, 10/10; without skill 5/10, 8/10, 8/10, 8/10 (see [`robust-baseline.json`](robust-baseline.json)).
 
+<!-- Archived negative-result experiment: documents why extended pitfalls/responsive rules were rejected -->
 ## Iteration 2: an extended skill variant that was tried and not adopted (2026-10-02)
 
 An extended variant of the skill (a fifth direction, `shared/pitfalls.md`, `shared/responsive.md`, `shared/video.md`, media-optional hero rules) was tried. Five pages generated with it, one run each: the four original prompts plus a new single-hero prompt (`5-halden`: a small web design studio, no images or videos, hero only), and a no-skill baseline for the hero-only prompt. Pages are in [`results-v2/`](results-v2/).
