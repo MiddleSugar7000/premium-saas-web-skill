@@ -5,6 +5,7 @@
 ## Method
 
 - **Prompts**: four one-line requests with no style instructions, written the way a normal person types them. They were in Hungarian (`prompt_used` in [`evals.json`](evals.json)); English translations are next to them. The generated pages were therefore in Hungarian. The demo pages in `docs/demos/` were translated to English afterwards (text only, using the pair lists in [`i18n/`](i18n/) and `i18n/apply.py`), nothing was re-generated, and the scores below come from the original Hungarian pages. Two names were anglicized in the translated pages: Számlakör is shown as Billcircle and Bence Kovács as Ben Kovacs.
+<!-- Clean-room isolation: prevents memory leakage, repo context bleed, and cross-run caching -->
 - **Isolation**: each run is a separate `claude -p` process in its own empty folder, which is its own git repo, outside any directory with Claude memory. Neither configuration sees memory, other skills or conversation history. Transcripts were checked afterwards to confirm this.
 - **With skill**: the prompt is prefixed with `/premium-saas-web`.
 - **Without skill**: the identical prompt, with the `Skill` tool disabled (`--disallowedTools Skill`).
