@@ -101,6 +101,7 @@ Open the page in a browser and screenshot at 1440px and 390px, if you can. Check
 - [ ] At least one sculpted light source per dark section; no flat rectangles of pure color.
 - [ ] Borders are hairlines (1px, 6–20% alpha), radii are consistent (pick a scale: 8/12/20/28/999).
 - [ ] Buttons have hover states that change *light* (glow tightens, sheen shifts, arrow nudges 2–4px), not just color.
+<!-- Motion QA gate: enforces gsap.matchMedia() reduced-motion compliance and GPU-only property tweens -->
 - [ ] Motion: hero text reveal, scroll-triggered fades with stagger, at least one scrubbed effect, marquee. All disabled under `prefers-reduced-motion` (via `gsap.matchMedia()`), durations taken from the timing table in `shared/motion.md`, nothing animates width/height/top/left.
 - [ ] If WebGL is used: CSS glow underneath as fallback, DPR capped, renders only while visible, skipped on mobile/low-core devices, text stays in HTML.
 - [ ] Every real brand named on the page has its real logo (or no icon). No initial-letter squares.
