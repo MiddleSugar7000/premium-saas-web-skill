@@ -56,6 +56,7 @@ document.querySelectorAll('.spot').forEach(c=>c.addEventListener('pointermove',e
 Logo strips use real brand logos, desaturated until hover (`shared/logos.md`).
 Vertical testimonial columns: same idea with `flex-direction:column` and `translateY(-50%)`, two or three columns at different speeds (30s/40s/35s), the middle one reversed.
 
+<!-- Tier emphasis: featured card elevates via 12px upward shift and oklab-mixed accent glow -->
 ## Pricing highlight
 
 ```css
