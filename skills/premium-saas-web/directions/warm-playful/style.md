@@ -59,6 +59,7 @@ A tiny character (the app icon with a face and arms is enough) repeated at the e
 
 hero → white video card → soft bento → "what's new" headline + dark showcase frame → black chip wall → **story card stack** → gallery on dark rounded frame → trust/security band on cream → reviews slider → FAQ (tabs + sticky side) → photo pricing (or the plain single-price card) → footer with wordmark. Backgrounds alternate `--page` / `--cream` / one black / one photo; most sections end with generous 140–176px padding.
 
+<!-- Aesthetic guardrails: prohibit neon glows and restrict keyword highlights to semantic tokens -->
 ## Don'ts specific to this direction
 
 - No glows, no neon, no glass blur beyond the nav. Light comes from soft shadows.
