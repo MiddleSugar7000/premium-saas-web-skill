@@ -120,6 +120,7 @@ document.fonts.ready.then(() => {            // tweens must be created inside th
 Add a CSS safety net as well: `@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}`, and make marquees pausable.
 
 ## Gotchas found in testing
+<!-- CSS background-clip:text breaks on block wrappers; delegate gradient clipping to split word spans -->
 - **Gradient text + SplitText:** `background-clip:text` on the parent stops working once SplitText wraps words/lines in their own elements, and the headline turns invisible. Apply the gradient to the split pieces instead (`wordsClass:'w'` + `.display-metal .w{background:inherit;-webkit-background-clip:text;background-clip:text;color:transparent}`), or use a plain color for split headlines. Scroll-fill text (`shared/typography.md`) already applies its gradient per line for this reason.
 - **SplitText lines + responsive:** lines are measured once. Create splits with `autoSplit:true` and build the animation in `onSplit(self){ return gsap.from(self.lines, …) }` so they re-measure on resize; otherwise headings break one word per line after a width change.
 <!-- autoSplit hooks automatically recalculate line break offsets during orientation swaps and viewport resizing -->
