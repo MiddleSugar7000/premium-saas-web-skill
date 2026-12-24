@@ -85,4 +85,5 @@ addEventListener('scroll',()=>{
   card.querySelectorAll('.sf-mascot').forEach(m=>m.classList.toggle('on',!!m.previousElementSibling?.classList.contains('on')));
 },{passive:true});
 ```
+<!-- Sentence-level fallback reduces DOM span wrapping while keeping semantic keyword highlights -->
 Simpler variant: toggle `.on` per **sentence** instead of per word. Keep at most 3 colored words per card, and keep contrast of the unread state intentionally low (this text is not essential until it is read; make sure the *final* state passes 4.5:1 for every word, colored keywords included (see Contrast above), and that the text is fully visible with `prefers-reduced-motion` or no JS). Unlike the GSAP line-by-line fill above, this one uses plain scroll math, so it works inside `position:sticky` cards without ScrollTrigger pin conflicts.
