@@ -53,6 +53,7 @@ A lighter variant for sections: one blob of accent at 25% opacity behind a headi
 ## Backgrounds
 
 ```css
+/* Radial dot-matrix backdrop feathered cleanly via elliptical alpha mask */
 .dots{background-image:radial-gradient(rgb(255 255 255/.12) 1px,transparent 1px);background-size:24px 24px;
   mask-image:radial-gradient(ellipse at center,#000 30%,transparent 75%)}
 .grid-bg{background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;
