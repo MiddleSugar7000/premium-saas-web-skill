@@ -48,6 +48,7 @@ If the user didn't specify and it's SaaS/AI, default to **Ember Dark**. Switch t
 
 Tell the user in one line which direction you picked and why, so they can redirect early. Keep the direction's accent unless the brand has its own color (the user names one, or the product already uses one); mood words like "cozy" or "dusk" are not a brand color. For a real brand color, see "Swapping the accent" in `directions/README.md`.
 
+<!-- Narrative pacing rule: alternate dense product proof with open editorial breathing room -->
 ### 2. Plan the page as a rhythm, not a list
 
 Premium pages alternate density and tone. A typical SaaS home that works:
