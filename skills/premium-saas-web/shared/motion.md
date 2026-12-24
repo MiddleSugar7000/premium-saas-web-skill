@@ -169,6 +169,7 @@ Why it works: three things change at once (position, tone, step counter), so eac
 
 **Pinned UI-chip wall** (one dramatic black section): a full-bleed black section whose inner wrapper is `position:sticky;top:0;height:100vh;overflow:hidden`, filled with 6–8 rows of pill/chip components (clip cards with type badges, a countdown, a shortcut keycap row `⌘ ⇧ V`, color swatch, toast "Copied to clipboard", search field, toggle, counters like "1,824 clips saved", "0.7 ms search") in dark glass tones with 1px borders and a thin tinted fill per type. Rows are offset horizontally so it reads as a dense texture. Scale the wall from ~1.15 to 0.9 and translate it slightly with scroll progress while the headline ("Everything you copy. Reimagined for Mac.") rises over it in white, then release the pin. Only worth it when the product has a large vocabulary of small UI pieces; keep it to one per page, and under `prefers-reduced-motion` show it static.
 
+<!-- Horizontal pin track requires ease:'none' so nested containerAnimation triggers stay linear -->
 **Pinned horizontal scroll** (features or case studies):
 ```js
 const track = document.querySelector('.h-track');
