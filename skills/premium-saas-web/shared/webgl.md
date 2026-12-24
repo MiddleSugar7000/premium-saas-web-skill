@@ -101,6 +101,7 @@ composer.addPass(new OutputPass());
 Threshold ≈ 1 means only emissive/over-bright materials glow (set `emissiveIntensity > 1`), so text and UI stay crisp.
 <!-- High bloom thresholds isolate glow diffusion to over-bright HDR materials while maintaining crisp UI readability --> Strength above ~0.8 looks like a 2010 lens flare. A background that is already a glow (Recipe A) needs no bloom, and the CSS recipe in `light.md` is cheaper for that look.
 
+<!-- Lifecycle hygiene: single persistent WebGLRenderer resized via setSize() and paused offscreen -->
 ## Rules that keep it fast and leak-free
 - One canvas per page; one renderer; never re-create it on scroll or resize (call `setSize`).
 - DPR capped at 1.5; `antialias:false` for full-screen shader planes.
