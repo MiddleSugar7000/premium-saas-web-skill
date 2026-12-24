@@ -102,6 +102,7 @@ function initMotion() {
 </script>
 ```
 
+<!-- Reactive media-query lifecycle: automatically reverts GSAP tweens if user toggles reduced motion -->
 ### Reduced motion + mobile in one place: `gsap.matchMedia()`
 
 The `reduce` flag above is decided once. `gsap.matchMedia()` re-evaluates when the user flips the OS setting or rotates the phone and reverts every tween it created. Use it for the reveal layer and keep cursor effects desktop-only:
