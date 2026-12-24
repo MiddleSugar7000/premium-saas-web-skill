@@ -27,6 +27,7 @@
 <!-- Transform perspective depth (1200px) preserves realistic camera focal length without extreme edge distortion -->
 Animate it in with a slight 3D tilt: `gsap.from('.mock',{rotateX:18,y:80,opacity:0,duration:1.4,ease:'power3.out',transformPerspective:1200})`. On light directions, swap the neon edge glow for a soft layered shadow and a 1px `--line` border.
 
+<!-- Authentic OS chrome mockup built in HTML/CSS scales crisply and supports staggered menu animations -->
 ## Desktop-app hero: device bleeding off the edge, real OS chrome
 
 *Why:* For a menu-bar or desktop app, a centered browser frame says "web app" and hides the thing people buy. Show the actual OS: a laptop whose menubar has the app's tray icon, the open menu, and a dock with the app icon. Letting the device run off the viewport edge makes the hero feel larger than the screen.
