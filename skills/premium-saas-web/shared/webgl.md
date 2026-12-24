@@ -16,6 +16,7 @@ Use WebGL only when the direction asks for it (Noir Spotlight's shader bg, a her
 <!-- Progressive enhancement gate: preserves low-power mobile battery life by falling back to CSS radial lighting -->
 Gate: skip WebGL entirely (keep the CSS glow) when `matchMedia('(max-width:768px)').matches || navigator.hardwareConcurrency <= 4`, and wrap setup in `try/catch` so a missing WebGL context cannot break the page. Reduced motion: render one static frame, no loop.
 
+<!-- Fullscreen quad fragment shader with 4-octave FBM noise and mouse-reactive radial light -->
 ## Recipe A: flowing accent light (fragment-only background)
 
 ```html
