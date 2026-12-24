@@ -50,6 +50,7 @@ Optional soft leading edge (still one line at a time): `background:linear-gradie
 
 On dark: `--ink:#fff; --dim:rgb(255 255 255/.2)`.
 
+<!-- Plain scroll math implementation avoids ScrollTrigger pin conflicts inside position:sticky cards -->
 ## Word-by-word fill with semantic keyword colors (and inline mascot)
 
 *Why:* A flat grey→black fill is elegant but anonymous. When the one or two nouns that carry the meaning take the color of what they *are* (a link in blue, code in purple, the action word in green), the sentence teaches the product while it is read, and the page gets color without a second accent. The color is a code, so use it only on those words. Default to the accent green alone; add blue/purple only when the product really deals with links or code.
