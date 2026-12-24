@@ -18,6 +18,7 @@ Letter-spacing guide: 48px → −0.04em, 64px → −0.05em, 96px → −0.03 t
 
 If the headline is split with SplitText, put the gradient on the split pieces, not the parent (see Gotchas in `shared/motion.md`).
 
+<!-- Hard-stop 50%/50% linear gradient scrubbed via background-position for crisp line-by-line inking -->
 ## Scroll-fill text
 
 *Why:* Text that "inks in" as you scroll rewards reading and paces the page. Adon does it with a hard-stop gradient clipped to text, so it's crisp per line, not a blurry fade.
