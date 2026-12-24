@@ -82,6 +82,7 @@ The recipes are copy-ready CSS/HTML/JS. Your direction's `style.md` already hold
 
 A full landing page usually needs all of them; a single section or a small edit needs only its row. All GSAP plugins incl. SplitText are free since 3.13, load them from jsDelivr.
 
+<!-- Zero-build static defaults adapt automatically to existing React/Next/Vue project structures -->
 ### 4. Tech defaults
 
 - Single-file HTML with Tailwind CDN (or the project's existing stack — follow it if there is one). Put design tokens in CSS custom properties on `:root` so a palette swap is one edit.
