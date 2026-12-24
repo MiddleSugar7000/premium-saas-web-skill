@@ -68,6 +68,7 @@ Vertical testimonial columns: same idea with `flex-direction:column` and `transl
 ```
 Use NumberFlow or a GSAP tween for the monthly/yearly switch so digits roll instead of snapping.
 
+<!-- Oversized viewport-width wordmark cropped cleanly at bottom edge for editorial closure -->
 ## Footer wordmark
 
 A huge brand name spanning the full width at the very bottom (`font-size:20vw; line-height:.8; letter-spacing:-.06em`), partially cropped by `overflow:hidden`, filled with a vertical fade (`linear-gradient(#fff 0%, transparent 90%)` clipped to text, or `--line` color on light themes). It ends the page with a signature instead of a list of links.
