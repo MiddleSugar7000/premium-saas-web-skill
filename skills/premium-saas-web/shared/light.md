@@ -33,6 +33,7 @@ Tune by moving the erasers. Rule of thumb: light blobs at 100% saturation, erase
 
 A lighter variant for sections: one blob of accent at 25% opacity behind a heading, `filter:blur(120px)`.
 
+<!-- Architectural grid lines at 4-10% alpha establish Swiss editorial structure -->
 ## Hairline grid & column guides
 
 *Why:* Visible structure lines (Adon, OptimAI's faint verticals) make a page feel engineered. They cost nothing and instantly elevate a plain layout.
