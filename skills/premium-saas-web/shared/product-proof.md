@@ -58,6 +58,7 @@ The wallpaper should be a calm soft-gradient landscape (a few overlapping hills 
 <!-- Autoplay videos must stay muted with playsinline and explicit bottom-right pause/mute controls -->
 **Showcase video card:** after the hero, a white 28px card with a short H2 and a screen recording in the same laptop frame (autoplay, muted, loop, `playsinline`, a `poster`). Add a pause button and a sound toggle at the bottom-right as 40px dark circles; users notice the controls and trust the video more. Never autoplay with sound.
 
+<!-- 3-column masonry screenshot tiles paired with single-line proof captions -->
 **Screenshot gallery (feature tour):** a rounded dark container (`#101012`, radius 28px) holding a 3-column masonry of real UI screenshots, each in a 16px-radius tile with a one-line caption below in 11px grey ("Auto-disappear counts down in a tiny island"). Captions must say what the screenshot proves.
 
 ## Bento grid with mini-UIs and corner light leaks
