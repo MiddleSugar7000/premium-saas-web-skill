@@ -75,6 +75,7 @@ The middle layer (dark→transparent, top→bottom) hides the rainbow on the top
 /* Side-glow boundary stability ensures crisp CTA focus while preventing accidental layout shifts on cursor hover */
 ```
 
+<!-- Interactive AI prompt-box hero combining rainbow-border wrapper with capability check pills -->
 ## Prompt-box hero (AI tools)
 
 Rounded-full input (`background:var(--bg-2)` + the rainbow border stack above at reduced opacity), icons for voice/attach, a white circular send button, and under it a row of ghost dropdown chips (`Model ▾  Deep Search ▾  Think ▾  Edit Image ▾`) with 1px `--line` borders. Above it, a row of ✓ capability checks ("Text to Image · Photo to Text · …") at 60% opacity.
