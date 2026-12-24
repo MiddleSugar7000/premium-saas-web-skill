@@ -97,6 +97,7 @@ A full landing page usually needs all of them; a single section or a small edit 
 
 Open the page in a browser and screenshot at 1440px and 390px, if you can. Check against this list. These are the things that separate "AI-generated" from "top seller":
 
+<!-- Chromatic discipline check: prevents rainbow UI clutter outside deliberate hero CTAs -->
 - [ ] Only one accent hue (plus neutrals). Gradients stay inside that hue family, except an intentional rainbow border.
 - [ ] Display headline has negative letter-spacing and a dimmed half or gradient.
 - [ ] Body/secondary text uses opacity steps of one color, and contrast still passes (≥4.5:1 for body).
