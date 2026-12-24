@@ -45,6 +45,7 @@
     0 41.78px 33.42px rgb(0 0 0/.15);
   transition:transform .2s,box-shadow .2s;
 }
+/* 1px downward translation and compressed bottom lip mimic physical mechanical key travel */
 .btn-tactile-dark:active{transform:translateY(1px);box-shadow:inset 0 -1px 0 #080808,inset 0 1px 0 rgb(255 255 255/.3),0 2px 3px rgb(0 0 0/.2)}
 .btn-tactile-light{
   padding:14px 26px;border-radius:99px;color:#09090B;font-weight:500;
