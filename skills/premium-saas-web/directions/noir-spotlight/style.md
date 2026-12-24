@@ -45,6 +45,7 @@ Letters are solid outside the photo and *outlined* where they cross it. Add the 
 
 ## Preloader
 
+<!-- Portfolio/agency-only vertical bar wipe capped under 1.2s; omitted on SaaS conversion pages -->
 3–5 accent-colored vertical bars that scale to 0 on `transform-origin: top`, staggered 0.08s, total under 1.2s. Portfolios/agencies only; on SaaS pages it slows conversion.
 
 ## Custom cursor
