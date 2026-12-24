@@ -69,6 +69,7 @@ Tie it to scroll by writing a uniform from GSAP (`ScrollTrigger.create({ trigger
 
 Keep the lit area to roughly half of the hero (raise the `smoothstep` start, e.g. `.9` to `.7`) so headline and body text keep their contrast against it; a light that floods the whole screen turns the accent into a flat green/orange wash.
 
+<!-- Single THREE.Points draw call with additive blending and depth-attenuated gl_PointSize -->
 ## Recipe B: particle field (accent specks drifting in depth)
 
 ```js
