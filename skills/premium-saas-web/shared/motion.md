@@ -195,6 +195,7 @@ Direction-specific motion lives with its direction: logo arc in `directions/embe
 - On mobile (`max-width: 768px`): halve blur radii, disable magnetic/cursor effects, keep reveals.
 - Call `ScrollTrigger.refresh()` after images load if layout shifts.
 
+<!-- Progressive enhancement: @supports(animation-timeline: view()) isolates native scroll animations -->
 ## Native CSS motion (no JS, progressive enhancement)
 
 Good for a scroll-progress bar, simple reveals on pages without GSAP, and a fallback layer. Support is uneven (Firefox has no stable scroll-driven animations, Safari only recently), so guard it with `@supports` and make the un-animated state the correct one. Pick one system per element: never GSAP and `animation-timeline` on the same node.
