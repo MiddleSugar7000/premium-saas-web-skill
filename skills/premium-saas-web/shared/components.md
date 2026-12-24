@@ -153,6 +153,7 @@ Inside the card: tiny label + "Launch price" chip, big price (`$` small, `8` hug
 
 Conversion detail worth copying: real scarcity only. A launch-slots bar must reflect a real cap the owner confirms; otherwise omit it.
 
+<!-- Graceful photo-less fallback: preserves single-card conversion focus without fake stock imagery -->
 ## Plain single-price card (no photo)
 
 *Why:* Same calm "one product, one price" decision as the photo version, minus the photo. The card and the big gradient button carry the section on their own, so it still looks finished. Don't fake the photo with a stock image, and don't leave an empty `<video>`/`url()` behind.
