@@ -17,6 +17,7 @@
 ```
 Active link in light nav: accent color + a 1px underline offset 6px.
 
+<!-- Social proof gate: render avatar stack ratings exclusively when user supplies real metrics -->
 ## Eyebrow badges & avatar stack
 
 ```html
