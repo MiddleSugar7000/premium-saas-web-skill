@@ -55,6 +55,7 @@ Animate it in with a slight 3D tilt: `gsap.from('.mock',{rotateX:18,y:80,opacity
 ```
 The wallpaper should be a calm soft-gradient landscape (a few overlapping hills in the brand green works) so the dark menu pops. Build the menubar and menu in HTML, not a screenshot, so it stays crisp and can animate (menu rows fade in one by one; cursor SVG glides to "Open Dashboard"). Put the handwritten notes from `shared/components.md` beside the tray icon and the app icon. Under 900px, stack: copy first, device below at full width, no negative margin.
 
+<!-- Autoplay videos must stay muted with playsinline and explicit bottom-right pause/mute controls -->
 **Showcase video card:** after the hero, a white 28px card with a short H2 and a screen recording in the same laptop frame (autoplay, muted, loop, `playsinline`, a `poster`). Add a pause button and a sound toggle at the bottom-right as 40px dark circles; users notice the controls and trust the video more. Never autoplay with sound.
 
 **Screenshot gallery (feature tour):** a rounded dark container (`#101012`, radius 28px) holding a 3-column masonry of real UI screenshots, each in a 16px-radius tile with a one-line caption below in 11px grey ("Auto-disappear counts down in a tiny island"). Captions must say what the screenshot proves.
