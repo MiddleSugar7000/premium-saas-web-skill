@@ -1,0 +1,82 @@
+[
+ {
+  "product": "flowpilot",
+  "A": "v1.4",
+  "B": "v2",
+  "winner": "v2",
+  "margin": "clear",
+  "reason": "B shows the product working: legible Gmail, Notion and Slack scenes, with yellow highlights tracing each brief line to its action. A's glowing dark template feels generic, its demos small and dim.",
+  "loser_strength": "A's headline states the product instantly, and it covers pricing, FAQ and a clear Start free action.",
+  "cost_usd": 0.218
+ },
+ {
+  "product": "flowpilot",
+  "A": "v2",
+  "B": "v1.4",
+  "winner": "v2",
+  "margin": "slight",
+  "reason": "A shows one job moving through recognisable Gmail, Notion and Slack, with yellow highlights tracing each fact. Brief, log and permissions feel product-specific; B's glow, bento and pricing feel templated.",
+  "loser_strength": "B's headline states the product instantly, with a clear Start free action, pricing and FAQ that answer buying questions.",
+  "cost_usd": 0.223
+ },
+ {
+  "product": "szamlakor",
+  "A": "v1.4",
+  "B": "v2",
+  "winner": "v2",
+  "margin": "slight",
+  "reason": "B's headline sells the outcome, its first screen shows a nearly complete editable invoice, and the closing circle and debtor list make the brand idea product-specific. A's scenery is decorative.",
+  "loser_strength": "Memorable Balaton illustration, transparent pricing with a free tier, and a well-crafted interactive invoice demo.",
+  "cost_usd": 0.227
+ },
+ {
+  "product": "szamlakor",
+  "A": "v2",
+  "B": "v1.4",
+  "winner": "v2",
+  "margin": "slight",
+  "reason": "Sharper outcome headline, larger editable invoice, and a closing circle that turns the name into the payment story. The debtor list proves value; B's painted scenery is charming but unrelated to invoicing.",
+  "loser_strength": "Transparent pricing with a free tier, a memorable Balaton-style setting, trade-specific invoice examples, and a persistent phone CTA.",
+  "cost_usd": 0.227
+ },
+ {
+  "product": "clipnest",
+  "A": "v1.4",
+  "B": "v2",
+  "winner": "v2",
+  "margin": "clear",
+  "reason": "B's menu-bar nav, copied-over demo, with/without comparison, eggs and receipt pricing make the product instantly understood and unmistakably Clipnest; warmer, more specific voice than A's polished but familiar template.",
+  "loser_strength": "Tidier hero with offline and one-payment reassurance beside the button, plus a clear three-step explanation and polished phone layout.",
+  "cost_usd": 0.214
+ },
+ {
+  "product": "clipnest",
+  "A": "v2",
+  "B": "v1.4",
+  "winner": "v2",
+  "margin": "clear",
+  "reason": "A's nest-and-egg world, menu-bar page header, with/without comparison and receipt pricing belong only to Clipnest; warm, funny and clear. B is polished but follows a familiar app-template look.",
+  "loser_strength": "Hero states one payment, offline and no account beside the button; keyboard shortcut and three-step explanation are very clear.",
+  "cost_usd": 0.203
+ },
+ {
+  "product": "kilnly",
+  "A": "v1.4",
+  "B": "v2",
+  "winner": "v2",
+  "margin": "clear",
+  "reason": "B's glowing-kiln hero, firing sequence and 'Is my mug out yet?' to 'Your mug is out' story are unmistakably about this product; A's painted landscape feels like a familiar SaaS template.",
+  "loser_strength": "A shows the actual weekly kiln schedule in the first screen, plus a clearer pickup list and studio workflow.",
+  "cost_usd": 0.219
+ },
+ {
+  "product": "kilnly",
+  "A": "v2",
+  "B": "v1.4",
+  "winner": "v2",
+  "margin": "slight",
+  "reason": "A's glowing-kiln hero, firing sequence and \"Your mug is out\" payoff tell a story only this product could own; B is clearer on software but its pastoral landscape feels borrowed.",
+  "loser_strength": "Shows the real product immediately: weekly kiln schedule, loading tool, pickup list, and a very clean phone adaptation.",
+  "cost_usd": 0.209
+ }
+]

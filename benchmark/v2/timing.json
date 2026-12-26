@@ -1,0 +1,63 @@
+{
+ "flowpilot-v1.4": {
+  "minutes": 12.1,
+  "cost_usd": 2.86,
+  "turns": 30,
+  "model": "claude-opus-5-6"
+ },
+ "szamlakor-v1.4": {
+  "minutes": 9.8,
+  "cost_usd": 2.65,
+  "turns": 32,
+  "model": "claude-opus-5-6"
+ },
+ "clipnest-v1.4": {
+  "minutes": 9.0,
+  "cost_usd": 2.03,
+  "turns": 26,
+  "model": "claude-opus-5-6"
+ },
+ "kilnly-v1.4": {
+  "minutes": 12.8,
+  "cost_usd": 2.85,
+  "turns": 40,
+  "model": "claude-opus-5-6"
+ },
+ "flowpilot-v2": {
+  "minutes": 11.4,
+  "cost_usd": 3.06,
+  "turns": 59,
+  "model": "claude-opus-5-6"
+ },
+ "szamlakor-v2": {
+  "minutes": 8.9,
+  "cost_usd": 2.67,
+  "turns": 35,
+  "model": "claude-opus-5-6"
+ },
+ "clipnest-v2": {
+  "minutes": 10.3,
+  "cost_usd": 2.89,
+  "turns": 23,
+  "model": "claude-opus-5-6"
+ },
+ "kilnly-v2": {
+  "minutes": null,
+  "cost_usd": 3.44,
+  "turns": 10,
+  "model": "claude-opus-5-6",
+  "note": "The CLI reported 3.3 min for its last stretch only; wall time was about 27 min possibly because browser processes were being closed on the same machine meanwhile."
+ },
+ "overlap-v2": {
+  "minutes": 11.0,
+  "cost_usd": 3.09,
+  "turns": 36,
+  "model": "claude-opus-5-6"
+ },
+ "harbourbook-v2": {
+  "minutes": 13.4,
+  "cost_usd": 3.33,
+  "turns": 34,
+  "model": "claude-opus-5-6"
+ }
+}

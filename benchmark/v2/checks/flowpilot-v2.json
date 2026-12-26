@@ -1,0 +1,55 @@
+{
+ "url": "pages/flowpilot-v2/index.html",
+ "fails": 4,
+ "warns": 0,
+ "findings": [
+  {
+   "level": "FAIL",
+   "id": "native-select",
+   "msg": "opens the browser's own list: use the menu in shared/controls.md",
+   "el": "select \"a supplier emails a new date a customer \"",
+   "widths": [
+    1440,
+    768,
+    390,
+    320
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "native-select",
+   "msg": "opens the browser's own list: use the menu in shared/controls.md",
+   "el": "select \"update the order in Notion open a task i\"",
+   "widths": [
+    1440,
+    768,
+    390,
+    320
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "native-select",
+   "msg": "opens the browser's own list: use the menu in shared/controls.md",
+   "el": "select \"tell the owner in Slack post it in our t\"",
+   "widths": [
+    1440,
+    768,
+    390,
+    320
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "native-select",
+   "msg": "opens the browser's own list: use the menu in shared/controls.md",
+   "el": "select \"ask me ask the page owner leave it alone\"",
+   "widths": [
+    1440,
+    768,
+    390,
+    320
+   ]
+  }
+ ]
+}

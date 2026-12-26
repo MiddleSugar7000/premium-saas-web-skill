@@ -1,29 +1,37 @@
 # premium-saas-web
 
-> Open-source Agent Skill (SKILL.md) that teaches AI coding agents (Claude Code, OpenAI Codex, Cursor, Google Antigravity) to build premium SaaS, AI-product, agency and portfolio websites. It contains 4 design directions, 18 copy-ready CSS/HTML recipes and a GSAP + Lenis motion system measured from top-selling ThemeForest templates. MIT licensed. Made by MiddleSugar7000, a full-stack developer for hire.
+> Free, open-source Agent Skill (SKILL.md) that teaches AI coding agents such as Claude Code, OpenAI Codex, Cursor and Google Antigravity to design and build premium websites for SaaS products, AI tools, apps, agencies and portfolios. It works out a concept and a visual style from the product itself, shows the product at work, and checks the finished page in a real browser. Version 2.0.0, MIT licensed, by MiddleSugar7000.
 
 Install for any agent: `npx skills add MiddleSugar7000/premium-saas-web-skill`
 
-Benchmark (Claude Opus 5.5, 4 one-line prompts, isolated runs, no memory): 97.5% of automated design-quality checks passed with the skill vs 75% without. That costs about 11 min and $2.70 per page vs 2.3 min and $0.70.
+Key facts:
+- Input: one sentence is enough. Output: a single HTML file, or code in the project's existing stack.
+- Cost: $2.67 to $3.44 of API usage per page with Claude Opus 5.6 in six test builds, usually 9 to 13 minutes.
+- Benchmark, December 2026: in a blind comparison on four prompts, version 2 was preferred over version 1.4 in 8 of 8 judgements. The judge was Claude Opus 5.6, one build per version, so this is a small test.
+- Benchmark, October 2026: version 1 passed 97.5% of ten automated checks against 75% for plain Claude Opus 5.5 without the skill.
+- Requirements for the automatic page check: Node.js 22+ and Chrome, Edge or Chromium.
 
-<!-- Machine-readable skill index: maps core workflow, visual directions, and shared recipes for LLM agents -->
 ## Skill files
-- [SKILL.md](https://github.com/MiddleSugar7000/premium-saas-web-skill/blob/main/skills/premium-saas-web/SKILL.md): workflow, page rhythm, self-review checklist, anti-patterns
-- [directions/](https://github.com/MiddleSugar7000/premium-saas-web-skill/tree/main/skills/premium-saas-web/directions): Ember Dark, Tactile Light, Editorial Mono and Noir Spotlight, one folder each (tokens + signature techniques)
-- [shared/light.md](https://github.com/MiddleSugar7000/premium-saas-web-skill/blob/main/skills/premium-saas-web/shared/light.md): sculpted glow, backgrounds, hairline grid
-- [shared/typography.md](https://github.com/MiddleSugar7000/premium-saas-web-skill/blob/main/skills/premium-saas-web/shared/typography.md): display type, line-by-line scroll-fill text
-- [shared/product-proof.md](https://github.com/MiddleSugar7000/premium-saas-web-skill/blob/main/skills/premium-saas-web/shared/product-proof.md): browser mockup, bento mini-UIs
-- [shared/components.md](https://github.com/MiddleSugar7000/premium-saas-web-skill/blob/main/skills/premium-saas-web/shared/components.md): glass nav, badges, marquees, pricing, footer wordmark
-- [shared/logos.md](https://github.com/MiddleSugar7000/premium-saas-web-skill/blob/main/skills/premium-saas-web/shared/logos.md): real brand logos instead of letter placeholders
-- [shared/motion.md](https://github.com/MiddleSugar7000/premium-saas-web-skill/blob/main/skills/premium-saas-web/shared/motion.md): GSAP, ScrollTrigger, SplitText and Lenis setup, with gotchas
+- [SKILL.md](https://github.com/MiddleSugar7000/premium-saas-web-skill/blob/main/skills/premium-saas-web/SKILL.md): the workflow, from understanding the product to the final review
+- [own-style.md](https://github.com/MiddleSugar7000/premium-saas-web-skill/blob/main/skills/premium-saas-web/shared/own-style.md): how to derive a style and components from the product
+- [first-screen.md](https://github.com/MiddleSugar7000/premium-saas-web-skill/blob/main/skills/premium-saas-web/shared/first-screen.md): concepts for the hero
+- [scenes.md](https://github.com/MiddleSugar7000/premium-saas-web-skill/blob/main/skills/premium-saas-web/shared/scenes.md): structure of the page after the hero
+- [product-proof.md](https://github.com/MiddleSugar7000/premium-saas-web-skill/blob/main/skills/premium-saas-web/shared/product-proof.md): real screens, mockups and realistic data
+- [controls.md](https://github.com/MiddleSugar7000/premium-saas-web-skill/blob/main/skills/premium-saas-web/shared/controls.md): menus, forms, FAQs and pricing controls
+- [smooth.md](https://github.com/MiddleSugar7000/premium-saas-web-skill/blob/main/skills/premium-saas-web/shared/smooth.md): transitions that can be interrupted
+- [tells.md](https://github.com/MiddleSugar7000/premium-saas-web-skill/blob/main/skills/premium-saas-web/shared/tells.md): habits that make a page look AI-generated, and what to do instead
+- [review.md](https://github.com/MiddleSugar7000/premium-saas-web-skill/blob/main/skills/premium-saas-web/shared/review.md): independent review from screenshots
+- [check.mjs](https://github.com/MiddleSugar7000/premium-saas-web-skill/blob/main/skills/premium-saas-web/scripts/check.mjs): renders and checks a page at five widths, no dependencies
+- [Style kits](https://github.com/MiddleSugar7000/premium-saas-web-skill/blob/main/skills/premium-saas-web/directions/README.md): Quiet Precision, Calm Illustrated, Ember Dark, Tactile Light, Editorial Mono, Noir Spotlight, Warm Playful
 
-<!-- Agent-specific installation paths for Claude Code, Codex, Cursor, and Antigravity -->
 ## Install guides
-- [Claude Code](https://github.com/MiddleSugar7000/premium-saas-web-skill/blob/main/guides/claude-code.md): ~/.claude/skills/ or plugin marketplace
-- [OpenAI Codex](https://github.com/MiddleSugar7000/premium-saas-web-skill/blob/main/guides/codex.md): ~/.codex/skills/
-- [Cursor](https://github.com/MiddleSugar7000/premium-saas-web-skill/blob/main/guides/cursor.md): ~/.cursor/skills/ or .cursor/skills/
-- [Google Antigravity](https://github.com/MiddleSugar7000/premium-saas-web-skill/blob/main/guides/antigravity.md): ~/.gemini/antigravity/skills/ or .agents/skills/
+- [Claude Code](https://github.com/MiddleSugar7000/premium-saas-web-skill/blob/main/guides/claude-code.md)
+- [OpenAI Codex](https://github.com/MiddleSugar7000/premium-saas-web-skill/blob/main/guides/codex.md)
+- [Cursor](https://github.com/MiddleSugar7000/premium-saas-web-skill/blob/main/guides/cursor.md)
+- [Google Antigravity](https://github.com/MiddleSugar7000/premium-saas-web-skill/blob/main/guides/antigravity.md)
 
-## Demo and benchmark
-- [Before/after demo](https://middlesugar7000.github.io/premium-saas-web-skill/)
-- [Benchmark method and raw results](https://github.com/MiddleSugar7000/premium-saas-web-skill/tree/main/benchmark)
+## Examples and benchmark
+- [Live demo](https://middlesugar7000.github.io/premium-saas-web-skill/)
+- [Harbourbook](https://middlesugar7000.github.io/premium-saas-web-skill/demos/v2/harbourbook/), [Overlap](https://middlesugar7000.github.io/premium-saas-web-skill/demos/v2/overlap/), [Kilnly](https://middlesugar7000.github.io/premium-saas-web-skill/demos/v2/kilnly/), [Flowpilot](https://middlesugar7000.github.io/premium-saas-web-skill/demos/v2/flowpilot/), [Clipnest](https://middlesugar7000.github.io/premium-saas-web-skill/demos/v2/clipnest/), [Számlakör, Hungarian](https://middlesugar7000.github.io/premium-saas-web-skill/demos/v2/szamlakor/): unedited pages built from one-line prompts
+- [Version 2 benchmark: method, pages, raw results and limitations](https://github.com/MiddleSugar7000/premium-saas-web-skill/blob/main/benchmark/v2/README.md)
+- [Original benchmark, with and without the skill](https://github.com/MiddleSugar7000/premium-saas-web-skill/blob/main/benchmark/README.md)

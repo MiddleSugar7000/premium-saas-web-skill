@@ -1,0 +1,30 @@
+{
+ "url": "pages/kilnly-v1.4/index.html",
+ "fails": 0,
+ "warns": 2,
+ "findings": [
+  {
+   "level": "WARN",
+   "id": "empty",
+   "msg": "571px of empty page from y=5232",
+   "el": "",
+   "widths": [
+    1440,
+    390,
+    320
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "many-buttons",
+   "msg": "3 filled buttons on the first screen",
+   "el": "a.btn \"Get started\"",
+   "widths": [
+    1440,
+    768,
+    390,
+    320
+   ]
+  }
+ ]
+}

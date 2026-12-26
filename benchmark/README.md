@@ -1,5 +1,7 @@
 # Benchmark: premium-saas-web vs plain Claude
 
+> This is the original test of version 1. The newer test is in [`v2/`](v2/README.md).
+
 **Model:** Claude Opus 5.5 (`claude-opus-5-5`) · **Date:** 2026-10-01 · **Runs:** 4 prompts × 2 configurations
 
 ## Method

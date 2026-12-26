@@ -1,0 +1,16 @@
+{
+ "url": "pages/szamlakor-v2/index.html",
+ "fails": 1,
+ "warns": 0,
+ "findings": [
+  {
+   "level": "FAIL",
+   "id": "overflow",
+   "msg": "something is 356px wide on a 320px phone",
+   "el": "span \"Kimegy a számla,\"",
+   "widths": [
+    320
+   ]
+  }
+ ]
+}

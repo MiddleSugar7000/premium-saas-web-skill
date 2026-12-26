@@ -3,30 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>premium-saas-web: before/after demo of an Agent Skill for premium SaaS websites</title>
-<meta name="description" content="Same prompt, same model (Claude Opus 5.5), one skill. Before/after comparison of landing pages built with and without premium-saas-web, an open-source Agent Skill for Claude Code, Codex, Cursor and Antigravity.">
+<title>premium-saas-web: landing page design skill for Claude Code, Codex and Cursor</title>
+<meta name="description" content="Free Agent Skill that makes Claude Code, Codex, Cursor and Antigravity build SaaS landing pages with a design of their own. See six live pages made from one-line prompts, plus the benchmark.">
 <link rel="canonical" href="https://middlesugar7000.github.io/premium-saas-web-skill/">
 <meta name="author" content="MiddleSugar7000">
 <meta property="og:type" content="website">
-<meta property="og:title" content="premium-saas-web: premium SaaS websites from a one-line prompt">
-<meta property="og:description" content="Before/after demo tested with Claude Opus 5.5. Open-source Agent Skill for Claude Code, Codex, Cursor and Antigravity.">
+<meta property="og:title" content="Six one-line prompts. Six different websites.">
+<meta property="og:description" content="premium-saas-web is a free Agent Skill that gives every product its own landing page design. Live examples and benchmark.">
 <meta property="og:url" content="https://middlesugar7000.github.io/premium-saas-web-skill/">
-<meta property="og:image" content="https://middlesugar7000.github.io/premium-saas-web-skill/og.png">
+<meta property="og:image" content="https://middlesugar7000.github.io/premium-saas-web-skill/og.jpg">
 <meta property="og:image:width" content="2560"><meta property="og:image:height" content="1280">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://middlesugar7000.github.io/premium-saas-web-skill/og.png">
+<meta name="twitter:image" content="https://middlesugar7000.github.io/premium-saas-web-skill/og.jpg">
 <meta name="theme-color" content="#0D1017">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600&family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[
- {"@type":"SoftwareSourceCode","name":"premium-saas-web","description":"Open-source Agent Skill (SKILL.md) that teaches Claude Code, OpenAI Codex, Cursor and Google Antigravity to build premium SaaS, AI, agency and portfolio websites.","codeRepository":"https://github.com/MiddleSugar7000/premium-saas-web-skill","programmingLanguage":["HTML","CSS","JavaScript","Markdown"],"license":"https://opensource.org/licenses/MIT","author":{"@type":"Person","name":"MiddleSugar7000","url":"https://github.com/MiddleSugar7000"},"keywords":"agent skill, SKILL.md, Claude Code skill, Codex skill, Cursor skill, Antigravity skill, SaaS landing page, web design, Tailwind CSS, GSAP"},
- {"@type":"FAQPage","mainEntity":[
-  {"@type":"Question","name":"What is premium-saas-web?","acceptedAnswer":{"@type":"Answer","text":"An open-source Agent Skill (a SKILL.md folder) that teaches AI coding agents to build premium SaaS, AI-product, agency and portfolio websites, with 4 design directions, 18 CSS recipes and a GSAP + Lenis motion system."}},
-  {"@type":"Question","name":"Which agents does it work with?","acceptedAnswer":{"@type":"Answer","text":"Claude Code, OpenAI Codex, Cursor and Google Antigravity, plus any agent that supports the SKILL.md standard. Install with: npx skills add MiddleSugar7000/premium-saas-web-skill"}},
-  {"@type":"Question","name":"How was it tested?","acceptedAnswer":{"@type":"Answer","text":"With Claude Opus 5.5 in isolated runs: the same four one-line prompts with and without the skill. With the skill 97.5% of automated quality checks passed, without it 75%."}}]}
-]}
+{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","name":"premium-saas-web","description":"A free, open-source Agent Skill that teaches AI coding agents to design and build premium websites for SaaS products, AI tools, apps, agencies and portfolios. It works out a concept and a style from the product itself, then checks the finished page in a real browser.","codeRepository":"https://github.com/MiddleSugar7000/premium-saas-web-skill","programmingLanguage":["HTML","CSS","JavaScript","Markdown"],"license":"https://opensource.org/licenses/MIT","author":{"@type":"Person","name":"MiddleSugar7000","url":"https://github.com/MiddleSugar7000"},"keywords":"agent skill, SKILL.md, Claude Code skill, landing page design, AI website design, SaaS landing page, Codex skill, Cursor skill, Antigravity skill","version":"2.0.0","dateModified":"2026-12-26"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is premium-saas-web?","acceptedAnswer":{"@type":"Answer","text":"A free, open-source Agent Skill that teaches AI coding agents to design and build premium websites for SaaS products, AI tools, apps, agencies and portfolios. It works out a concept and a style from the product itself, then checks the finished page in a real browser."}},{"@type":"Question","name":"Which AI coding agents does it work with?","acceptedAnswer":{"@type":"Answer","text":"There are install guides for Claude Code, OpenAI Codex, Cursor and Google Antigravity, and any agent that reads the SKILL.md format can use it. The published benchmarks were run only in Claude Code. Install: npx skills add MiddleSugar7000/premium-saas-web-skill"}},{"@type":"Question","name":"How do I stop AI from making generic-looking websites?","acceptedAnswer":{"@type":"Answer","text":"Give it real product material, rule out the first idea it would reach for, and check the rendered page instead of the code. The skill builds these steps into the agent's work."}},{"@type":"Question","name":"How was it tested?","acceptedAnswer":{"@type":"Answer","text":"Claude Opus 5.6 built four products with version 1.4 and version 2. In a blind comparison, version 2 was preferred in 8 of 8 judgements. The judge was also Claude Opus 5.6 and there was one build per version, so it is a small test. In an earlier test, version 1 passed 97.5% of automated checks against 75% without the skill."}},{"@type":"Question","name":"How much does a page cost to build?","acceptedAnswer":{"@type":"Answer","text":"The six version 2 test pages cost $2.67 to $3.44 each in API usage. Most took 9 to 13 minutes."}},{"@type":"Question","name":"Does it work with Next.js, React or Tailwind CSS?","acceptedAnswer":{"@type":"Answer","text":"Yes. In an existing project it follows your stack. In an empty folder it writes a single HTML file."}},{"@type":"Question","name":"Is it free for client work?","acceptedAnswer":{"@type":"Answer","text":"Yes. The MIT license allows commercial use."}}]}]}
 </script>
 <style>
 :root{
@@ -53,9 +47,8 @@ img{display:block;max-width:100%;height:auto}
 @media(max-width:760px){.nav ul{display:none}}
 
 /* buttons */
-.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:999px;font:500 15px/1.2 var(--mono);transition:transform .25s}
-.btn:hover{transform:translateY(-2px)}
-.btn svg{transition:transform .3s}.btn:hover svg{transform:translateX(3px)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:999px;font:500 15px/1.2 var(--mono);transition:filter .2s}
+.btn:hover{filter:brightness(1.12)}
 .btn-white{background:linear-gradient(90deg,#DBE2E6,#fff 72%);color:#0D1017;position:relative;isolation:isolate}
 .btn-white::after{content:"";position:absolute;z-index:-1;right:0;top:50%;translate:0 -50%;width:80px;height:46px;border-radius:999px;background:linear-gradient(270deg,#5A9FFF,rgb(255 250 107/.2));filter:blur(12px)}
 .btn-ghost{border:1px solid var(--line-2);background:rgb(255 255 255/.04);color:#fff}
@@ -128,7 +121,7 @@ section{padding:110px 0}
 .stat{padding:28px;border-radius:20px;background:var(--bg-2);border:1px solid var(--line);position:relative;overflow:hidden}
 .stat::before{content:"";position:absolute;top:-40%;right:-30%;width:70%;height:70%;border-radius:50%;background:radial-gradient(circle,rgb(255 115 0/.35),transparent 70%);filter:blur(30px)}
 .stat b{display:block;font:600 44px/1 var(--display);letter-spacing:-.04em}
-.stat b span{font-size:20px;color:rgb(255 255 255/.4);font-weight:400}
+.stat b span{font-size:20px;color:rgb(255 255 255/.7);font-weight:400}
 .stat p{margin-top:10px;font-size:14px;color:rgb(255 255 255/.55)}
 @media(max-width:900px){.stats{grid-template-columns:1fr 1fr}}
 .note{margin-top:20px;font-size:14px;color:rgb(255 255 255/.5)}
@@ -170,16 +163,16 @@ footer{padding:80px 0 0;border-top:1px solid var(--line);overflow:hidden}
 .foot a:hover{color:#fff}
 .wordmark{font:600 clamp(40px,10.5vw,160px)/.8 var(--display);letter-spacing:-.06em;text-align:center;margin-top:60px;translate:0 18%;background:linear-gradient(#fff 0%,rgb(255 255 255/0) 85%);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
 
-.reveal{opacity:0;translate:0 30px;transition:opacity .9s cubic-bezier(.2,.8,.2,1),translate .9s cubic-bezier(.2,.8,.2,1)}
-.reveal.in{opacity:1;translate:0 0}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;translate:0 0}}
-</style>
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.exs{display:grid;grid-template-columns:1fr 1fr;gap:40px 28px}.ex img{width:100%;border-radius:14px;margin-bottom:14px}.ex b{display:block;font-size:19px;font-weight:600}.ex span{color:rgb(255 255 255/.7);font-size:16px}.ex:hover b{text-decoration:underline;text-underline-offset:4px}.ex:focus-visible{outline:2px solid #fff;outline-offset:6px;border-radius:14px}
+@media(max-width:760px){.exs{grid-template-columns:1fr}}
+.lead{max-width:60ch!important}.brand{min-height:44px}#cmps{min-height:2590px}@media(min-width:760px){#cmps{min-height:3060px}}@media(min-width:1000px){#cmps{min-height:3600px}}@media(min-width:1240px){#cmps{min-height:4000px}}</style>
 </head>
 <body>
 
 <nav class="nav" aria-label="Main">
   <a class="brand" href="#top"><img src="favicon.svg" width="28" height="28" alt=""> premium-saas-web</a>
-  <ul><li><a href="#demo">Demo</a></li><li><a href="#benchmark">Benchmark</a></li><li><a href="#install">Install</a></li><li><a href="#faq">FAQ</a></li></ul>
+  <ul><li><a href="#examples">Examples</a></li><li><a href="#benchmark">Benchmark</a></li><li><a href="#install">Install</a></li><li><a href="#faq">FAQ</a></li></ul>
   <a class="btn btn-white" href="https://github.com/MiddleSugar7000/premium-saas-web-skill" style="padding:10px 18px;font-size:14px">GitHub <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></a>
 </nav>
 
@@ -187,20 +180,26 @@ footer{padding:80px 0 0;border-top:1px solid var(--line);overflow:hidden}
   <div class="glow" aria-hidden="true"><span class="g1"></span><span class="g2"></span><span class="e1"></span><span class="e2"></span></div>
   <div class="dots" aria-hidden="true"></div>
   <div class="wrap">
-    <span class="eyebrow"><i></i> Tested with Claude Opus 5.5 · isolated runs · no memory</span>
-    <h1>Same prompt. Same model. <span class="dim">One skill.</span></h1>
-    <p class="lead">premium-saas-web is an open-source Agent Skill that makes Claude Code, Codex, Cursor and Antigravity build SaaS websites that look like top-selling templates. Drag the sliders and compare.</p>
+    <h1>One sentence in. A website with its own design out.</h1>
+    <p class="lead">premium-saas-web is a free Agent Skill for Claude Code, Codex, Cursor and Antigravity. It finds the style in your product, builds the page, then checks it in a real browser.</p>
     <div class="cta">
-      <a class="btn btn-rainbow" href="#demo">See before / after <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></a>
+      <a class="btn btn-rainbow" href="#examples">See six live pages <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></a>
     </div>
     <button class="cmd" id="copy" type="button" title="Copy install command"><b>$</b> npx skills add MiddleSugar7000/premium-saas-web-skill <small id="copied">copy</small></button>
   </div>
 </header>
 
 <main>
+<section id="examples" style="padding-top:40px">
+  <div class="wrap">
+    <div class="head"><h2>Six one-line prompts, six designs</h2>
+      <p class="muted" style="margin-top:16px">Unedited pages from Claude Opus 5.6 with version 2 of the skill. The products are fictional. Open one to try it.</p></div>
+    <div class="exs"><a class="ex" href="demos/v2/harbourbook/"><img src="img/v2/harbourbook-v2.jpg" alt="Harbourbook landing page built by Claude Opus 5.6 with premium-saas-web" width="1440" height="900"><b>Harbourbook</b><span>Marina berth management</span></a><a class="ex" href="demos/v2/overlap/"><img src="img/v2/overlap-v2.jpg" alt="Overlap landing page built by Claude Opus 5.6 with premium-saas-web" width="1440" height="900"><b>Overlap</b><span>Meetings across time zones</span></a><a class="ex" href="demos/v2/kilnly/"><img src="img/v2/kilnly-v2.jpg" alt="Kilnly landing page built by Claude Opus 5.6 with premium-saas-web" width="1440" height="900" loading="lazy"><b>Kilnly</b><span>Pottery studio software</span></a><a class="ex" href="demos/v2/flowpilot/"><img src="img/v2/flowpilot-v2.jpg" alt="Flowpilot landing page built by Claude Opus 5.6 with premium-saas-web" width="1440" height="900" loading="lazy"><b>Flowpilot</b><span>AI agents for Slack, Notion and Gmail</span></a><a class="ex" href="demos/v2/clipnest/"><img src="img/v2/clipnest-v2.jpg" alt="Clipnest landing page built by Claude Opus 5.6 with premium-saas-web" width="1440" height="900" loading="lazy"><b>Clipnest</b><span>Clipboard manager for Mac and Windows</span></a><a class="ex" href="demos/v2/szamlakor/"><img src="img/v2/szamlakor-v2.jpg" alt="Számlakör landing page built by Claude Opus 5.6 with premium-saas-web" width="1440" height="900" loading="lazy"><b>Számlakör</b><span>Online invoicing, in Hungarian</span></a></div>
+  </div>
+</section>
 <section id="demo" style="padding-top:40px">
   <div class="wrap">
-    <div class="head reveal"><p class="kicker">Before / after</p><h2>Four one-line prompts. <span class="dim">No style instructions.</span></h2>
+    <div class="head"><h2>Where it started: version 1, with and without the skill</h2>
       <p class="muted" style="margin-top:16px">Left of the handle: plain Claude Opus 5.5. Right: the same model with the skill. The prompts were written in Hungarian, so the pages were generated in Hungarian and then translated to English for this demo (text only, nothing re-generated). Use the tabs under each prompt to open the live pages and see the motion.</p></div>
     <div id="cmps"></div>
   </div>
@@ -208,22 +207,22 @@ footer{padding:80px 0 0;border-top:1px solid var(--line);overflow:hidden}
 
 <section id="benchmark" style="padding-top:20px">
   <div class="wrap">
-    <div class="head reveal"><p class="kicker">Benchmark · Claude Opus 5.5</p><h2>Measured, not vibes. <span class="dim">Including the trade-offs.</span></h2></div>
-    <div class="stats reveal">
-      <div class="stat"><b>98%<span> / 75%</span></b><p>automated quality checks passed, with vs. without the skill</p></div>
-      <div class="stat"><b>+22.5<span> pts</span></b><p>tokens on :root, glows, hairlines, scroll motion, reduced-motion, no lorem</p></div>
-      <div class="stat"><b>~11<span> min</span></b><p>per page with the skill (vs ~2.3 min). It plans, builds, then reviews itself in a browser.</p></div>
-      <div class="stat"><b>~$2.70</b><p>API cost per page with the skill (vs ~$0.70). Richer pages cost more tokens.</p></div>
+    <div class="head"><h2>Benchmark, with its limits</h2></div>
+    <div class="stats">
+      <div class="stat"><b>8<span> of 8</span></b><p>blind judgements preferred version 2 over version 1.4, on four products, each pair judged in both orders</p></div>
+      <div class="stat"><b>0<span> / 13</span></b><p>warnings for a generic look on those four pages, version 2 against version 1.4</p></div>
+      <div class="stat"><b>~$3</b><p>of API usage per page with Claude Opus 5.6, against $2.60 with version 1.4</p></div>
+      <div class="stat"><b>98%<span> / 75%</span></b><p>automated checks passed by version 1 with and without the skill, with Claude Opus 5.5</p></div>
     </div>
-    <p class="note">Method, scoring script and raw results: <a href="https://github.com/MiddleSugar7000/premium-saas-web-skill/tree/main/benchmark">github.com/MiddleSugar7000/premium-saas-web-skill/benchmark</a></p>
+    <p class="note">A small test: one build per version, and the judge was also Claude Opus 5.6. The warning check measures rules that version 2 teaches. Method, pages and raw results: <a href="https://github.com/MiddleSugar7000/premium-saas-web-skill/blob/main/benchmark/v2/README.md">version 2 benchmark</a></p>
   </div>
 </section>
 
 <section id="install">
   <div class="wrap">
-    <div class="head reveal"><p class="kicker">Install</p><h2>One folder. <span class="dim">Every agent.</span></h2></div>
-    <pre class="reveal"><span style="color:#FF7300">$</span> npx skills add MiddleSugar7000/premium-saas-web-skill</pre>
-    <div class="agents reveal">
+    <div class="head"><h2>Install it in your agent</h2></div>
+    <pre class=""><span style="color:#FF7300">$</span> npx skills add MiddleSugar7000/premium-saas-web-skill</pre>
+    <div class="agents">
       <a class="agent" href="https://github.com/MiddleSugar7000/premium-saas-web-skill/blob/main/guides/claude-code.md"><h3>Claude Code</h3><code>~/.claude/skills/</code><span>Guide →</span></a>
       <a class="agent" href="https://github.com/MiddleSugar7000/premium-saas-web-skill/blob/main/guides/codex.md"><h3>OpenAI Codex</h3><code>~/.codex/skills/</code><span>Guide →</span></a>
       <a class="agent" href="https://github.com/MiddleSugar7000/premium-saas-web-skill/blob/main/guides/cursor.md"><h3>Cursor</h3><code>~/.cursor/skills/</code><span>Guide →</span></a>
@@ -234,11 +233,14 @@ footer{padding:80px 0 0;border-top:1px solid var(--line);overflow:hidden}
 
 <section id="faq" style="padding-top:40px">
   <div class="wrap">
-    <div class="head reveal"><p class="kicker">FAQ</p><h2>Questions</h2></div>
-    <details><summary>What is premium-saas-web?</summary><p>An open-source Agent Skill: a folder with a SKILL.md file and three reference files. It teaches AI coding agents to build premium SaaS, AI-product, agency and portfolio websites using 4 design directions, 18 copy-ready CSS/HTML recipes and a GSAP + Lenis motion system, all measured from top-selling ThemeForest templates.</p></details>
-    <details><summary>Which AI agents does it work with?</summary><p>Claude Code, OpenAI Codex, Cursor and Google Antigravity, plus any agent that reads the SKILL.md standard. <code class="mono">npx skills add MiddleSugar7000/premium-saas-web-skill</code> installs it for all of them.</p></details>
-    <details><summary>How was it tested?</summary><p>With Claude Opus 5.5. The same four one-line prompts ran in separate claude -p processes in empty folders with no memory, once with the skill and once without. 97.5% of automated checks passed with the skill, 75% without. The pages above are the unedited output.</p></details>
-    <details><summary>Is it free for client work?</summary><p>Yes, it's MIT licensed.</p></details>
+    <div class="head"><h2>Questions</h2></div>
+    <details><summary>What is premium-saas-web?</summary><p>A free, open-source Agent Skill that teaches AI coding agents to design and build premium websites for SaaS products, AI tools, apps, agencies and portfolios. It works out a concept and a style from the product itself, then checks the finished page in a real browser.</p></details>
+    <details><summary>Which AI coding agents does it work with?</summary><p>There are install guides for Claude Code, OpenAI Codex, Cursor and Google Antigravity, and any agent that reads the SKILL.md format can use it. The published benchmarks were run only in Claude Code. Install: npx skills add MiddleSugar7000/premium-saas-web-skill</p></details>
+    <details><summary>How do I stop AI from making generic-looking websites?</summary><p>Give it real product material, rule out the first idea it would reach for, and check the rendered page instead of the code. The skill builds these steps into the agent's work.</p></details>
+    <details><summary>How was it tested?</summary><p>Claude Opus 5.6 built four products with version 1.4 and version 2. In a blind comparison, version 2 was preferred in 8 of 8 judgements. The judge was also Claude Opus 5.6 and there was one build per version, so it is a small test. In an earlier test, version 1 passed 97.5% of automated checks against 75% without the skill.</p></details>
+    <details><summary>How much does a page cost to build?</summary><p>The six version 2 test pages cost $2.67 to $3.44 each in API usage. Most took 9 to 13 minutes.</p></details>
+    <details><summary>Does it work with Next.js, React or Tailwind CSS?</summary><p>Yes. In an existing project it follows your stack. In an empty folder it writes a single HTML file.</p></details>
+    <details><summary>Is it free for client work?</summary><p>Yes. The MIT license allows commercial use.</p></details>
   </div>
 </section>
 </main>
@@ -261,7 +263,7 @@ const demos = [
 const root = document.getElementById("cmps");
 for (const d of demos) {
   const el = document.createElement("article");
-  el.className = "cmp reveal";
+  el.className = "cmp";
   el.innerHTML = `
     <div class="cmp-top">
       <div><p class="kicker" style="margin:0 0 6px">${d.kind}</p><h3>${d.title}</h3><p class="prompt">Prompt: <em>"${d.prompt}"</em></p></div>
@@ -318,8 +320,6 @@ for (const d of demos) {
   };
   tabs.forEach(t => t.addEventListener("click", () => show(t.dataset.view)));
 }
-const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });
-document.querySelectorAll(".reveal").forEach(n => io.observe(n));
 document.getElementById("copy").addEventListener("click", async () => {
   try { await navigator.clipboard.writeText("npx skills add MiddleSugar7000/premium-saas-web-skill"); document.getElementById("copied").textContent = "copied ✓"; } catch (e) {}
 });

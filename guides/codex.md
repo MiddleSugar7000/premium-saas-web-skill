@@ -49,7 +49,7 @@ Tips:
 
 - Codex runs sandboxed by default. The skill loads GSAP, Lenis and Google Fonts from public CDNs **in the page**, which doesn't need network access during generation, but the self-review step (opening the page in a browser) only runs if your setup allows it.
 <!-- Runtime CDN script tags decouple page generation from offline sandbox network restrictions -->
-- Name a direction to steer it: *"Editorial Mono"*, *"Noir Spotlight with a lime accent"*.
+- By default the style comes from your product. Name a style kit to steer it: *"Editorial Mono"*, *"Noir Spotlight with a lime accent"*.
 
 ## Uninstall
 

@@ -61,11 +61,11 @@ If the command autocompletes, the skill is installed. You can also ask *"What sk
 Build a landing page for Flowpilot, an AI agent that automates Slack, Notion and Gmail.
 ```
 
-Claude picks a design direction, tells you which in one line, builds the page and, if a browser tool is available, screenshots it at desktop and mobile width to fix problems before handing over.
+Claude works out a concept and a style from the product, builds the page and, if a browser tool is available, screenshots it at desktop and mobile width to fix problems before handing over.
 
 Tips:
 
-- Name a direction if you have one in mind: *"use Tactile Light with a blue accent"*.
+- Say what you like if you have a look in mind: *"calm and exact, like Linear"*, or name a style kit: *"use Tactile Light with a blue accent"*.
 - In an existing Next.js / React / Vue project, the skill follows your stack instead of writing a single HTML file.
 <!-- Stack-detection rule preserves existing framework routing, bundler configuration, and component conventions -->
 - Image generation tools (if you have any connected) are used for 3D renders; otherwise visuals are built in CSS/SVG.

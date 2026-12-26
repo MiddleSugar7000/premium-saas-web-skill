@@ -1,0 +1,336 @@
+{
+ "url": "pages/clipnest-v1.4/index.html",
+ "fails": 28,
+ "warns": 2,
+ "findings": [
+  {
+   "level": "FAIL",
+   "id": "contrast",
+   "msg": "contrast 1.5:1, needs 3",
+   "el": "span.w \"You\"",
+   "widths": [
+    1440,
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "contrast",
+   "msg": "contrast 1.5:1, needs 3",
+   "el": "span.w \"copy\"",
+   "widths": [
+    1440,
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "contrast",
+   "msg": "contrast 1.5:1, needs 3",
+   "el": "span.w \"an\"",
+   "widths": [
+    1440,
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "contrast",
+   "msg": "contrast 1.5:1, needs 3",
+   "el": "span.w \"address.\"",
+   "widths": [
+    1440,
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "contrast",
+   "msg": "contrast 1.5:1, needs 3",
+   "el": "span.w \"Then\"",
+   "widths": [
+    1440,
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "contrast",
+   "msg": "contrast 1.5:1, needs 3",
+   "el": "span.w \"link\"",
+   "widths": [
+    1440,
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "contrast",
+   "msg": "contrast 1.5:1, needs 3",
+   "el": "span.w \"bit\"",
+   "widths": [
+    1440,
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "contrast",
+   "msg": "contrast 1.5:1, needs 3",
+   "el": "span.w \"of\"",
+   "widths": [
+    1440,
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "contrast",
+   "msg": "contrast 1.5:1, needs 3",
+   "el": "span.w \"code\"",
+   "widths": [
+    1440,
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "contrast",
+   "msg": "contrast 1.5:1, needs 3",
+   "el": "span.w \"Need\"",
+   "widths": [
+    1440,
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "contrast",
+   "msg": "contrast 1.5:1, needs 3",
+   "el": "span.w \"one\"",
+   "widths": [
+    1440,
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "contrast",
+   "msg": "contrast 1.5:1, needs 3",
+   "el": "span.w \"back?\"",
+   "widths": [
+    1440,
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "contrast",
+   "msg": "contrast 1.5:1, needs 3",
+   "el": "span.w \"Press\"",
+   "widths": [
+    1440,
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "contrast",
+   "msg": "contrast 1.5:1, needs 3",
+   "el": "span.w \"three\"",
+   "widths": [
+    1440,
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "contrast",
+   "msg": "contrast 1.5:1, needs 3",
+   "el": "span.w \"keys\"",
+   "widths": [
+    1440,
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "contrast",
+   "msg": "contrast 1.5:1, needs 3",
+   "el": "span.w \"and\"",
+   "widths": [
+    1440,
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "contrast",
+   "msg": "contrast 1.5:1, needs 3",
+   "el": "span.w \"the\"",
+   "widths": [
+    1440,
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "contrast",
+   "msg": "contrast 1.5:1, needs 3",
+   "el": "span.w \"list\"",
+   "widths": [
+    1440,
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "contrast",
+   "msg": "contrast 1.5:1, needs 3",
+   "el": "span.w \"opens.\"",
+   "widths": [
+    1440,
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "contrast",
+   "msg": "contrast 1.5:1, needs 3",
+   "el": "span.w \"Pick\"",
+   "widths": [
+    1440,
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "contrast",
+   "msg": "contrast 1.5:1, needs 3",
+   "el": "span.w \"it,\"",
+   "widths": [
+    1440,
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "contrast",
+   "msg": "contrast 1.5:1, needs 3",
+   "el": "span.w \"it\"",
+   "widths": [
+    1440,
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "contrast",
+   "msg": "contrast 1.5:1, needs 3",
+   "el": "span.w \"pastes\"",
+   "widths": [
+    1440,
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "contrast",
+   "msg": "contrast 1.5:1, needs 3",
+   "el": "span.w \"right\"",
+   "widths": [
+    1440,
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "contrast",
+   "msg": "contrast 1.5:1, needs 3",
+   "el": "span.w \"where\"",
+   "widths": [
+    1440,
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "contrast",
+   "msg": "contrast 1.5:1, needs 3",
+   "el": "span.w \"you\"",
+   "widths": [
+    1440,
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "contrast",
+   "msg": "contrast 1.5:1, needs 3",
+   "el": "span.w \"were\"",
+   "widths": [
+    1440,
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "contrast",
+   "msg": "contrast 1.5:1, needs 3",
+   "el": "span.w \"typing.\"",
+   "widths": [
+    1440,
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "empty",
+   "msg": "395px of empty page from y=3985",
+   "el": "",
+   "widths": [
+    320
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "faded-headline",
+   "msg": "part of the headline is greyed out",
+   "el": "span.w1 \"Copied\"",
+   "widths": [
+    1440,
+    768,
+    390,
+    320
+   ]
+  }
+ ]
+}

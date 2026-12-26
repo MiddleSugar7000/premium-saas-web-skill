@@ -1,0 +1,89 @@
+{
+ "url": "pages/flowpilot-v1.4/index.html",
+ "fails": 2,
+ "warns": 6,
+ "findings": [
+  {
+   "level": "FAIL",
+   "id": "contrast",
+   "msg": "contrast 1.1:1, needs 4.5",
+   "el": "p.lead \"Pick the task everyone forgets. Write it\"",
+   "widths": [
+    320
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "layout-shift",
+   "msg": "content moved while loading (CLS 0.13)",
+   "el": "",
+   "widths": [
+    768
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "empty",
+   "msg": "439px of empty page from y=11005",
+   "el": "",
+   "widths": [
+    320
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "faded-headline",
+   "msg": "part of the headline is greyed out",
+   "el": "div \"in\"",
+   "widths": [
+    1440,
+    768,
+    390,
+    320
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "gradient-text",
+   "msg": "5 gradient texts",
+   "el": "div.line \"A customer asks in Slack. Someone\"",
+   "widths": [
+    1440,
+    768,
+    390,
+    320
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "mono-labels",
+   "msg": "9 monospaced texts outside code",
+   "el": "a.btn \"Start free\"",
+   "widths": [
+    1440,
+    768,
+    390,
+    320
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "no-subject",
+   "msg": "pictures, canvas and marked subjects cover 0% of the first screen (mark an HTML-built subject with data-subject)",
+   "el": "",
+   "widths": [
+    1440,
+    768
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "outlined-cards",
+   "msg": "three or more boxes separated from the page only by a 1px line",
+   "el": "div.pane \"Slack #support PN Priya10:42 AM Harbor S\"",
+   "widths": [
+    1440
+   ]
+  }
+ ]
+}

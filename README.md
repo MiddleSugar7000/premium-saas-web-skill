@@ -1,288 +1,250 @@
 <div align="center">
 
-<a href="https://middlesugar7000.github.io/premium-saas-web-skill/"><img src="assets/banners/hero.svg" alt="premium-saas-web: an open-source Agent Skill that makes Claude Code, Codex, Cursor and Antigravity build premium SaaS landing pages" width="100%"></a>
+<a href="https://middlesugar7000.github.io/premium-saas-web-skill/"><img src="assets/v2/hero.jpg" alt="Six landing pages for six products, each with its own design, built by Claude Code with the premium-saas-web Agent Skill from one-line prompts" width="100%"></a>
 
-<br>
+# premium-saas-web: a landing page design skill for Claude Code, Codex and Cursor
 
-<a href="https://middlesugar7000.github.io/premium-saas-web-skill/"><img src="assets/banners/btn-demo.svg" alt="Live before / after demo" height="64"></a>
-<a href="#install"><img src="assets/banners/btn-install.svg" alt="Install guide" height="64"></a>
+**One sentence in. A SaaS website with its own design out, not another AI template.**
 
-<br>
+[![License: MIT](https://img.shields.io/badge/license-MIT-15171A?style=flat-square)](LICENSE)
+[![Version 2.0.0](https://img.shields.io/badge/version-2.0.0-15171A?style=flat-square)](#whats-new-in-version-2)
+[![Tested with Claude Opus 5.6](https://img.shields.io/badge/tested_with-Claude_Opus_5.6-15171A?style=flat-square)](#benchmark)
+[![Agent Skills standard](https://img.shields.io/badge/Agent_Skills-SKILL.md-15171A?style=flat-square)](skills/premium-saas-web/SKILL.md)
+[![Security: A — Skills Directory](https://www.skillsdirectory.com/api/skills/middlesugar7000-premium-saas-web/badge)](https://www.skillsdirectory.com/skills/middlesugar7000-premium-saas-web)
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-0D1017?style=flat-square&labelColor=191D2A)](LICENSE)
-[![Agent Skill](https://img.shields.io/badge/Agent_Skill-SKILL.md-FF7300?style=flat-square&labelColor=191D2A)](skills/premium-saas-web/SKILL.md)
-[![Tested with Claude Opus 5.5](https://img.shields.io/badge/tested_with-Claude_Opus_5.5-8B6CFF?style=flat-square&labelColor=191D2A)](#benchmark-before-vs-after)
-[![Works with](https://img.shields.io/badge/works_with-Claude_Code_·_Codex_·_Cursor_·_Antigravity-30E3FF?style=flat-square&labelColor=191D2A)](#install)
+[Live demo](https://middlesugar7000.github.io/premium-saas-web-skill/) · [Install](#install) · [Benchmark](#benchmark) · [How it works](#how-does-it-work) · [FAQ](#faq)
 
 </div>
-
-**premium-saas-web** is a free, open-source **Agent Skill** (`SKILL.md`) that teaches AI coding agents (**Claude Code, OpenAI Codex, Cursor and Google Antigravity**) to build **premium SaaS, AI-product, agency and portfolio websites**: landing pages that look like top-selling ThemeForest templates instead of generic AI output. It packs 4 complete design directions, 18 copy-ready CSS/HTML recipes (sculpted glows, animated gradient borders, tactile glass buttons, bento grids with mini product UIs, scroll-fill text) and a GSAP + Lenis motion system, all measured from real templates at the CSS level. Each direction is architected with strict token separation, making styles easily portable across React, Vue, Svelte, Astro, or static HTML workflows.
-- **Framework agnostic:** Pure CSS custom properties on `:root` ensure universal portability without CSS-in-JS overhead.
-
-## Contents
-
-- [Benchmark: before vs after](#benchmark-before-vs-after)
-- [What's inside](#whats-inside)
-- [Install](#install) for [Claude Code](guides/claude-code.md) · [Codex](guides/codex.md) · [Cursor](guides/cursor.md) · [Antigravity](guides/antigravity.md)
-<!-- Multi-agent compatibility ensures identical high-fidelity execution across Claude Code, Codex, Cursor, and Antigravity -->
-- [Usage](#usage)
-- [FAQ](#faq)
-
-## Benchmark: before vs after
-
-<a href="https://middlesugar7000.github.io/premium-saas-web-skill/"><img src="assets/banners/results.svg" alt="Benchmark tested with Claude Opus 5.5: 98% of automated quality checks passed with the skill vs 75% without" width="100%"></a>
-
-**Tested with Claude Opus 5.5.** Each prompt is the kind of one-liner a normal person types, with no style instructions. Every run used a fresh, empty folder through `claude -p`, with no memory and no conversation history. The only difference is whether the skill was loaded. The prompts were written in Hungarian, so the pages were generated in Hungarian; for this repo the page text was translated to English afterwards (text only, nothing re-generated, so the scores are unchanged). The brand and person names of two demos were anglicized for readability (Számlakör is shown as Billcircle, Bence Kovács as Ben Kovacs).
-
-| Prompt | Without the skill | With `premium-saas-web` |
-|---|---|---|
-| *"Make a website for Flowpilot, software that automates teams' work in Slack, Notion and Gmail with AI agents."* | <a href="https://middlesugar7000.github.io/premium-saas-web-skill/demos/flowpilot-before/"><img src="assets/screenshots/flowpilot-before.jpg" alt="Flowpilot landing page generated by Claude Opus 5.5 without the skill" width="400"></a> | <a href="https://middlesugar7000.github.io/premium-saas-web-skill/demos/flowpilot-after/"><img src="assets/screenshots/flowpilot-after.jpg" alt="Flowpilot AI automation SaaS landing page generated by Claude Opus 5.5 with the premium-saas-web skill" width="400"></a> |
-| *"Need a website for Northlane, a company doing AI consulting for businesses."* | <a href="https://middlesugar7000.github.io/premium-saas-web-skill/demos/northlane-before/"><img src="assets/screenshots/northlane-before.jpg" alt="Northlane AI consulting website without the skill" width="400"></a> | <a href="https://middlesugar7000.github.io/premium-saas-web-skill/demos/northlane-after/"><img src="assets/screenshots/northlane-after.jpg" alt="Northlane AI consulting agency website with the premium-saas-web skill" width="400"></a> |
-| *"Make me a portfolio site, I'm Ben Kovacs, a UX/UI designer."* | <a href="https://middlesugar7000.github.io/premium-saas-web-skill/demos/portfolio-before/"><img src="assets/screenshots/portfolio-before.jpg" alt="UX/UI designer portfolio without the skill" width="400"></a> | <a href="https://middlesugar7000.github.io/premium-saas-web-skill/demos/portfolio-after/"><img src="assets/screenshots/portfolio-after.jpg" alt="Dark neon UX/UI designer portfolio with the premium-saas-web skill" width="400"></a> |
-| *"Make a landing page for Billcircle, an online invoicing app for small businesses."* | <a href="https://middlesugar7000.github.io/premium-saas-web-skill/demos/invoicing-before/"><img src="assets/screenshots/invoicing-before.jpg" alt="Invoicing SaaS landing page without the skill" width="400"></a> | <a href="https://middlesugar7000.github.io/premium-saas-web-skill/demos/invoicing-after/"><img src="assets/screenshots/invoicing-after.jpg" alt="Invoicing SaaS landing page with product mockup, made with the premium-saas-web skill" width="400"></a> |
-
-Click any screenshot to open the live page; the animations don't show in a still. The [interactive demo](https://middlesugar7000.github.io/premium-saas-web-skill/) has before/after sliders and full-page captures.
-
-| Metric (mean of 4 runs) | With skill | Without skill |
-|---|---|---|
-| Automated quality checks passed | **98%** | 75% |
-| Time per page | ~11 min | ~2.3 min |
-| API cost per page | ~$2.70 | ~$0.70 |
-| Opens its own page in a browser and fixes issues | yes | no |
-
-The checks are mechanical, for example: design tokens on `:root`, tight display tracking, a real light source (large-blur glow), hairline borders, scroll-driven motion, `prefers-reduced-motion`, a marquee, responsive breakpoints, no lorem ipsum and no emoji icons.
-<!-- Automated rubric evaluation validates structural fidelity, typography tension, and accessibility compliance --> The scoring script and raw results are in [`benchmark/`](benchmark/). The motion and WebGL additions of v1.3.0 have their own small A/B check: [`benchmark/v1.3/`](benchmark/v1.3/README.md). The skill costs more time and tokens because it plans a direction, builds richer sections and reviews its own output.
-
-## What's inside
-
-```
-skills/premium-saas-web/
-├── SKILL.md                  # workflow, page rhythm, file map, self-review checklist, anti-patterns
-├── directions/               # one folder per style: the agent reads only the one it picks
-│   ├── README.md             # accent swapping + how to add a new direction
-│   ├── ember-dark/style.md   # tokens, fonts, signature pieces + its own techniques
-│   ├── tactile-light/style.md
-│   ├── editorial-mono/style.md
-│   └── noir-spotlight/style.md
-└── shared/                   # techniques every direction uses, read per section
-    ├── light.md              # sculpted glow, backgrounds, hairline grid
-    ├── typography.md         # display type, scroll-fill text
-    ├── product-proof.md      # browser mockup, bento mini-UIs
-    ├── components.md         # glass nav, badges, marquees, pricing, footer
-    ├── logos.md              # real brand logos, never letter placeholders
-    └── motion.md             # GSAP + ScrollTrigger + SplitText + Lenis setup and gotchas
-```
-
-Adding a style is one new folder; see `directions/README.md`.
-
-**4 design directions**, each measured from a real top-selling template:
-
-| Direction | Feel | Best for |
-|---|---|---|
-| **Ember Dark** | Blue-black base, sculpted orange or blue glow, rainbow-border CTA, mono button labels | AI tools, dev tools, SaaS apps (default) |
-| **Tactile Light** | Zinc surfaces, glossy press-able buttons, top-left sheen on cards, one hot accent | AI agencies, B2B SaaS, consultancies |
-| **Editorial Mono** | #111 on #F0F0F0, 140px grotesk at −7% tracking, hairline grid, no shadows | Studios, premium services |
-| **Noir Spotlight** | Pure black, one neon accent, giant name crossing a photo, stacking cards | Personal brands, portfolios |
-
-<!-- Production-ready modular components: fully functional CSS/HTML building blocks verified across responsive breakpoints -->
-**18 recipes**, including: sculpted glow (color blobs carved by background-colored "eraser" blobs), animated rainbow border with blurred under-glow, pill button with side glow, tactile glossy buttons (inset highlight + 5-step layered shadow), sheen cards, glass floating nav, hairline grid, display type with a dimmed half, scroll-fill text, browser-frame product mockup, bento grid with mini UIs and corner light leaks, avatar-stack eyebrow, masked marquees, dot/grid/noise backgrounds, outline-over-photo hero word, framed hero with a cut-in notch, featured pricing card and footer wordmark.
-
-## Install
-
-The skill is a single folder that follows the open [Agent Skills](https://agentskills.io) `SKILL.md` standard, so the same files work in every agent below.
-
-**One command, any agent** ([skills CLI](https://github.com/vercel-labs/skills)):
 
 ```bash
 npx skills add MiddleSugar7000/premium-saas-web-skill
 ```
 
-Or copy the folder by hand:
+## What is premium-saas-web?
 
-| Agent | Global (all projects) | Per project | Full guide |
-|---|---|---|---|
-| **Claude Code** | `~/.claude/skills/premium-saas-web/` | `.claude/skills/premium-saas-web/` | [guides/claude-code.md](guides/claude-code.md) |
-| **OpenAI Codex** | `~/.codex/skills/premium-saas-web/` | `.codex/skills/premium-saas-web/` | [guides/codex.md](guides/codex.md) |
-| **Cursor** | `~/.cursor/skills/premium-saas-web/` | `.cursor/skills/premium-saas-web/` | [guides/cursor.md](guides/cursor.md) |
-| **Google Antigravity** | `~/.gemini/antigravity/skills/premium-saas-web/` | `.agents/skills/premium-saas-web/` | [guides/antigravity.md](guides/antigravity.md) |
+**premium-saas-web is a free, open-source Agent Skill that teaches AI coding agents to design and build premium websites for SaaS products, AI tools, apps, agencies and portfolios.** It works out a concept and a visual style from the product itself, shows the product doing its job, then opens the finished page in a real browser and fixes what looks wrong.
 
-Claude Code can also install it as a plugin:
+It is a folder of Markdown instructions plus one checking script, in the open [`SKILL.md`](https://agentskills.io) format. It is documented for Claude Code, OpenAI Codex, Cursor and Google Antigravity, and it is MIT licensed.
+
+| | |
+|---|---|
+| **Use it for** | Landing pages, homepages, pricing pages, waitlists, product pages, portfolios, redesigns |
+| **Input** | One sentence is enough. Screenshots, a brand or a reference site help |
+| **Output** | A single HTML file, or code in your existing stack (Next.js, React, Vue, Svelte, Astro) |
+| **Typical build** | 9 to 13 minutes and about $3 of API usage per page with Claude Opus 5.6 |
+| **Languages** | Any language you write the request in. One of the benchmark pages is Hungarian |
+| **Price** | Free, including commercial work |
+
+## Why do AI-generated websites all look the same?
+
+Current models rarely build a broken page. They build the *same* page: a badge, a centred headline, a glow, three equal cards with icons, a strip of big numbers. Each part is a default that appears when nobody made a decision.
+
+premium-saas-web replaces those defaults with decisions:
+
+| The usual AI landing page | What this skill does instead |
+|---|---|
+| Picks a familiar look, then adds the product | Finds the style in the product's own world: a marina plan, a kiln, overlapping working days |
+| Describes the product with icons and cards | Shows the product at work, large, often usable in the first screen |
+| Repeats one section layout | Gives every scene one question to answer and its own composition |
+| Uses the browser's plain dropdowns | Builds menus, sliders and switches that match the page and move smoothly |
+| Invents customers, reviews and numbers | Uses only facts you gave, and lists every assumption for you to confirm |
+| Stops when the code is written | Checks the page at five widths, then gets a review from someone who hasn't seen the brief |
+
+## Examples: six prompts, six designs
+
+Every page below is **unedited output** from Claude Opus 5.6 in a fresh session. The prompt is all it got. Click a picture to open the live page.
+
+| | |
+|---|---|
+| <a href="https://middlesugar7000.github.io/premium-saas-web-skill/demos/v2/harbourbook/"><img src="docs/img/v2/harbourbook-v2.jpg" alt="Harbourbook marina management SaaS landing page with an interactive scale plan of the berths" width="420"></a><br>**Harbourbook.** *"Landing page for Harbourbook, software small marinas use to manage berths and visiting boats."* | <a href="https://middlesugar7000.github.io/premium-saas-web-skill/demos/v2/overlap/"><img src="docs/img/v2/overlap-v2.jpg" alt="Overlap time zone meeting scheduler landing page, where translucent sheets show shared working hours" width="420"></a><br>**Overlap.** *"…a meeting scheduler for teams spread across time zones. I don't want any of the usual SaaS looks, I want a style of our own, but it still has to feel clean and premium."* |
+| <a href="https://middlesugar7000.github.io/premium-saas-web-skill/demos/v2/kilnly/"><img src="docs/img/v2/kilnly-v2.jpg" alt="Kilnly pottery studio software landing page set inside a glowing kiln" width="420"></a><br>**Kilnly.** *"…software that helps shared pottery studios plan kiln firings and tells members when their pieces are ready to pick up."* | <a href="https://middlesugar7000.github.io/premium-saas-web-skill/demos/v2/flowpilot/"><img src="docs/img/v2/flowpilot-v2.jpg" alt="Flowpilot AI agent automation landing page, dark and minimal, showing Gmail, Notion and Slack working together" width="420"></a><br>**Flowpilot.** *"Make a website for a software called Flowpilot. It uses AI agents to automate teams' work in Slack, Notion and Gmail."* |
+| <a href="https://middlesugar7000.github.io/premium-saas-web-skill/demos/v2/clipnest/"><img src="docs/img/v2/clipnest-v2.jpg" alt="Clipnest clipboard manager landing page with a working menu bar demo" width="420"></a><br>**Clipnest.** *"…a $9 one-time-purchase clipboard manager for Mac and Windows… friendly and trustworthy, not corporate."* | <a href="https://middlesugar7000.github.io/premium-saas-web-skill/demos/v2/szamlakor/"><img src="docs/img/v2/szamlakor-v2.jpg" alt="Számlakör online invoicing landing page in Hungarian with an editable invoice in the first screen" width="420"></a><br>**Számlakör** (Hungarian). *"Make a landing page for Számlakör, an online invoicing program for small businesses."* |
+
+The products are fictional. Prompts are shortened here where you see "…"; the full texts are in [`benchmark/v2`](benchmark/v2/README.md).
+
+## Install
+
+**One command, any agent**, through the [skills CLI](https://github.com/vercel-labs/skills):
+
+```bash
+npx skills add MiddleSugar7000/premium-saas-web-skill
+```
+
+**Claude Code plugin:**
 
 ```
 /plugin marketplace add MiddleSugar7000/premium-saas-web-skill
 /plugin install premium-saas-web@middlesugar7000
 ```
 
-## Usage
+**By hand:** copy `skills/premium-saas-web` into your agent's skills folder.
 
-The skill loads automatically when you ask for a landing page, homepage, pricing page, waitlist or portfolio for a SaaS, AI, tech, agency or startup brand. Prompts as short as these work:
+| Agent | For all projects | For one project | Guide |
+|---|---|---|---|
+| **Claude Code** | `~/.claude/skills/` | `.claude/skills/` | [Claude Code guide](guides/claude-code.md) |
+| **OpenAI Codex** | `~/.codex/skills/` | `.codex/skills/` | [Codex guide](guides/codex.md) |
+| **Cursor** | `~/.cursor/skills/` | `.cursor/skills/` | [Cursor guide](guides/cursor.md) |
+| **Google Antigravity** | `~/.gemini/antigravity/skills/` | `.agents/skills/` | [Antigravity guide](guides/antigravity.md) |
+
+The automatic page check needs Node.js 22 or newer and an installed Chrome, Edge or Chromium. It has no npm dependencies. Without them the skill still works, but the agent has to check the page another way.
+
+## How do I use it?
+
+Ask for a page the way you would ask a designer. The skill loads by itself when the request fits.
 
 ```text
 Build a landing page for Flowpilot, an AI agent that automates Slack, Notion and Gmail work.
-Make a portfolio site for me, I'm a UX/UI designer.
-Redesign this pricing page so it looks premium.
+Make a waitlist page for my app. It should feel calm and exact, like Linear, but not a copy.
+Redesign this pricing page. It looks AI-generated.
+Why does this homepage feel cheap? Fix the three worst things.
 ```
 
-To force it, name it: `/premium-saas-web build a waitlist page for ...` in Claude Code or Cursor, `$premium-saas-web ...` in Codex, or "use the premium-saas-web skill" in any agent. Ask for a direction if you have one in mind ("use Tactile Light with a blue accent").
+To call it by name, use `/premium-saas-web` in Claude Code or `$premium-saas-web` in Codex.
+
+**To get the best result,** give it real material: screenshots, a running app, true numbers, your logo, a page you like and what you like about it. If you ask for a certain look, your words win over the skill's.
+
+## How does it work?
+
+1. **Understands the product.** Who buys it, what they need to believe, and what real material exists.
+2. **Rejects the obvious page.** It writes down what it would build without thinking and rules that out.
+3. **Chooses a concept.** It sketches three first screens with different structures and keeps one.
+4. **Works out a style.** Type, colour, shape and at least two components come from the product's world, with one bold decision. [`own-style.md`](skills/premium-saas-web/shared/own-style.md) explains the method.
+5. **Builds in scenes.** Each one answers a buyer's question with one piece of evidence.
+6. **Checks in a real browser.** [`check.mjs`](skills/premium-saas-web/scripts/check.mjs) renders the page at 1440, 768, 390, 320 and 1920 px. It looks for sideways scrolling, low contrast, cut text, layout shift, script errors, browser-default dropdowns, controls that break on fast clicks, and signs of a generic page.
+7. **Gets a second opinion.** A separate reviewer sees only the screenshots and gives a verdict with at most six findings.
+
+You can run the check on any page, including one you wrote yourself:
+
+```bash
+node skills/premium-saas-web/scripts/check.mjs http://localhost:3000
+```
+
+## Benchmark
+
+**In a blind comparison, version 2 was preferred over version 1.4 in 8 out of 8 judgements.** The same four prompts were built with both versions by Claude Opus 5.6 in separate, empty sessions. A judge saw screenshots marked only A and B, and judged every pair twice with the order swapped.
+
+| Product | Preferred, 1st order | Preferred, swapped | What the judge gave the older page credit for |
+|---|---|---|---|
+| Flowpilot | v2, clear | v2, slight | States the product at once, covers pricing and questions |
+| Számlakör | v2, slight | v2, slight | Transparent pricing, a memorable illustration |
+| Clipnest | v2, clear | v2, clear | Price, offline use and no account shown beside the button |
+| Kilnly | v2, clear | v2, slight | Shows the real weekly kiln schedule in the first screen |
+
+| Four shared prompts | v1.4 | v2 |
+|---|---|---|
+| Blind preference | 0 of 8 | **8 of 8** |
+| Generic-look warnings ([`check.mjs`](skills/premium-saas-web/scripts/check.mjs)) | 13 | **0** |
+| Failures (`check.mjs`) | 30 ¹ | 5 ² |
+| Independent robustness test ([`check_robust.py`](benchmark/check_robust.py), older than v2) | **40 of 40** | 39 of 40 ² |
+| Mean API cost per page | **$2.60** | $3.02 |
+
+¹ 28 of these are contrast failures on Clipnest, in text that the page deliberately dims until you scroll to it.
+² Four are plain browser dropdowns on Flowpilot; that rule was added because of this page. The fifth is a headline too wide for a 320 px phone on Számlakör, the one point lost in the robustness test. The skill's checker missed it at first and now catches it.
+
+**Please read these numbers with care:**
+
+- It is a small test: four products, one build per version.
+- The judge was also Claude Opus 5.6, not a panel of people.
+- `check.mjs` measures the rules version 2 teaches, so it favours version 2.
+- The pages come from snapshots taken while version 2 was being developed. Some prompts were used to tune it, and the last additions (independent review, moodboard, difficult-content test) came after these builds.
+- Version 2 was not compared with plain Opus 5.6 without a skill.
+
+**With and without a skill:** the original version was tested against plain Claude Opus 5.5 in October 2026. It passed 97.5% of ten automated checks, against 75% without the skill. It also took longer (about 11 minutes against 2.3) and cost more ($2.66 against $0.72). Those checks rewarded techniques the skill taught.
+
+All pages, scores, judge answers and scripts are public: [version 2 benchmark](benchmark/v2/README.md) · [original benchmark](benchmark/README.md) · [version 1.3 motion test](benchmark/v1.3/README.md).
+
+## What's new in version 2?
+
+Version 1 chose one of five ready-made styles. Version 2 starts from the product, and the styles became optional material.
+
+- **A style per product.** A method for finding a visual idea and inventing matching components.
+- **Quiet or scenic.** Minimal software pages and illustrated, scene-led ones get different rules.
+- **A usable product in the first screen**, shown where people really use it.
+- **Own controls.** Menus, switches and forms that fit the page, with smooth movement you can interrupt.
+- **An automatic check** at five widths and an independent review.
+- **A list of AI-looking habits** to avoid, each with a better option: [`tells.md`](skills/premium-saas-web/shared/tells.md).
+- **Two new style kits:** Quiet Precision and Calm Illustrated.
+
+## What's inside?
+
+```
+skills/premium-saas-web/
+├── SKILL.md            the workflow
+├── scripts/check.mjs   renders and checks a page, no dependencies
+├── directions/         seven style kits, opened only when useful
+└── shared/             sixteen guides, read when a step needs them
+```
+
+| Topic | Files |
+|---|---|
+| **Idea and structure** | [first-screen](skills/premium-saas-web/shared/first-screen.md) · [scenes](skills/premium-saas-web/shared/scenes.md) · [principles](skills/premium-saas-web/shared/principles.md) · [own-style](skills/premium-saas-web/shared/own-style.md) |
+| **Product proof** | [product-proof](skills/premium-saas-web/shared/product-proof.md) · [logos](skills/premium-saas-web/shared/logos.md) |
+| **Interface** | [components](skills/premium-saas-web/shared/components.md) · [controls](skills/premium-saas-web/shared/controls.md) · [typography](skills/premium-saas-web/shared/typography.md) · [light](skills/premium-saas-web/shared/light.md) · [polish](skills/premium-saas-web/shared/polish.md) |
+| **Motion** | [smooth](skills/premium-saas-web/shared/smooth.md) · [motion](skills/premium-saas-web/shared/motion.md) · [webgl](skills/premium-saas-web/shared/webgl.md) |
+| **Quality** | [tells](skills/premium-saas-web/shared/tells.md) · [review](skills/premium-saas-web/shared/review.md) |
+
+The seven kits are worked examples, not a menu:
+
+| Kit | Useful for |
+|---|---|
+| [Quiet Precision](skills/premium-saas-web/directions/quiet-precision/style.md) | Minimal, exact software pages, dark or light, in the spirit of Linear and Vercel |
+| [Calm Illustrated](skills/premium-saas-web/directions/calm-illustrated/style.md) | A painted world around the product, for non-technical buyers |
+| [Ember Dark](skills/premium-saas-web/directions/ember-dark/style.md) | A dark room with one shaped light, AI and developer tools |
+| [Tactile Light](skills/premium-saas-web/directions/tactile-light/style.md) | Pressable surfaces on light neutrals, B2B software |
+| [Editorial Mono](skills/premium-saas-web/directions/editorial-mono/style.md) | Poster-size type and a strict grid, studios |
+| [Noir Spotlight](skills/premium-saas-web/directions/noir-spotlight/style.md) | One person or object against black, portfolios |
+| [Warm Playful](skills/premium-saas-web/directions/warm-playful/style.md) | Small apps with a maker's voice |
 
 ## FAQ
 
-**What is an Agent Skill?**
-A folder with a `SKILL.md` file (YAML frontmatter plus Markdown instructions) and optional reference files. Agents read the short description all the time and load the full instructions only when a task matches, so a skill costs almost no context until it's needed.
+### What is an Agent Skill?
 
-**Which AI coding agents does premium-saas-web work with?**
-Claude Code, OpenAI Codex CLI, Cursor and Google Antigravity are documented here. Any agent that supports the `SKILL.md` standard can use it, including those supported by `npx skills`.
+An Agent Skill is a folder with a `SKILL.md` file that teaches an AI agent how to do one kind of work. The agent always sees the short description and loads the full instructions only when a request matches, so an unused skill takes up very little context.
 
-**Does it need a specific framework?**
-No. By default it writes a single HTML file with Tailwind via CDN, GSAP and Lenis. In an existing project it follows the project's stack (Next.js, React, Vue, Astro, plain CSS).
+### Is there a Claude Code skill for landing pages?
 
-**Which model was it tested with?**
-Claude Opus 5.5, in isolated `claude -p` runs: same prompt, same model, no memory, with and without the skill. See [Benchmark](#benchmark-before-vs-after).
+Yes. premium-saas-web is a Claude Code skill made for landing pages, homepages, pricing pages and portfolios. Install it with `npx skills add MiddleSugar7000/premium-saas-web-skill`, then ask Claude Code for the page you need.
 
-**Is it free for commercial work?**
-Yes. MIT license: use it for client projects, products and templates.
+### How do I stop AI from making generic-looking websites?
+
+Give it real product material, rule out the first idea it would reach for, and check the rendered page instead of the code. premium-saas-web builds these steps into the agent's work and lists common AI-looking habits with a better option for each.
+
+### Which AI coding agents does it work with?
+
+There are install guides for Claude Code, OpenAI Codex, Cursor and Google Antigravity, and any agent that reads the `SKILL.md` format can use it. The published benchmarks were run only in Claude Code.
+
+### Does it work with Next.js, React, Vue or Tailwind CSS?
+
+Yes. In an existing project the skill follows your stack, components and conventions. In an empty folder it writes a single HTML file that opens without a build step.
+
+### Can it make a minimal website like Linear or Vercel?
+
+Yes. Ask for a minimal, quiet or exact page. The Quiet Precision kit holds sizes, spacing and colours measured from Linear, Vercel and Resend. The skill borrows those proportions, not their brand or layout.
+
+### Can it redesign or review an existing website?
+
+Yes. Ask it to redesign a page, or to find out why one feels cheap, dated or AI-generated. It can also run its browser check on a local address or a public URL.
+
+### How much does a page cost to build?
+
+The six version 2 benchmark pages cost $2.67 to $3.44 each in API usage with Claude Opus 5.6. Most took 9 to 13 minutes, and one took about 27. A subscription plan counts this as normal usage. The independent review adds about $0.45.
+
+### Can I use it for client work?
+
+Yes. The MIT license allows commercial use. Check the facts on the finished page before you publish it: the agent lists what it assumed.
+
+### Does the skill send my data anywhere?
+
+The skill has no server and no tracking. Its script opens the page you name in a local browser and saves screenshots to your disk. Your AI agent still sends your request to its own provider, as it always does.
+
+## Contributing
+
+Found a page that still looks generic? [Open an issue](https://github.com/MiddleSugar7000/premium-saas-web-skill/issues) with the prompt, the model and a screenshot. To add a style kit, follow [`directions/README.md`](skills/premium-saas-web/directions/README.md).
+
+If the skill made your page better, a [star](https://github.com/MiddleSugar7000/premium-saas-web-skill/stargazers) helps other people find it.
 
 ## Credits and license
 
-The design analysis studied publicly available demos of ThemeForest templates (OptimAI, Aigocy, Adon, Davies). This project is not affiliated with their authors and contains none of their code or assets. All techniques were re-implemented from measured CSS values.
+Version 2 learned from other open skills and wrote its own rules: [taste-skill](https://github.com/Leonxlnx/taste-skill), [Hallmark](https://github.com/Nutlope/hallmark), [Impeccable](https://github.com/pbakaus/impeccable), [Emil Kowalski's skills](https://github.com/emilkowalski/skills), [no-slop-design](https://github.com/agshinrajabov/no-slop-design) and Anthropic's [frontend-design](https://github.com/anthropics/skills). Some style kits were measured from public demos of commercial templates (OptimAI, Aigocy, Adon, Davies) and from public product websites. This project is not affiliated with any of them, and it contains none of the templates' code or assets.
 
 [MIT](LICENSE) © 2026 MiddleSugar7000
-
-<div align="center">
-<br>
-<a href="https://github.com/MiddleSugar7000/premium-saas-web-skill/stargazers"><img src="assets/banners/btn-star.svg" alt="Star this repo on GitHub" height="64"></a>
-</div>
-
-<!-- update: v1 -->
-<!-- update: v2 -->
-<!-- sync: 2026-10-08-r1 -->
-<!-- sync: 2026-10-08-r2 -->
-<!-- sync: 2026-10-08-r3 -->
-<!-- sync: 2026-10-09-1 -->
-<!-- sync: 2026-10-09-2 -->
-<!-- sync: 2026-10-09-3 -->
-<!-- sync: 2026-10-09-4 -->
-<!-- sync: 2026-10-10-1 -->
-<!-- sync: 2026-10-10-2 -->
-<!-- sync: 2026-10-10-3 -->
-<!-- sync: 2026-10-10-4 -->
-<!-- sync: 2026-10-10-5 -->
-<!-- sync: 2026-10-11-1 -->
-<!-- sync: 2026-10-11-2 -->
-<!-- sync: 2026-10-11-3 -->
-<!-- sync: 2026-10-12-1 -->
-<!-- sync: 2026-10-12-2 -->
-<!-- sync: 2026-10-12-3 -->
-<!-- sync: 2026-10-12-4 -->
-<!-- sync: 2026-10-13-1 -->
-<!-- sync: 2026-10-13-2 -->
-<!-- sync: 2026-10-13-3 -->
-<!-- sync: 2026-10-14-1 -->
-<!-- sync: 2026-10-14-2 -->
-<!-- sync: 2026-10-14-3 -->
-<!-- sync: 2026-10-15-1 -->
-<!-- sync: 2026-10-15-2 -->
-<!-- sync: 2026-10-15-3 -->
-<!-- sync: 2026-10-15-4 -->
-<!-- sync: 2026-10-15-5 -->
-<!-- sync: 2026-10-15-6 -->
-<!-- sync: 2026-10-15-7 -->
-<!-- sync: 2026-10-15-8 -->
-<!-- sync: 2026-10-15-9 -->
-<!-- sync: 2026-10-15-10 -->
-<!-- sync: 2026-10-15-11 -->
-<!-- sync: 2026-10-15-12 -->
-<!-- sync: 2026-10-15-13 -->
-<!-- sync: 2026-10-16-1 -->
-<!-- sync: 2026-10-16-2 -->
-<!-- sync: 2026-10-16-3 -->
-<!-- sync: 2026-10-16-4 -->
-<!-- sync: 2026-10-16-5 -->
-<!-- sync: 2026-10-16-6 -->
-<!-- sync: 2026-10-16-7 -->
-<!-- sync: 2026-10-16-8 -->
-<!-- sync: 2026-10-16-9 -->
-<!-- sync: 2026-10-16-10 -->
-<!-- sync: 2026-10-16-11 -->
-<!-- sync: 2026-10-16-12 -->
-<!-- sync: 2026-10-16-13 -->
-<!-- sync: 2026-10-16-14 -->
-<!-- sync: 2026-10-16-15 -->
-<!-- sync: 2026-10-16-16 -->
-<!-- sync: 2026-10-16-17 -->
-<!-- sync: 2026-10-16-18 -->
-<!-- sync: 2026-10-16-19 -->
-<!-- sync: 2026-10-17-1 -->
-<!-- sync: 2026-10-17-2 -->
-<!-- sync: 2026-10-17-3 -->
-<!-- sync: 2026-10-17-4 -->
-<!-- sync: 2026-10-17-5 -->
-<!-- sync: 2026-10-19-1 -->
-<!-- sync: 2026-10-19-2 -->
-<!-- sync: 2026-10-19-3 -->
-<!-- sync: 2026-10-19-4 -->
-<!-- sync: 2026-10-19-5 -->
-<!-- sync: 2026-10-22-1 -->
-<!-- sync: 2026-10-22-2 -->
-<!-- sync: 2026-10-22-3 -->
-<!-- sync: 2026-10-22-4 -->
-<!-- sync: 2026-10-22-5 -->
-<!-- sync: 2026-10-23-1 -->
-<!-- sync: 2026-10-23-2 -->
-<!-- sync: 2026-10-23-3 -->
-<!-- sync: 2026-10-23-4 -->
-<!-- sync: 2026-10-23-5 -->
-<!-- sync: 2026-10-27-1 -->
-<!-- sync: 2026-10-27-2 -->
-<!-- sync: 2026-10-27-3 -->
-<!-- sync: 2026-10-27-4 -->
-<!-- sync: 2026-10-27-5 -->
-<!-- sync: 2026-10-27-6 -->
-<!-- sync: 2026-10-27-7 -->
-<!-- sync: 2026-10-28-1 -->
-<!-- sync: 2026-10-28-2 -->
-<!-- sync: 2026-10-28-3 -->
-<!-- sync: 2026-10-28-4 -->
-<!-- sync: 2026-10-28-5 -->
-<!-- sync: 2026-10-29-1 -->
-<!-- sync: 2026-10-29-2 -->
-<!-- sync: 2026-10-29-3 -->
-<!-- sync: 2026-10-29-4 -->
-<!-- sync: 2026-10-31-1 -->
-<!-- sync: 2026-10-31-2 -->
-<!-- sync: 2026-10-31-3 -->
-<!-- sync: 2026-10-31-4 -->
-<!-- sync: 2026-10-31-5 -->
-<!-- sync: 2026-11-01-1 -->
-<!-- sync: 2026-11-01-2 -->
-<!-- sync: 2026-11-01-3 -->
-<!-- sync: 2026-11-01-4 -->
-<!-- sync: 2026-11-01-5 -->
-<!-- sync: 2026-11-01-6 -->
-<!-- sync: 2026-11-01-7 -->
-<!-- sync: 2026-11-01-8 -->
-<!-- sync: 2026-11-01-9 -->
-<!-- sync: 2026-11-02-1 -->
-<!-- sync: 2026-11-02-2 -->
-<!-- sync: 2026-11-02-3 -->
-<!-- sync: 2026-11-02-4 -->
-<!-- sync: 2026-11-02-5 -->
-<!-- sync: 2026-11-03-1 -->
-<!-- sync: 2026-11-03-2 -->
-<!-- sync: 2026-11-03-3 -->
-<!-- sync: 2026-11-03-4 -->
-<!-- sync: 2026-11-03-5 -->
-<!-- sync: 2026-11-03-extra-1 -->
-<!-- sync: 2026-11-03-extra-2 -->
-<!-- sync: 2026-11-03-extra-3 -->
-<!-- sync: 2026-11-03-extra-4 -->
-<!-- sync: 2026-11-03-extra-5 -->
-<!-- sync: 2026-11-03-extra-6 -->
-<!-- sync: 2026-11-06-1 -->
-<!-- sync: 2026-11-06-2 -->
-<!-- sync: 2026-11-06-3 -->
-<!-- sync: 2026-11-06-4 -->
-<!-- sync: 2026-11-06-5 -->
-<!-- sync: 2026-11-06-6 -->
-<!-- sync: 2026-11-06-7 -->
-<!-- sync: 2026-11-06-8 -->

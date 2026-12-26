@@ -6,8 +6,8 @@
     {
       "name": "premium-saas-web",
       "source": "./",
-      "description": "Premium SaaS / AI / agency / portfolio website design skill: 4 design directions, 18 CSS recipes, GSAP + Lenis motion.",
-      "version": "1.0.0",
+      "description": "Agent Skill that makes Claude Code, Codex and Cursor design premium SaaS landing pages with a style of their own: concept first, real product demos, smooth controls and a rendered browser check.",
+      "version": "2.0.0",
       "author": { "name": "MiddleSugar7000" },
       "category": "design"
     }

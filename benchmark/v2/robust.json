@@ -1,0 +1,122 @@
+{
+ "pages/clipnest-v1.4/index.html": {
+  "No <video> and no <img> without a real src (no invented media)": true,
+  "Uses dvh/svh wherever 100vh is used": true,
+  "Has :focus-visible styling": true,
+  "backdrop-filter has -webkit- fallback": true,
+  "No sideways overflow at 390px": true,
+  "No sideways overflow at 320px": true,
+  "No JavaScript exceptions": true,
+  "No broken images": true,
+  "Without JS, <10% of text is invisible (and page has text)": true,
+  "With reduced motion, <10% of text is invisible": true
+ },
+ "pages/clipnest-v2/index.html": {
+  "No <video> and no <img> without a real src (no invented media)": true,
+  "Uses dvh/svh wherever 100vh is used": true,
+  "Has :focus-visible styling": true,
+  "backdrop-filter has -webkit- fallback": true,
+  "No sideways overflow at 390px": true,
+  "No sideways overflow at 320px": true,
+  "No JavaScript exceptions": true,
+  "No broken images": true,
+  "Without JS, <10% of text is invisible (and page has text)": true,
+  "With reduced motion, <10% of text is invisible": true
+ },
+ "pages/flowpilot-v1.4/index.html": {
+  "No <video> and no <img> without a real src (no invented media)": true,
+  "Uses dvh/svh wherever 100vh is used": true,
+  "Has :focus-visible styling": true,
+  "backdrop-filter has -webkit- fallback": true,
+  "No sideways overflow at 390px": true,
+  "No sideways overflow at 320px": true,
+  "No JavaScript exceptions": true,
+  "No broken images": true,
+  "Without JS, <10% of text is invisible (and page has text)": true,
+  "With reduced motion, <10% of text is invisible": true
+ },
+ "pages/flowpilot-v2/index.html": {
+  "No <video> and no <img> without a real src (no invented media)": true,
+  "Uses dvh/svh wherever 100vh is used": true,
+  "Has :focus-visible styling": true,
+  "backdrop-filter has -webkit- fallback": true,
+  "No sideways overflow at 390px": true,
+  "No sideways overflow at 320px": true,
+  "No JavaScript exceptions": true,
+  "No broken images": true,
+  "Without JS, <10% of text is invisible (and page has text)": true,
+  "With reduced motion, <10% of text is invisible": true
+ },
+ "pages/harbourbook-v2/index.html": {
+  "No <video> and no <img> without a real src (no invented media)": true,
+  "Uses dvh/svh wherever 100vh is used": true,
+  "Has :focus-visible styling": true,
+  "backdrop-filter has -webkit- fallback": true,
+  "No sideways overflow at 390px": true,
+  "No sideways overflow at 320px": true,
+  "No JavaScript exceptions": true,
+  "No broken images": true,
+  "Without JS, <10% of text is invisible (and page has text)": true,
+  "With reduced motion, <10% of text is invisible": true
+ },
+ "pages/kilnly-v1.4/index.html": {
+  "No <video> and no <img> without a real src (no invented media)": true,
+  "Uses dvh/svh wherever 100vh is used": true,
+  "Has :focus-visible styling": true,
+  "backdrop-filter has -webkit- fallback": true,
+  "No sideways overflow at 390px": true,
+  "No sideways overflow at 320px": true,
+  "No JavaScript exceptions": true,
+  "No broken images": true,
+  "Without JS, <10% of text is invisible (and page has text)": true,
+  "With reduced motion, <10% of text is invisible": true
+ },
+ "pages/kilnly-v2/index.html": {
+  "No <video> and no <img> without a real src (no invented media)": true,
+  "Uses dvh/svh wherever 100vh is used": true,
+  "Has :focus-visible styling": true,
+  "backdrop-filter has -webkit- fallback": true,
+  "No sideways overflow at 390px": true,
+  "No sideways overflow at 320px": true,
+  "No JavaScript exceptions": true,
+  "No broken images": true,
+  "Without JS, <10% of text is invisible (and page has text)": true,
+  "With reduced motion, <10% of text is invisible": true
+ },
+ "pages/overlap-v2/index.html": {
+  "No <video> and no <img> without a real src (no invented media)": true,
+  "Uses dvh/svh wherever 100vh is used": true,
+  "Has :focus-visible styling": true,
+  "backdrop-filter has -webkit- fallback": true,
+  "No sideways overflow at 390px": true,
+  "No sideways overflow at 320px": true,
+  "No JavaScript exceptions": true,
+  "No broken images": true,
+  "Without JS, <10% of text is invisible (and page has text)": true,
+  "With reduced motion, <10% of text is invisible": true
+ },
+ "pages/szamlakor-v1.4/index.html": {
+  "No <video> and no <img> without a real src (no invented media)": true,
+  "Uses dvh/svh wherever 100vh is used": true,
+  "Has :focus-visible styling": true,
+  "backdrop-filter has -webkit- fallback": true,
+  "No sideways overflow at 390px": true,
+  "No sideways overflow at 320px": true,
+  "No JavaScript exceptions": true,
+  "No broken images": true,
+  "Without JS, <10% of text is invisible (and page has text)": true,
+  "With reduced motion, <10% of text is invisible": true
+ },
+ "pages/szamlakor-v2/index.html": {
+  "No <video> and no <img> without a real src (no invented media)": true,
+  "Uses dvh/svh wherever 100vh is used": true,
+  "Has :focus-visible styling": true,
+  "backdrop-filter has -webkit- fallback": true,
+  "No sideways overflow at 390px": true,
+  "No sideways overflow at 320px": false,
+  "No JavaScript exceptions": true,
+  "No broken images": true,
+  "Without JS, <10% of text is invisible (and page has text)": true,
+  "With reduced motion, <10% of text is invisible": true
+ }
+}

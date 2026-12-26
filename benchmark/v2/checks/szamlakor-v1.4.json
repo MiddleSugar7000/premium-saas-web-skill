@@ -1,0 +1,38 @@
+{
+ "url": "pages/szamlakor-v1.4/index.html",
+ "fails": 0,
+ "warns": 3,
+ "findings": [
+  {
+   "level": "WARN",
+   "id": "empty",
+   "msg": "593px of empty page from y=7501",
+   "el": "",
+   "widths": [
+    1440
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "many-buttons",
+   "msg": "3 filled buttons on the first screen",
+   "el": "a.btn \"Kipróbálom ingyen\"",
+   "widths": [
+    1440,
+    768,
+    390,
+    320
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "tap-target",
+   "msg": "28px tall, aim for 44",
+   "el": "a.logo \"Számlakör\"",
+   "widths": [
+    390,
+    320
+   ]
+  }
+ ]
+}
