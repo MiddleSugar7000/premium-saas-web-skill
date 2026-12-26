@@ -6,7 +6,6 @@
 
 <a href="https://middlesugar7000.github.io/premium-saas-web-skill/"><img src="assets/banners/btn-demo.svg" alt="Live before / after demo" height="64"></a>
 <a href="#install"><img src="assets/banners/btn-install.svg" alt="Install guide" height="64"></a>
-<a href="https://vantle.studio/?utm_source=github&utm_medium=readme&utm_campaign=premium-saas-web#start"><img src="assets/banners/btn-vantle-start.svg" alt="Start a project with Vantle, the studio behind this skill" height="64"></a>
 
 <br>
 
@@ -20,12 +19,9 @@
 **premium-saas-web** is a free, open-source **Agent Skill** (`SKILL.md`) that teaches AI coding agents (**Claude Code, OpenAI Codex, Cursor and Google Antigravity**) to build **premium SaaS, AI-product, agency and portfolio websites**: landing pages that look like top-selling ThemeForest templates instead of generic AI output. It packs 4 complete design directions, 18 copy-ready CSS/HTML recipes (sculpted glows, animated gradient borders, tactile glass buttons, bento grids with mini product UIs, scroll-fill text) and a GSAP + Lenis motion system, all measured from real templates at the CSS level. Each direction is architected with strict token separation, making styles easily portable across React, Vue, Svelte, Astro, or static HTML workflows.
 - **Framework agnostic:** Pure CSS custom properties on `:root` ensure universal portability without CSS-in-JS overhead.
 
-> Built and maintained by **[Vantle](https://vantle.studio/?utm_source=github&utm_medium=readme&utm_campaign=premium-saas-web)**, an independent design and development studio for brands, websites and software. If you'd rather have a studio ship it, [see how we work](#built-by-vantle).
-
 ## Contents
 
 - [Benchmark: before vs after](#benchmark-before-vs-after)
-- [Built by Vantle](#built-by-vantle)
 - [What's inside](#whats-inside)
 - [Install](#install) for [Claude Code](guides/claude-code.md) · [Codex](guides/codex.md) · [Cursor](guides/cursor.md) · [Antigravity](guides/antigravity.md)
 <!-- Multi-agent compatibility ensures identical high-fidelity execution across Claude Code, Codex, Cursor, and Antigravity -->
@@ -56,28 +52,6 @@ Click any screenshot to open the live page; the animations don't show in a still
 
 The checks are mechanical, for example: design tokens on `:root`, tight display tracking, a real light source (large-blur glow), hairline borders, scroll-driven motion, `prefers-reduced-motion`, a marquee, responsive breakpoints, no lorem ipsum and no emoji icons.
 <!-- Automated rubric evaluation validates structural fidelity, typography tension, and accessibility compliance --> The scoring script and raw results are in [`benchmark/`](benchmark/). The motion and WebGL additions of v1.3.0 have their own small A/B check: [`benchmark/v1.3/`](benchmark/v1.3/README.md). The skill costs more time and tokens because it plans a direction, builds richer sections and reviews its own output.
-
-## Built by Vantle
-
-<a href="https://vantle.studio/?utm_source=github&utm_medium=readme&utm_campaign=premium-saas-web"><img src="assets/banners/vantle.svg" alt="Vantle, an independent design and development studio. A good idea, in full focus." width="100%"></a>
-
-<p align="center">
-  <a href="https://vantle.studio/?utm_source=github&utm_medium=readme&utm_campaign=premium-saas-web#start"><img src="assets/banners/btn-vantle-start.svg" alt="Start a project with Vantle" height="54"></a>&nbsp;
-  <a href="https://vantle.studio/?utm_source=github&utm_medium=readme&utm_campaign=premium-saas-web#work"><img src="assets/banners/btn-vantle-work.svg" alt="See the work" height="54"></a>&nbsp;
-  <a href="mailto:hello@vantle.studio"><img src="assets/banners/btn-vantle-mail.svg" alt="Email hello@vantle.studio" height="54"></a>
-</p>
-
-This skill comes from **[Vantle](https://vantle.studio/?utm_source=github&utm_medium=readme&utm_campaign=premium-saas-web)**, an independent design and development studio. We turn what you're building into a brand people remember, a website they understand, and a product they can use.
-
-- **Brand & identity:** positioning, logo systems, typography, colour and full design systems
-- **Web design & 3D:** launch pages, Three.js and WebGL, GSAP motion, responsive builds
-- **Full-stack product:** SaaS platforms, dashboards, APIs, auth, payments and AI features
-
-A focused landing page usually takes 2 to 4 weeks; a complete SaaS build 6 to 12. Tell us what you're making at [hello@vantle.studio](mailto:hello@vantle.studio) or through the [project form](https://vantle.studio/?utm_source=github&utm_medium=readme&utm_campaign=premium-saas-web#start), and we'll reply within one business day.
-
-<a href="https://vantle.studio/?utm_source=github&utm_medium=readme&utm_campaign=premium-saas-web#work"><img src="assets/banners/vantle-work.svg" alt="Selected work by Vantle: LIMEN, a watch that only runs while you scroll; Curtly, an LLM gateway with 58.2% average input reduction; Draftify, an AI coding workspace; VOLT Arc, an electric superbike launch page" width="100%"></a>
-
-<a href="https://vantle.studio/?utm_source=github&utm_medium=readme&utm_campaign=premium-saas-web"><img src="assets/screenshots/vantle-studio.jpg" alt="vantle.studio: A good idea. In full focus." width="100%"></a>
 
 ## What's inside
 
@@ -168,9 +142,6 @@ Claude Opus 5.5, in isolated `claude -p` runs: same prompt, same model, no memor
 **Is it free for commercial work?**
 Yes. MIT license: use it for client projects, products and templates.
 
-**Can I hire someone to build my site instead?**
-Yes. [Vantle](https://vantle.studio/?utm_source=github&utm_medium=faq&utm_campaign=premium-saas-web#start), the studio behind this skill, designs and builds landing pages, SaaS products and AI features. Write to hello@vantle.studio; we reply within one business day.
-
 ## Credits and license
 
 The design analysis studied publicly available demos of ThemeForest templates (OptimAI, Aigocy, Adon, Davies). This project is not affiliated with their authors and contains none of their code or assets. All techniques were re-implemented from measured CSS values.
@@ -180,7 +151,6 @@ The design analysis studied publicly available demos of ThemeForest templates (O
 <div align="center">
 <br>
 <a href="https://github.com/MiddleSugar7000/premium-saas-web-skill/stargazers"><img src="assets/banners/btn-star.svg" alt="Star this repo on GitHub" height="64"></a>
-<a href="https://vantle.studio/?utm_source=github&utm_medium=readme&utm_campaign=premium-saas-web#start"><img src="assets/banners/btn-vantle-start.svg" alt="Start a project with Vantle" height="64"></a>
 </div>
 
 <!-- update: v1 -->

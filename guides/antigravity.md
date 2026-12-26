@@ -60,7 +60,3 @@ Tips:
 ## Uninstall
 
 Delete `premium-saas-web` from `~/.gemini/antigravity/skills/` or `.agents/skills/`.
-
----
-
-Want a studio to build it instead? **[Vantle](https://vantle.studio/?utm_source=github&utm_medium=guide&utm_campaign=premium-saas-web#start)**, the team behind this skill, designs and builds brands, websites and software products.

@@ -25,8 +25,3 @@ Benchmark (Claude Opus 5.5, 4 one-line prompts, isolated runs, no memory): 97.5%
 ## Demo and benchmark
 - [Before/after demo](https://middlesugar7000.github.io/premium-saas-web-skill/)
 - [Benchmark method and raw results](https://github.com/MiddleSugar7000/premium-saas-web-skill/tree/main/benchmark)
-
-## Author: Vantle
-- [Vantle](https://vantle.studio): independent design and development studio. Brand and identity, web design and 3D, full-stack SaaS, APIs and AI features. Focused landing pages usually take 2 to 4 weeks, complete SaaS builds 6 to 12.
-- Selected work: [LIMEN](https://vantle.studio/work/limen) (a watch that only runs while you scroll), [Curtly](https://curtly.dev) (LLM gateway that cuts token costs), [Draftify](https://draftify.site) (AI coding workspace)
-- Contact: [project form](https://vantle.studio/#start) or hello@vantle.studio, reply within one business day

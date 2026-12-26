@@ -1,7 +1,7 @@
 {
   "name": "middlesugar7000",
-  "owner": { "name": "MiddleSugar7000", "url": "https://vantle.studio" },
-  "metadata": { "description": "Agent Skills by Vantle, an independent design and development studio (vantle.studio)." },
+  "owner": { "name": "MiddleSugar7000" },
+  "metadata": { "description": "Agent Skills for building premium SaaS, AI, agency and portfolio websites." },
   "plugins": [
     {
       "name": "premium-saas-web",

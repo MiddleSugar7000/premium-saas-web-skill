@@ -77,7 +77,3 @@ rm -rf ~/.claude/skills/premium-saas-web
 ```
 
 or `/plugin uninstall premium-saas-web@middlesugar7000`.
-
----
-
-Want a studio to build it instead? **[Vantle](https://vantle.studio/?utm_source=github&utm_medium=guide&utm_campaign=premium-saas-web#start)**, the team behind this skill, designs and builds brands, websites and software products.
