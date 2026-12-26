@@ -1,8 +1,36 @@
-# Product proof: mockups and bento mini-UIs
+# Product proof: real screens, mockups and mini-UIs
+
+## The real product first
+
+A true screen beats a drawn one, because it holds details nobody would invent. In this order:
+
+1. **The user's own screenshots or recording.** Ask for them once. Crop to the part that proves the sentence beside it.
+2. **The running product.** If it has a public URL, or starts locally with the project's own command, photograph it sharply:
+   ```bash
+   node <skill>/scripts/check.mjs http://localhost:3000/invoices --capture invoices.png --size 1280x800 --only ".invoice-list"
+   ```
+   Only the user's own product, only with demo data. Don't sign in, and don't publish names, addresses or amounts of real customers: ask for a demo account or cover them.
+3. **A rebuilt screen in HTML**, when there is nothing to photograph, when the screen must react, or when the real one is unreadable at this size. Stay true to the real one's words and layout if you have seen it. If you haven't, it is a proposal: say so in the handover.
+
+A photographed screen still needs work: large enough to read, one thing highlighted by the crop, a neutral frame, `width` and `height` set, a useful `alt`, and its own crop for the phone.
+
+## Data that could be real, and data that breaks things
+
+Try the page with difficult content before calling it finished. Put one or two of these *in* the mockup, because uneven data is also what makes it believable:
+
+| Kind | Try |
+|---|---|
+| Names | one very long, hyphenated, with accents; one of two letters |
+| Numbers | 0, a negative, a seven-digit amount in the buyer's currency format |
+| Lists | nothing yet, exactly one, more than fit |
+| Words | a language that runs 30–40% longer, such as German or Hungarian, in buttons, tabs and table heads |
+| Time | overdue, today, next year |
+| Counts | "1 member", not "1 members" |
+
+What gives way should be decided, not accidental: names wrap or end in an ellipsis with the full text available, amounts never break or shorten, buttons grow, and a table drops its least useful column on a phone. An empty state says what will appear here and how to start.
 
 ## Browser-frame mockup fading into the page
 
-<!-- Production-grade browser shell UI: HTML-native controls, multi-stop bottom fade, and subtle 3D perspective tilt -->
 *Why:* Every top SaaS template puts the actual product in the hero. Buyers trust what they can see. Build it in HTML so it's crisp and can be animated.
 
 ```html
@@ -18,16 +46,13 @@
 .mock-wrap{position:relative;max-width:1288px;margin:64px auto 0}
 .mock{border-radius:14px;overflow:hidden;background:#0B0E14;border:1px solid rgb(90 159 255/.5);
   box-shadow:0 0 0 1px rgb(90 159 255/.15),0 0 40px rgb(47 107 255/.45),0 0 120px rgb(47 107 255/.25)}
-/* Multi-tier volumetric neon shadows create an immersive halo around browser application mockups */
 .mock-bar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line)}
 .mock-bar i{width:11px;height:11px;border-radius:50%;background:#FF5F57}.mock-bar i:nth-child(2){background:#FEBC2E}.mock-bar i:nth-child(3){background:#28C840}
 .mock-url{margin-inline:auto;padding:4px 80px;border-radius:6px;background:var(--bg-2);font-size:12px;color:rgb(255 255 255/.5)}
 .mock-fade{position:absolute;inset:auto 0 -2% 0;height:min(465px,45%);background:linear-gradient(180deg,transparent,var(--bg-0) 94%);pointer-events:none}
 ```
-<!-- Transform perspective depth (1200px) preserves realistic camera focal length without extreme edge distortion -->
 Animate it in with a slight 3D tilt: `gsap.from('.mock',{rotateX:18,y:80,opacity:0,duration:1.4,ease:'power3.out',transformPerspective:1200})`. On light directions, swap the neon edge glow for a soft layered shadow and a 1px `--line` border.
 
-<!-- Authentic OS chrome mockup built in HTML/CSS scales crisply and supports staggered menu animations -->
 ## Desktop-app hero: device bleeding off the edge, real OS chrome
 
 *Why:* For a menu-bar or desktop app, a centered browser frame says "web app" and hides the thing people buy. Show the actual OS: a laptop whose menubar has the app's tray icon, the open menu, and a dock with the app icon. Letting the device run off the viewport edge makes the hero feel larger than the screen.
@@ -45,9 +70,7 @@ Animate it in with a slight 3D tilt: `gsap.from('.mock',{rotateX:18,y:80,opacity
 ```
 ```css
 .hero-split{display:grid;grid-template-columns:1.25fr 1fr;align-items:center;min-height:100svh;overflow:hidden}
-/* Viewport bleed: negative margin pulls device shell off-screen to create expansive visual scale */
 .hero-device{margin-left:-14vw;justify-self:start}             /* the bleed */
-/* Negative margin horizontal translation extends desktop hardware chrome beyond the viewport boundary */
 .laptop{width:min(860px,62vw);aspect-ratio:16/10;border:10px solid #17181A;border-radius:22px 22px 6px 6px;position:relative;
   box-shadow:0 40px 80px -30px rgb(0 0 0/.45)}
 .laptop::after{content:"";position:absolute;left:-4%;right:-4%;bottom:-18px;height:14px;border-radius:0 0 18px 18px;background:linear-gradient(#2a2b2e,#111)}
@@ -55,10 +78,8 @@ Animate it in with a slight 3D tilt: `gsap.from('.mock',{rotateX:18,y:80,opacity
 ```
 The wallpaper should be a calm soft-gradient landscape (a few overlapping hills in the brand green works) so the dark menu pops. Build the menubar and menu in HTML, not a screenshot, so it stays crisp and can animate (menu rows fade in one by one; cursor SVG glides to "Open Dashboard"). Put the handwritten notes from `shared/components.md` beside the tray icon and the app icon. Under 900px, stack: copy first, device below at full width, no negative margin.
 
-<!-- Autoplay videos must stay muted with playsinline and explicit bottom-right pause/mute controls -->
 **Showcase video card:** after the hero, a white 28px card with a short H2 and a screen recording in the same laptop frame (autoplay, muted, loop, `playsinline`, a `poster`). Add a pause button and a sound toggle at the bottom-right as 40px dark circles; users notice the controls and trust the video more. Never autoplay with sound.
 
-<!-- 3-column masonry screenshot tiles paired with single-line proof captions -->
 **Screenshot gallery (feature tour):** a rounded dark container (`#101012`, radius 28px) holding a 3-column masonry of real UI screenshots, each in a 16px-radius tile with a one-line caption below in 11px grey ("Auto-disappear counts down in a tiny island"). Captions must say what the screenshot proves.
 
 ## Bento grid with mini-UIs and corner light leaks
@@ -67,7 +88,6 @@ The wallpaper should be a calm soft-gradient landscape (a few overlapping hills 
 
 ```css
 .bento{display:grid;gap:16px;grid-template-columns:repeat(6,1fr);grid-auto-rows:minmax(220px,auto)}
-/* Asymmetrical 6-column grid spans establish dynamic editorial hierarchy across feature capability cards */
 .bento>.c1{grid-column:span 2;grid-row:span 2}.bento>.c2{grid-column:span 4}.bento>.c3{grid-column:span 2}.bento>.c4{grid-column:span 2}
 .cell{position:relative;overflow:hidden;border-radius:20px;background:var(--bg-2);border:1px solid var(--line);padding:28px;display:flex;flex-direction:column;justify-content:flex-end}
 .cell::before{content:"";position:absolute;top:-30%;right:-20%;width:60%;height:60%;border-radius:50%;

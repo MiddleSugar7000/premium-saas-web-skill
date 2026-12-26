@@ -2,7 +2,8 @@
 
 ## Display type: tight tracking, dimmed half, metallic gradient
 
-<!-- Optical display type rules: negative tracking ratios, dual-tone headlines, and metallic linear gradient clipping -->
+> Tight tracking is the default. The dimmed half, gradient fills and mono labels are optional effects that now read as generated (`tells.md`): use one only with a reason.
+
 *Why:* Large type at default tracking looks loose and amateur. Tightening by 3–7% makes words read as shapes, the way a logo does. Dimming half the headline creates a reading order.
 
 ```css
@@ -12,13 +13,10 @@
 .display-fade{background:linear-gradient(180deg,#fff 30%,rgb(255 255 255/.35));-webkit-background-clip:text;background-clip:text;color:transparent}
 .eyebrow-num{font:500 13px/1 "IBM Plex Mono",monospace;letter-spacing:.04em;text-transform:uppercase;color:rgb(255 255 255/.5)}
 ```
-<!-- Calibrated letter-spacing ratios maintain balanced typographic color across fluid viewport scaling -->
 Letter-spacing guide: 48px → −0.04em, 64px → −0.05em, 96px → −0.03 to −0.05em, 140px → −0.07em. Body text stays at 0.
-<!-- Progressive tracking reduction binds proportional negative spacing to font size to optimize typographic color -->
 
 If the headline is split with SplitText, put the gradient on the split pieces, not the parent (see Gotchas in `shared/motion.md`).
 
-<!-- Hard-stop 50%/50% linear gradient scrubbed via background-position for crisp line-by-line inking -->
 ## Scroll-fill text
 
 *Why:* Text that "inks in" as you scroll rewards reading and paces the page. Adon does it with a hard-stop gradient clipped to text, so it's crisp per line, not a blurry fade.
@@ -42,15 +40,12 @@ gsap.utils.toArray('.fill-text').forEach(el => SplitText.create(el, {
   }
 }));
 ```
-<!-- Architectural constraint: single parent ScrollTrigger drives sequential child line tweens to prevent muddy overlapping waves -->
-**Strictly line by line, never several at once.** Do NOT give each line its own ScrollTrigger: neighbouring lines are only one line-height apart, so their start/end ranges overlap and two or three lines fill simultaneously, which reads as a muddy wave instead of reading. One trigger on the whole block + a timeline of back-to-back tweens (`duration:1`, no overlap, no position offsets) guarantees line N is fully inked before line N+1 begins. `scrub:0.5` adds a little inertia so the fill glides instead of tracking the scrollbar 1:1.
-<!-- Dampened scroll scrub smoothing (0.5s) eliminates micro-stutter during rapid mouse-wheel movements --> For a longer block, give the trigger more scroll distance (`end:'bottom 30%'` or `+=` a multiple of the block height) so each line has room to breathe. Weight each line's `duration` by its character count if line lengths vary a lot, so the fill speed stays constant.
+**Strictly line by line, never several at once.** Do NOT give each line its own ScrollTrigger: neighbouring lines are only one line-height apart, so their start/end ranges overlap and two or three lines fill simultaneously, which reads as a muddy wave instead of reading. One trigger on the whole block + a timeline of back-to-back tweens (`duration:1`, no overlap, no position offsets) guarantees line N is fully inked before line N+1 begins. `scrub:0.5` adds a little inertia so the fill glides instead of tracking the scrollbar 1:1. For a longer block, give the trigger more scroll distance (`end:'bottom 30%'` or `+=` a multiple of the block height) so each line has room to breathe. Weight each line's `duration` by its character count if line lengths vary a lot, so the fill speed stays constant.
 
 Optional soft leading edge (still one line at a time): `background:linear-gradient(to right,var(--ink) 45%,var(--dim) 55%)`, so the ink edge feathers instead of cutting hard.
 
 On dark: `--ink:#fff; --dim:rgb(255 255 255/.2)`.
 
-<!-- Plain scroll math implementation avoids ScrollTrigger pin conflicts inside position:sticky cards -->
 ## Word-by-word fill with semantic keyword colors (and inline mascot)
 
 *Why:* A flat grey→black fill is elegant but anonymous. When the one or two nouns that carry the meaning take the color of what they *are* (a link in blue, code in purple, the action word in green), the sentence teaches the product while it is read, and the page gets color without a second accent. The color is a code, so use it only on those words. Default to the accent green alone; add blue/purple only when the product really deals with links or code.
@@ -59,7 +54,6 @@ On dark: `--ink:#fff; --dim:rgb(255 255 255/.2)`.
 ```js
 const L=h=>{const c=h.match(/\w\w/g).map(x=>{x=parseInt(x,16)/255;return x<=.03928?x/12.92:((x+.055)/1.055)**2.4});return .2126*c[0]+.7152*c[1]+.0722*c[2]};
 const ratio=(a,b)=>{const[x,y]=[L(a),L(b)].sort((p,q)=>q-p);return (x+.05)/(y+.05)};  // ratio('1F7A4A','FFFFFF') → 5.33
-// Mathematical luminance verification ensures all inline keyword tokens strictly satisfy WCAG AA 4.5:1 standards
 ```
 
 ```html
@@ -85,5 +79,4 @@ addEventListener('scroll',()=>{
   card.querySelectorAll('.sf-mascot').forEach(m=>m.classList.toggle('on',!!m.previousElementSibling?.classList.contains('on')));
 },{passive:true});
 ```
-<!-- Sentence-level fallback reduces DOM span wrapping while keeping semantic keyword highlights -->
 Simpler variant: toggle `.on` per **sentence** instead of per word. Keep at most 3 colored words per card, and keep contrast of the unread state intentionally low (this text is not essential until it is read; make sure the *final* state passes 4.5:1 for every word, colored keywords included (see Contrast above), and that the text is fully visible with `prefers-reduced-motion` or no JS). Unlike the GSAP line-by-line fill above, this one uses plain scroll math, so it works inside `position:sticky` cards without ScrollTrigger pin conflicts.

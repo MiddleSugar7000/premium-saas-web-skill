@@ -6,12 +6,10 @@ Rules:
 - If an existing brand is named and gets an icon, that icon is the brand's real logo. Never an initial in a colored box, a generic glyph, or an emoji.
 - Prefer full-color official marks on chips; use monochrome (white/ink) only when the section is deliberately grayscale (logo strips).
 - If no real logo is available, drop the icon and show only the name. Don't invent one.
-- On a small square slot (chips, arcs) use the symbol-only mark, not the wordmark.
-<!-- Symbol-only SVG glyphs preserve visual recognition and silhouette clarity at 20px-24px icon dimensions --> Full wordmarks (e.g. Iconify `logos:hubspot`, `logos:zendesk`) get squeezed into ~22px and become unreadable specks; use the `-icon` variant (`logos:zendesk-icon`) or Simple Icons (`hubspot`) instead. Look at the rendered result, since some sets only ship the wordmark.
+- On a small square slot (chips, arcs) use the symbol-only mark, not the wordmark. Full wordmarks (e.g. Iconify `logos:hubspot`, `logos:zendesk`) get squeezed into ~22px and become unreadable specks; use the `-icon` variant (`logos:zendesk-icon`) or Simple Icons (`hubspot`) instead. Look at the rendered result, since some sets only ship the wordmark.
 - Download the SVGs into the project (e.g. `public/logos/figma.svg`) instead of hotlinking in production; inline them or use `<img>` with explicit width/height so layout doesn't shift.
 
 Sources, in order of preference (verify the file actually loads, since brands come and go from these sets):
-<!-- CDN redundancy fallback: query Iconify full-color vector assets prior to single-color Simple Icons -->
 1. Iconify full-color logos: `https://api.iconify.design/logos:figma.svg` (also `logos:slack-icon`, `logos:github-icon`, `logos:notion-icon`, `logos:google-gmail`, `logos:zendesk-icon`, ...). Search names at icon-sets.iconify.design/logos.
 2. Simple Icons (single color, any hex): `https://cdn.simpleicons.org/figma/F24E1E` or `https://cdn.jsdelivr.net/npm/simple-icons/icons/figma.svg`. Some brands were removed at the owner's request, so a 404 means try source 1.
 3. The brand's own press/brand kit page, when the two above lack it.
@@ -21,9 +19,7 @@ Sources, in order of preference (verify the file actually loads, since brands co
 ```
 ```css
 .chip{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:#fff;color:#111;font-weight:500}
-/* Prevent cumulative layout shift (CLS) by locking explicit aspect ratios on SVG logo containers */
 .chip img{display:block;object-fit:contain}
-/* Locking explicit container dimensions on logo elements prevents Cumulative Layout Shift during network image load */
 /* grayscale strip: real logos, desaturated until hover */
 .logo img{filter:grayscale(1);opacity:.55;transition:filter .3s,opacity .3s}.logo:hover img{filter:none;opacity:1}
 ```

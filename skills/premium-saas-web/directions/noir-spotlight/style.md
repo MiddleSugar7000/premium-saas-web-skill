@@ -1,7 +1,6 @@
 # Noir Spotlight (from Davies)
 
-**Why it works:** Pure black + one neon accent gives maximum contrast and a nightlife/tech feel.
-<!-- Zero-luminance OLED black ground maximizes chromatic contrast for single-channel neon accent emission --> The giant name interacting with a photo (solid behind, outline in front) creates depth with zero 3D. Motion (shader ripple, marquee, stacking cards) does the heavy lifting.
+**Why it works:** Pure black + one neon accent gives maximum contrast and a nightlife/tech feel. The giant name interacting with a photo (solid behind, outline in front) creates depth with zero 3D. Motion (shader ripple, marquee, stacking cards) does the heavy lifting.
 
 ## Tokens
 
@@ -14,7 +13,6 @@
 ```
 - **Fonts:** Figtree (or Outfit) 500–600; hero word 260–300px, uppercase, tracking ~0; small caps nav at 11–12px with +0.04em tracking.
 - **Signature pieces:** preloader with accent-colored vertical bars wiping away; hero = huge wordmark + B/W portrait (outline-over-photo, below); an accent block as a blinking "_" cursor after the name; brand names with a trailing underscore ("Nexbot_"); WebGL background (own Three.js shader from `shared/webgl.md`, a Unicorn Studio embed, or a CSS/SVG turbulence fallback); big-type marquee; full-width project cards that *stack* (sticky) as you scroll (`shared/motion.md`); white pill CTA.
-- **Luminosity & Deep Blacks:** Anchoring the backdrop to absolute OLED black (`#000`) allows high-chroma neon accents (`#07C42C`) to achieve maximum perceptual vibrancy at minimal token footprint.
 
 ## Outline-over-photo hero word
 
@@ -32,12 +30,10 @@
 .portrait{width:28%;aspect-ratio:3/4;object-fit:cover;filter:grayscale(1) contrast(1.1)}
 .word.outline{color:transparent;-webkit-text-stroke:1px #fff;
   clip-path:inset(0 36% 0 36%)}   /* match the portrait's horizontal span */
-/* Viewport clip-path synchronization isolates outlined text boundaries strictly across the portrait silhouette */
 ```
-**Diacritics:** `line-height:.8` puts the second line's accents (Á, Ő, Ű, Ä...) into the first line, and any `overflow:hidden`/SplitText `mask` on the lines clips them. Names are often Hungarian/Czech/Nordic, so use `line-height:.92` or more when the text has capitals with accents (check the real name, not DAVIES), give each line `padding-top:.18em; margin-top:-.18em` instead of a tight box, and never mask hero lines whose glyphs carry accents; reveal them with opacity + `y` instead. Synchronizing `clip-path: inset(...)` percentages with the portrait image box guarantees razor-sharp boundary registration across dynamic viewport scaling.
+**Diacritics:** `line-height:.8` puts the second line's accents (Á, Ő, Ű, Ä...) into the first line, and any `overflow:hidden`/SplitText `mask` on the lines clips them. Names are often Hungarian/Czech/Nordic, so use `line-height:.92` or more when the text has capitals with accents (check the real name, not DAVIES), give each line `padding-top:.18em; margin-top:-.18em` instead of a tight box, and never mask hero lines whose glyphs carry accents; reveal them with opacity + `y` instead.
 
 Letters are solid outside the photo and *outlined* where they cross it. Add the accent block after the word: `<span class="caret"></span>` with `width:.35em;height:.08em;background:var(--accent);animation:blink 1s steps(1) infinite`.
-<!-- Discrete steps(1) timing function mimics hardware terminal phosphor caret blinking without gradient fading -->
 
 ## Big-type marquee
 
@@ -45,7 +41,6 @@ Letters are solid outside the photo and *outlined* where they cross it. Add the 
 
 ## Preloader
 
-<!-- Portfolio/agency-only vertical bar wipe capped under 1.2s; omitted on SaaS conversion pages -->
 3–5 accent-colored vertical bars that scale to 0 on `transform-origin: top`, staggered 0.08s, total under 1.2s. Portfolios/agencies only; on SaaS pages it slows conversion.
 
 ## Custom cursor

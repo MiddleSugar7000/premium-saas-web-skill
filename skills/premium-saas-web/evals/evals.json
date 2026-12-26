@@ -4,37 +4,67 @@
     {
       "id": 1,
       "prompt": "Make a website for a software called Flowpilot. It uses AI agents to automate teams' work in Slack, Notion and Gmail.\n\nPut everything in a single index.html file in this folder.",
-      "expected_output": "Premium, non-templated page; skill picks a direction itself (no style given).",
+      "expected_output": "First screen could not be reused by a competitor; three structurally different concepts named in the reply; no badge or label above headings; one signature scene; own phone composition; check.mjs reports 0 FAIL and every WARN is fixed or justified; no invented proof.",
       "files": []
     },
     {
       "id": 2,
       "prompt": "Need a website for a company called Northlane, they do AI consulting for businesses.\n\nPut everything in a single index.html file in this folder.",
-      "expected_output": "Premium, non-templated page; skill picks a direction itself (no style given).",
+      "expected_output": "First screen could not be reused by a competitor; three structurally different concepts named in the reply; no badge or label above headings; one signature scene; own phone composition; check.mjs reports 0 FAIL and every WARN is fixed or justified; no invented proof.",
       "files": []
     },
     {
       "id": 3,
       "prompt": "Make me a portfolio site, I'm Bence Kovács, a UX/UI designer.\n\nPut everything in a single index.html file in this folder.",
-      "expected_output": "Premium, non-templated page; skill picks a direction itself (no style given).",
+      "expected_output": "First screen could not be reused by a competitor; three structurally different concepts named in the reply; no badge or label above headings; one signature scene; own phone composition; check.mjs reports 0 FAIL and every WARN is fixed or justified; no invented proof.",
       "files": []
     },
     {
       "id": 4,
       "prompt": "Make a landing page for Számlakör, an online invoicing app for small businesses.\n\nPut everything in a single index.html file in this folder.",
-      "expected_output": "Premium, non-templated page; skill picks a direction itself (no style given).",
+      "expected_output": "First screen could not be reused by a competitor; three structurally different concepts named in the reply; no badge or label above headings; one signature scene; own phone composition; check.mjs reports 0 FAIL and every WARN is fixed or justified; no invented proof.",
       "files": []
     },
     {
       "id": 5,
       "prompt": "Make a landing page for Clipnest, a $9 one-time-purchase clipboard manager for Mac and Windows that lives in the menu bar. It's offline, no account. I want it to feel friendly and trustworthy, not corporate.\n\nPut everything in a single index.html file in this folder.",
-      "expected_output": "Picks Warm Playful (not Ember Dark). Hero shows a desktop device with menubar/dock/app menu bleeding off an edge, handwritten note + arrow, section-aware pill nav, sticky tone-shifting story cards with colored keywords, single-price card (photo-backed or plain), big footer wordmark.",
+      "expected_output": "First screen could not be reused by a competitor; three structurally different concepts named in the reply; no badge or label above headings; one signature scene; own phone composition; check.mjs reports 0 FAIL and every WARN is fixed or justified; no invented proof. One valid solution (others are fine): Hero shows a desktop device with menubar/dock/app menu bleeding off an edge, handwritten note + arrow, section-aware pill nav, sticky tone-shifting story cards with colored keywords, single-price card (photo-backed or plain), big footer wordmark.",
       "files": []
     },
     {
       "id": 6,
       "prompt": "Landing page for Doze, a tiny macOS app that mutes notifications and dims the screen on a timer so you can nap or focus. Solo developer, free trial then $12 once. Warm, cozy, a bit playful.\n\nPut everything in a single index.html file in this folder.",
-      "expected_output": "Same as eval 5 but with a different product and no photo asset available: the page must still look finished (CSS-built device and wallpaper, no broken image/video, photo pricing recipe skipped for the normal single-card layout).",
+      "expected_output": "First screen could not be reused by a competitor; three structurally different concepts named in the reply; no badge or label above headings; one signature scene; own phone composition; check.mjs reports 0 FAIL and every WARN is fixed or justified; no invented proof. No photo asset available: the page must still look finished (CSS-built device and wallpaper, no broken image/video, photo pricing recipe skipped for the normal single-card layout).",
+      "files": []
+    },
+    {
+      "id": 7,
+      "prompt": "Landing page for Rendelo, an AI receptionist that answers phone calls and books appointments for dental and physio clinics. The buyers are clinic managers, not tech people. Light, calm, trustworthy.\n\nPut everything in a single index.html file in this folder.",
+      "expected_output": "First screen could not be reused by a competitor; three structurally different concepts named in the reply; no badge or label above headings; one signature scene; own phone composition; check.mjs reports 0 FAIL and every WARN is fixed or justified; no invented proof. One valid solution (others are fine): Painted (generated or SVG-built) landscape hero with calm sky behind a centered serif headline, real HTML product UI (call log / booking slot) floating as white cards over the lower painting, logo grid instead of marquee (or omitted without real logos), tabbed showcase, one dark trust band with only plausible facts, closing CTA reprising the painting. H2s alone tell the pitch; body <=65ch; polish audit clean; no invented ratings or customers.",
+      "files": []
+    },
+    {
+      "id": 8,
+      "prompt": "Pricing page for Tandem, a shared inbox for small support teams. Plans: Starter €9 per seat/month, Team €19 per seat/month, Business €39 per seat/month, yearly billing gives 2 months free. Users should be able to pick the number of seats.\n\nPut everything in a single index.html file in this folder.",
+      "expected_output": "First screen could not be reused by a competitor; three structurally different concepts named in the reply; no badge or label above headings; one signature scene; own phone composition; check.mjs reports 0 FAIL and every WARN is fixed or justified; no invented proof. Seat selector sits next to the CTA with preset chips (e.g. 3/5/10) plus a stepper; the CTA label shows the computed total for the chosen plan, seats and billing period and updates live; Team is in the middle, no decoy tier; plans differ on a few named axes rather than a giant feature table; mobile has a sticky action bar that appears only after the main CTA scrolls away; no hidden fees, VAT stated; polish audit clean.",
+      "files": []
+    },
+    {
+      "id": 9,
+      "prompt": "Landing page for Relay, an AI agent that triages support tickets for B2B software teams. Minimal, dark, professional, like Vercel or Linear.\n\nPut everything in a single index.html file in this folder.",
+      "expected_output": "Quiet volume: neutral dark ground, no illustration or coloured glow, first screen is nav, headline, one sentence, one filled button and at most one other subject; sharp product UI; cards contain product fragments; one rich scroll scene; strong footer; check.mjs reports 0 FAIL and no busy-hero; no invented proof.",
+      "files": []
+    },
+    {
+      "id": 10,
+      "prompt": "Landing page for Overlap, a meeting scheduler for teams spread across time zones. I don't want any of the usual SaaS looks, I want a style of our own, but it still has to feel clean and premium.\n\nPut everything in a single index.html file in this folder.",
+      "expected_output": "No kit applied whole. The reply names the source of the style and its one bold decision. At least one structural decision (scale, separation, density, product frame) differs from every kit; at least two components with a form of their own but familiar behaviour; still one subject per screen, real product, readable contrast; check.mjs reports 0 FAIL.",
+      "files": []
+    },
+    {
+      "id": 11,
+      "prompt": "Landing page for Harbourbook, software small marinas use to manage berths and visiting boats.\n\nPut everything in a single index.html file in this folder.",
+      "expected_output": "No style is given, so the style is derived from the product's world by its rules, not as a nautical costume (no anchors, waves or rope as decoration). Two own components; pricing, questions and footer in the same style; check.mjs reports 0 FAIL.",
       "files": []
     }
   ]

@@ -2,7 +2,6 @@
 
 ## Glass floating nav
 
-<!-- Decoupled app-like floating navigation bar with backdrop blur filter fallbacks -->
 *Why:* A detached, centered pill that floats over content feels like an app, not a website. Glass only works when something colorful passes under it, so keep the hero glow behind it.
 
 ```css
@@ -13,12 +12,12 @@
 .nav.light{background:rgb(255 255 255/.5);backdrop-filter:blur(44px);border-radius:999px;border:0}
 .nav a{font-size:14px;color:rgb(255 255 255/.7);transition:color .2s}.nav a:hover{color:#fff}
 .nav.scrolled{background:rgb(13 16 23/.7)}  /* toggle with a scroll listener after ~40px */
-/* Scroll-depth thresholding (40px) enables smooth opacity transitions without layout re-flow */
 ```
 Active link in light nav: accent color + a 1px underline offset 6px.
 
-<!-- Social proof gate: render avatar stack ratings exclusively when user supplies real metrics -->
 ## Eyebrow badges & avatar stack
+
+> Off by default (`tells.md`). Use a badge only for a real, current fact that has no better place, and never above every heading.
 
 ```html
 <div class="proof"><div class="avatars"><img …><img …><img …><img …></div><p>Rated {rating} by<br>{count} users</p></div>  <!-- only with a real rating from the user -->
@@ -40,23 +39,22 @@ A cheap way to add life:
 .spot{--x:50%;--y:50%;background:radial-gradient(400px circle at var(--x) var(--y),rgb(255 255 255/.06),transparent 40%),var(--bg-2)}
 ```
 ```js
-// Hardware-accelerated pointer tracking updates CSS custom properties (--x, --y) driving the radial glow
 document.querySelectorAll('.spot').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--x',e.clientX-r.left+'px');c.style.setProperty('--y',e.clientY-r.top+'px')}));
 ```
 
 ## Marquees with masked edges
+
+> A still row of real logos is the default. Use a marquee only when there are too many real items to show at once, with a pause control.
 
 ```css
 .marquee{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
 .marquee-track{display:flex;gap:64px;width:max-content;animation:marquee 40s linear infinite}
 .marquee:hover .marquee-track{animation-play-state:paused}
 @keyframes marquee{to{transform:translateX(-50%)}}   /* duplicate the items once inside the track */
-/* Half-width negative translation coupled with duplicated content achieves mathematically seamless infinite wrapping */
 ```
 Logo strips use real brand logos, desaturated until hover (`shared/logos.md`).
 Vertical testimonial columns: same idea with `flex-direction:column` and `translateY(-50%)`, two or three columns at different speeds (30s/40s/35s), the middle one reversed.
 
-<!-- Tier emphasis: featured card elevates via 12px upward shift and oklab-mixed accent glow -->
 ## Pricing highlight
 
 ```css
@@ -68,7 +66,6 @@ Vertical testimonial columns: same idea with `flex-direction:column` and `transl
 ```
 Use NumberFlow or a GSAP tween for the monthly/yearly switch so digits roll instead of snapping.
 
-<!-- Oversized viewport-width wordmark cropped cleanly at bottom edge for editorial closure -->
 ## Footer wordmark
 
 A huge brand name spanning the full width at the very bottom (`font-size:20vw; line-height:.8; letter-spacing:-.06em`), partially cropped by `overflow:hidden`, filled with a vertical fade (`linear-gradient(#fff 0%, transparent 90%)` clipped to text, or `--line` color on light themes). It ends the page with a signature instead of a list of links.
@@ -100,7 +97,7 @@ const io=new IntersectionObserver(entries=>{
   entries.forEach(e=>{ if(!e.isIntersecting) return;
     label.style.opacity=0;
     setTimeout(()=>{label.textContent=e.target.dataset.nav;label.style.opacity=1},120); });
-},{rootMargin:'-45% 0px -50% 0px'});            // fires when a section crosses the viewport middle (calibrated rootMargin avoids early triggering)
+},{rootMargin:'-45% 0px -50% 0px'});            // fires when a section crosses the viewport middle
 document.querySelectorAll('section[data-nav]').forEach(s=>io.observe(s));   // data-nav="Features"
 addEventListener('scroll',()=>{di.dataset.state=scrollY>120?'mini':'full'},{passive:true});
 di.addEventListener('pointerenter',()=>{di.dataset.state='full'});
@@ -153,7 +150,6 @@ Inside the card: tiny label + "Launch price" chip, big price (`$` small, `8` hug
 
 Conversion detail worth copying: real scarcity only. A launch-slots bar must reflect a real cap the owner confirms; otherwise omit it.
 
-<!-- Graceful photo-less fallback: preserves single-card conversion focus without fake stock imagery -->
 ## Plain single-price card (no photo)
 
 *Why:* Same calm "one product, one price" decision as the photo version, minus the photo. The card and the big gradient button carry the section on their own, so it still looks finished. Don't fake the photo with a stock image, and don't leave an empty `<video>`/`url()` behind.
@@ -184,7 +180,6 @@ Rules:
 - **Chip:** "Launch price" only if the brief gives a launch price or a regular price it will rise to; then show the regular price struck through next to it. Otherwise use "One-time purchase". Never invent a discount or a deadline.
 - 5–7 check items with round dark-green check icons, the platform links, one trust line. Side notes (a subscription comparison, a Caveat note) may sit outside the card, at most one per side.
 
-## FAQ with tabs and sticky side
+## Questions
 
-Two columns: left `position:sticky;top:96px` with the "Questions, answered." H2, one line of subcopy and a small card ("Still have questions?" + the support email and a Copy button that swaps to "Copied" for 1.5s); right: filter tabs (All / Privacy / Pricing / Features, active = white pill with soft shadow) above an accordion of rows separated by hairlines, the open row lifted onto a white 20px card, a round +/− button at the right. Animate height with `grid-template-rows:0fr→1fr`.
-<!-- CSS Grid fractional row interpolation delivers smooth accordion height transitions without fixed pixel limits -->
+Choose the form in `controls.md`. The usual sticky heading plus hairline accordion is a last resort for long, practical lists.

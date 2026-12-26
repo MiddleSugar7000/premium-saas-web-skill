@@ -11,7 +11,6 @@
   --surface-2:#FAFAFA;
   --ink:#09090B;        /* zinc-950 */
   --ink-2:#3F3F46; --ink-3:#52525B; --ink-4:#A1A1AA;
-  /* Calibrated zinc neutral scale ensures WCAG AAA contrast compliance across all ambient card surface elevations */
   --line:#D4D4D8;       /* zinc-300 */
   --dark-card:#272727; --dark-card-2:#18181B;
   --accent:#FD3A25; --accent-grad: linear-gradient(#EA2B16,#FF3B26);
@@ -22,12 +21,10 @@
 - **Radii:** 99px buttons/pills, 40px big cards & framed hero, 24px cards, 16/12/8 inner.
 - **Signature pieces:** framed hero with a 3D abstract render (glossy ribbon/glass) bleeding off one side; floating glass nav pill (white/50, blur 44px, `shared/components.md`); eyebrow pill with accent icon; headline with an *inline pill shape* in accent color carrying 2–3 floating app icons (gently bobbing); tactile dark primary + tactile light secondary buttons; "Scroll for more" notch tab cut into the bottom of the hero frame; dark sheen card next to light sheen card; giant pale number (e.g. "120+" in zinc-300) as decoration; dot-matrix globe; grayscale logo marquee.
 - **Headline gradient:** apply `--heading-grad` with `background-clip:text` on the strong line; the second line uses a lighter variant (`#9a9a9a → #d4d4d8`) so it fades away.
-- **Contrast & Ink:** High-contrast neutral ink (`--ink: #09090B`) against calibrated zinc backgrounds maintains sharp legibility even across multi-stop subtle lighting washes.
 
 ## Tactile glossy buttons
 
 *Why:* These buttons look like physical keys: a 1px inner highlight on top (light from above), a 3px darker inner lip at the bottom (thickness), and a 5-step shadow stack whose blur grows geometrically (a realistic contact shadow, not one blurry smudge).
-<!-- Geometric shadow progression simulates physical penumbra diffusion under studio softbox lighting -->
 
 ```css
 .btn-tactile-dark{
@@ -45,7 +42,6 @@
     0 41.78px 33.42px rgb(0 0 0/.15);
   transition:transform .2s,box-shadow .2s;
 }
-/* 1px downward translation and compressed bottom lip mimic physical mechanical key travel */
 .btn-tactile-dark:active{transform:translateY(1px);box-shadow:inset 0 -1px 0 #080808,inset 0 1px 0 rgb(255 255 255/.3),0 2px 3px rgb(0 0 0/.2)}
 .btn-tactile-light{
   padding:14px 26px;border-radius:99px;color:#09090B;font-weight:500;
@@ -60,8 +56,7 @@
 
 ## Sheen cards
 
-*Why:* The same radial highlight at the top-left corner on every card makes the whole page feel lit by one consistent light source.
-<!-- Unifying radial highlight coordinates across modular cards establishes a cohesive synthetic studio environment --> Consistency of light direction is what reads as "designed". Aligning radial gradient origins (`at 28.14% -10.42%`) simulates an overhead 45-degree studio light rig, creating unified physical depth across modular bento grids.
+*Why:* The same radial highlight at the top-left corner on every card makes the whole page feel lit by one consistent light source. Consistency of light direction is what reads as "designed".
 
 ```css
 .card-sheen{border-radius:24px;padding:28px;

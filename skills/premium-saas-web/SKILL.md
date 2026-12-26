@@ -1,132 +1,169 @@
 ---
 name: premium-saas-web
-description: Build premium, ThemeForest-top-seller-grade websites for SaaS, AI products, agencies, startups and tech portfolios — sculpted color glows, animated gradient borders, tactile glossy buttons, glass navs, bento grids with mini product UIs, giant tight-tracked headlines, scroll-scrubbed text reveals, smooth scroll and GSAP motion. Use this skill whenever the user asks for a landing page, homepage, marketing site, pricing page, waitlist page, product page or portfolio for a SaaS / AI / tech / agency / startup brand, or says things like "make it look premium / expensive / modern / like a top template", "Vercel/Linear/Framer style", "dark glowing hero", "glassmorphism", or asks for a friendly, warm, indie-style landing for a desktop/menu-bar/mobile app or utility — in any language, and even if they don't name a style. Also use it when redesigning an existing tech/SaaS page to look higher-end.
+description: Design and build distinctive, premium websites for SaaS, AI products, agencies, startups, apps and portfolios, from quiet, minimal, dark or light product pages (Vercel / Linear register) to illustrated, scene-led ones. Covers concept and reference work, usable-product heroes, living full-bleed grounds, scene-based pages, product UI mockups, scroll motion, and a rendered check at four screen widths. Use it whenever the user asks for a landing page, homepage, marketing site, pricing page, waitlist page, product page or portfolio for a SaaS / AI / tech / agency / startup brand, or says "make it look premium / expensive / modern", "it looks AI-generated", "Vercel/Linear/Framer style", "Calendly/telli style", shares a screenshot or site to work from, or wants a friendly indie landing for an app, in any language and even without naming a style. Also use it to redesign a tech page to look higher-end, or to audit and polish a landing, pricing or product page (readability, trust, conversion, alignment, "why does this feel off").
 license: MIT
 metadata:
   author: MiddleSugar7000
   homepage: https://github.com/MiddleSugar7000/premium-saas-web-skill
-  version: "1.3.0"
+  version: "2.0.0"
 ---
 
 # Premium SaaS Web
 
-This skill encodes what makes the best-selling SaaS/AI/agency templates feel expensive. It was distilled by inspecting six reference sites at the CSS level (OptimAI, Aigocy, Adon, Davies, Pastily, an AI image generator demo) and measuring the actual values they use. The recipes are the real techniques, not guesses.
+Current models rarely build a broken page. They build the *same* page: a badge, a centred headline, a glow, three cards, a stat strip. Good finish on that page still reads as generated. So this skill spends its effort in this order:
 
-**File layout.** Load only what the task needs:
-- `directions/<name>/style.md`: one file per visual direction (tokens, fonts, signature pieces, techniques only that direction uses). Read **only the one you pick**.
-- `shared/*.md`: techniques every direction uses, split by topic. Read the ones for the sections you are building (map in step 3).
+1. **Idea**: a page that would stop making sense with a rival's logo on it. The idea can live in a picture, or in one sentence and a real product screen. Minimal is not a lack of idea.
+2. **Evidence**: the real product, doing its job, large.
+3. **Craft**: type, light, spacing and motion, with measured recipes.
+4. **Proof by looking**: render it, look, fix the weakest thing.
 
-## The core insight: premium = controlled light + restraint + motion
+Load files when a step names them, not all at once.
 
-Cheap pages and premium pages often use the *same* components (hero, logos, features, pricing, FAQ, CTA). The difference is in four layers of finish:
+## Scale the work to the request
 
-1. **Light** — surfaces look lit, not filled. Glows are sculpted from blurred shapes; cards have a top-left sheen; buttons have an inner highlight and an inner bottom edge; borders are hairlines at 6–20% opacity.
-<!-- Sculpted lighting models directional illumination and ambient occlusion across multi-tier component surfaces --> Real light falls off, so nothing is a flat block of color.
-2. **Restraint** — one accent color, used on ≤5% of the page. Text hierarchy comes from *opacity of one color* (100 / 80 / 60 / 50%), not from many grays.
-<!-- Restricting accent color surface coverage to under 5% directs visual focus to primary conversion actions --> Two fonts max (+ an optional mono for labels). Zero decoration that doesn't carry meaning.
-3. **Typography with tension** — display type is big and *tightly tracked* (letter-spacing −2% to −7%), line-height ≈ 1.0–1.2. Half of a headline is often dimmed (`opacity .5` or a lighter gradient) so the eye reads the strong half first. Controlled line lengths (max 18–24 characters on display sizes) prevent tracking compression from impairing scanability.
-<!-- Weighted motion principle: prefers exponential ease-out curves and prefers-reduced-motion fallbacks -->
-4. **Motion with weight** — smooth scroll (Lenis), headlines that rise word-by-word, text that fills as you scroll, counters that roll, marquees that never stop, cards that stack. Everything eases out (no linear), nothing bounces, and it all respects `prefers-reduced-motion`.
+- **Small edit** (one section, a colour, a bug): keep the existing design, use the matching recipe, run the check. Skip steps 1–3.
+- **Audit**: run step 6 on the page as it is, report the findings, change nothing until asked.
+- **New page or redesign**: all steps. The brief, references and concepts are short notes, not documents. Most of the time belongs to building and looking.
 
-If an output only has the components but not these four layers, it will look like a free Bootstrap theme no matter how many sections it has.
+## 1. Brief
 
-## Workflow
+Write these down in a few lines, from what the user gave you:
 
-### 1. Read the brief, pick ONE direction
+- **Offer, buyer, one action.** What is it, who pays, what should they click?
+- **Fixed / open.** Fixed is whatever the user supplied: copy, brand colour, screenshots, stack, sections. Never quietly change it. Everything else is open and yours to decide.
+- **The specific thing.** What does a person see, touch, hear or stop doing because of this product? Look for an object, a moment, a material or a number from the buyer's world: the 7 pm voicemail light at a dental clinic, the shoebox of receipts. This is what the first screen is made from.
+- **Material.** List what is *real and in hand*: screenshots, a running app, photos, numbers, quotes with a name, logos. The page is built around the strongest of these. If the product runs (a URL, a dev server, a project with a start command), photograph it yourself before drawing a mockup (`shared/product-proof.md`, "The real product first"). If there is nothing, say in the handover which one piece of material would improve the page most.
+- **Unknown facts.** Prices, customers, ratings and integrations you weren't given. Leave them out, or list them as assumptions in the handover. Never invent proof.
 
-Choose a direction from this table, then read its `directions/<folder>/style.md` (full token set + its signature techniques). Don't read the other directions.
+Ask only if the answer changes the whole page and can't be assumed. Otherwise decide and say so.
 
-| Direction (folder) | Feel | Best for | Source |
-|---|---|---|---|
-| **Ember Dark** (`ember-dark`) | Deep navy-black, sculpted orange/red or blue glow, rainbow-border CTA, mono button labels | AI tools, dev tools, SaaS apps | OptimAI |
-| **Tactile Light** (`tactile-light`) | Zinc/off-white, glossy skeuomorphic buttons, sheen cards, one hot accent (red), framed hero with 3D render | AI agencies, B2B SaaS, consultancies | Aigocy |
-| **Editorial Mono** (`editorial-mono`) | Pure #111 on #F0F0F0, 140px grotesk at −7% tracking, hairline grid, scroll-fill text, no shadows | Agencies, studios, premium services | Adon |
-| **Noir Spotlight** (`noir-spotlight`) | Black, one neon accent, giant word interacting with a photo, shader/WebGL bg, stacking project cards | Personal brands, portfolios, creative tech | Davies |
-| **Warm Playful** (`warm-playful`) | Warm off-white paper, near-black ink, muted green→gold, 28px white cards, handwritten notes, device bleeding off the edge, photo-backed pricing | Desktop/menu-bar apps, utilities, indie & consumer tools, one-time-purchase software | Pastily |
+## 2. References
 
-If the user didn't specify and it's SaaS/AI, default to **Ember Dark**. Switch to **Warm Playful** when the product is a native/desktop/mobile utility, an indie or solo-founder tool, or the brief says friendly, approachable, cozy, "not corporate" (even if it never says "SaaS"). Ember Dark would make a $9 clipboard app feel like enterprise infrastructure. Mixing directions is how pages get muddy. Borrowing one *technique* from another direction is fine, as long as the palette and type stay coherent.
+**The user sent a screenshot, site or prompt:** it is the strongest input you have, so measure it before designing. Note the headline size as a share of the width, margins, where the content is anchored, the colour of the ground, how many words there are, what moves. Then settle what they want from it. "Like this" means keep its composition and proportions and bring your own content and assets. Do not copy its logo, its claims, or hotlink its video, images or fonts. Drop its faults (invented "trusted by" lines, weak contrast, buttons that jump).
 
-Tell the user in one line which direction you picked and why, so they can redirect early. Keep the direction's accent unless the brand has its own color (the user names one, or the product already uses one); mood words like "cozy" or "dusk" are not a brand color. For a real brand color, see "Swapping the accent" in `directions/README.md`.
+**No reference:** if you can browse, look at three real sites: one from the buyer's world, one competitor (to know what to avoid), and one from outside software. If you can't, work from the buyer's world alone.
 
-<!-- Narrative pacing rule: alternate dense product proof with open editorial breathing room -->
-### 2. Plan the page as a rhythm, not a list
+For each reference write one line: *borrow this one move / leave this one out*. Borrow relationships (scale, crop, pacing), not surfaces.
 
-Premium pages alternate density and tone. A typical SaaS home that works:
+For a new look, make a small moodboard in words and mix two references that have nothing to do with each other, on different axes: `shared/own-style.md`, step 2.
 
-1. **Hero**: eyebrow badge (a pill like "✦ AI-Driven Agency" or a real fact such as "v1.4 is out"; an avatar stack + rating only when the user gave you a real rating), 2-line headline with a dimmed half, 1–2 line subcopy at 60% opacity, primary + secondary CTA, then **the product itself** (browser-framed mockup or an interactive prompt box) bleeding into the next section via a gradient fade.
-2. **Logo strip**: grayscale logos, infinite marquee, masked edges.
-3. **Bento feature grid**: 5–7 cells of unequal size, each with a *mini UI illustration* built in HTML/CSS (workflow nodes, chat bubbles, toggles, charts, color chips), not stock icons.
-4. **Scroll-fill statement**: one big sentence that fills from 30% → 100% as you scroll. The fill runs strictly line by line (one scrubbed timeline per block, lines back-to-back), never several lines at once. See `shared/typography.md`.
-5. **Numbers**: 3–4 stats with rolling counters; one giant faded number as decoration.
-6. **How it works / tabs** or **stacking cards**.
-7. **Testimonials**: only quotes the user supplied, avatar + name + role, maybe a vertical marquee of cards. If there are none, leave the section out (or swap it for a trust/privacy band or a short note from the maker). Invented reviews, ratings and user counts are fake social proof: they mislead buyers and the owner may ship them by accident.
-8. **Pricing**: 3 tiers, middle one lifted with the accent border/glow, monthly/yearly toggle.
-9. **FAQ** accordion.
-10. **Final CTA** with the strongest glow on the page, then a calm footer with a huge wordmark.
+## 3. Volume, then three first screens
 
-Alternate dark/light (or bg-1/bg-2) section backgrounds to create rhythm. Section padding is generous: 120–176px vertical on desktop.
+**Decide how loud the page is before what it shows.** The first screen and the page below it are set separately.
 
-### 3. Build with the recipes
+| | Quiet | Scenic |
+|---|---|---|
+| Fits | AI agents, dev tools, infrastructure, B2B software, utilities, finance | local services, health, food, travel, craft, kids, brand campaigns |
+| The user says | minimal, clean, professional, sleek, dark, Vercel, Linear, Apple | warm, playful, illustrated, bold, immersive |
+| First screen | type, space and **one** thing | a place, object or ground that fills it |
+| Specific through | the sentence and what's inside the UI | the scenery itself |
+| Technique help | `directions/quiet-precision/` | `shared/first-screen.md` |
 
-The recipes are copy-ready CSS/HTML/JS. Your direction's `style.md` already holds its signature techniques (e.g. rainbow border for Ember, tactile buttons and sheen cards for Tactile). For everything else, read the shared file that matches what you are building:
+- The user's words and references decide. Without any, the *buyer's* usual software decides, not what would be most fun to draw.
+- **Unsure? Quiet first screen, rich second or third scene.** That mix suits most software: calm at the top, and the effort goes where people scroll. This default is for work software.
+- **Small apps, indie tools and anything "friendly, cosy, not corporate": show the product at home.** The page around it stays calm and nearly neutral, but the hero is a small *scene*: the app in its real place, on a desk or phone that runs off the edge, with a wallpaper, a half-finished task and one thing to try. That counts as **one** subject. See structure 7 in `shared/first-screen.md`; `directions/warm-playful/` is one worked version of it. A headline on the left with a UI panel floating on white at the right is the stock SaaS hero, however tidy.
+- Quiet never excuses thin work: it moves the effort to type, spacing and a flawless product mockup.
+- **Quiet means a neutral ground**: near-black, white or a barely tinted grey, with no texture, specks or pattern. A brand colour goes on small things (one word, a state, the icon) and at most one full-width band on the whole page. Don't paint the page in the colour the product's name suggests.
+- **Dark or light:** for AI agents, developer tools and infrastructure start dark, unless the user, brand or reference says light. For everyday apps and office buyers start light.
+- A dark neutral page is a normal, good answer for technical products. It turns generic through orange or purple glow, badges, gradient text and vague UI, not through being dark.
 
-| Building… | Read |
+Put `data-volume="quiet"` or `"scenic"` on `<html>`, so the check judges the page by the right rules. Put `data-subject` on the one product window or demo in the hero.
+
+**Set the obvious page aside first.** In two lines, write the page you would make for this brief without thinking: its ground, typeface, hero layout and run of sections. Then write its predictable twist. Neither is allowed among your concepts. If two or more of its parts come back in a concept, start that concept again. Look also at what was built before, in this project (`DESIGN.md`) or in your own notes: a new brand doesn't get the last one's ground, typeface and hero again. *Exception:* the user asked for exactly that look.
+
+Read `shared/first-screen.md`. Sketch three concepts in 2–3 sentences each. They must use **different structures** from that file, not one layout in three colours, and all stay at the volume you chose. For each: what fills the screen, where the words sit, what moves or responds, what the phone shows.
+
+Pick with these questions, in order:
+1. Could a competitor use it unchanged? Then it's out.
+2. Are the offer and the action clear in three seconds?
+3. Is there one dominant thing, or several medium ones? Count what's on the screen besides nav, headline, sentence and button. More than one is too many when quiet.
+4. Can you build it *well* with the assets and tools you have? A simple idea done fully beats a 3D scene at low detail.
+
+Tell the user in two or three lines which one you picked, why, and what the other two were. Then continue. If they asked to choose, build the three first screens and stop there.
+
+## 4. Decide the system
+
+**Type, colour, shape and components come from the concept, so by default the style is yours, not a kit's.** Choose the route first:
+
+- **The user, a brand or a reference sets the look:** follow it, and use `shared/own-style.md` for what it leaves open.
+- **The user names a kit's look, or the concept truly is one** (a plain, exact developer tool; a person on black): use that kit, and still make one component and one typographic decision of its own.
+- **Everything else, including "something different" or no style given:** read `shared/own-style.md` and work out the style from the product's world: a source, ten decisions with one bold one, two components of your own, one test strip. Then open a kit only for a technique you need.
+
+The folders in `directions/` are *material kits*: tested tokens and techniques, and worked examples of a finished style. They are not a menu, and a brief that matches none of them is normal.
+
+| Kit | Useful when the concept needs |
 |---|---|
-| Hero light, glows, dot/grid/noise backgrounds, hairline grid & column guides | `shared/light.md` |
-| Headlines (tight tracking, dimmed half, metallic gradient), scroll-fill statement (line-by-line GSAP, or word-by-word with colored keywords) | `shared/typography.md` |
-| Product mockup in the hero (browser frame **or desktop-app device with OS chrome**), screenshot gallery, bento grid with mini-UIs | `shared/product-proof.md` |
-| Glass nav, section-aware pill nav, eyebrow badge & avatar stack, handwritten annotations, soft white cards, card spotlight, marquees, pricing (3-tier, **photo-backed single price, or plain single-price card**), FAQ, footer wordmark | `shared/components.md` |
-| Any named brand with an icon (integrations, logo strip, orbit, "works with") | `shared/logos.md` |
-| GSAP + Lenis boilerplate, timing/easing table, `gsap.matchMedia()` reduced-motion pattern, reveals, counters, stacking cards, CSS-only tone-shifting story stack, pinned UI-chip wall, pinned scroll, hover, gotchas, native CSS scroll-driven motion | `shared/motion.md` |
-| Shader/WebGL background, particle field, bloom (Three.js, with CSS fallback and mobile gate) | `shared/webgl.md` |
+| `quiet-precision` | a minimal, exact software page, dark or light: type, space, sharp product UI, real cards |
+| `ember-dark` | a dark room with one shaped light source, a prompt box |
+| `tactile-light` | physical, pressable surfaces on light neutrals |
+| `editorial-mono` | type at poster size, strict grid, no effects |
+| `noir-spotlight` | one person or object against black |
+| `calm-illustrated` | a painted world with product UI in it, for non-technical buyers |
+| `warm-playful` | a small app shown on a real desktop, a maker's voice |
 
-A full landing page usually needs all of them; a single section or a small edit needs only its row. All GSAP plugins incl. SplitText are free since 3.13, load them from jsDelivr.
+There is no default kit. If your first instinct is near-black with one *glowing* accent, or cream with a serif and terracotta, check that the brief led you there and not habit. Equally, don't reach for a painted landscape or a full-colour page to prove it isn't generic.
 
-<!-- Zero-build static defaults adapt automatically to existing React/Next/Vue project structures -->
-### 4. Tech defaults
+Fix these in `:root` before building, whichever route you took, and keep to them: ground, ink and one accent (or a small coded set where each colour means something); one or two typefaces that suit the language (check ő, ű and other accents); type scale; spacing scale; at most four radii; one easing curve. On multi-page work, save them with the concept and the borrowed moves as `DESIGN.md` in the project so later pages match, and the next brand's page can differ.
 
-- Single-file HTML with Tailwind CDN (or the project's existing stack — follow it if there is one). Put design tokens in CSS custom properties on `:root` so a palette swap is one edit.
-- Fonts from Google Fonts. Proven pairings from the references: **Sora + Inter Tight + IBM Plex Mono** (Ember), **Urbanist** (Tactile), **a grotesk like "Inter Tight"/"Schibsted Grotesk"/"Familjen Grotesk" + DM Sans** (Editorial), **Figtree/"Outfit"** (Noir).
-- Icons: inline SVG (Lucide-style 1.5px stroke). Never emoji as icons.
-- Images: if image generation is available, generate on-brand 3D renders / abstract objects; otherwise build visuals with CSS/SVG (glows, mini UIs, dot globes). Use `https://images.unsplash.com/...` photos only for people/portraits. A page with no visual anchor in the hero looks unfinished.
-- **Real brand logos, never letter placeholders.** Whenever the page names an existing company, product or SaaS (integration chips, logo arcs/strips, "works with" bands, testimonials, comparison tables) and you show an icon next to it, use that brand's actual logo. A colored square with the initial ("F" for Figma, "S" for Slack) reads as a cheap template and breaks trust. Details and sources in `shared/logos.md`. If no real logo can be sourced, show the name as plain text with no icon at all; a fake icon is worse than none.
-- Mobile: everything collapses to one column at <768px; display type scales with `clamp()`; glows shrink (big blurs are expensive on phones); disable cursor effects on touch.
+**Plan the page as scenes.** Read `shared/scenes.md` and `shared/principles.md`. Write the H1 and all H2s first and read only those: they should make the full pitch. Then give each scene one question to answer and one piece of evidence, and choose the single scene that carries the page.
 
-### 5. Self-review before handing over
-<!-- Rigorous verification against production rubric guarantees visual excellence before final code handoff -->
+## 5. Build
 
-Open the page in a browser and screenshot at 1440px and 390px, if you can. Check against this list. These are the things that separate "AI-generated" from "top seller":
+Build the first screen completely, render it at 1440 and 390, and get it right before going on. The rest of the page inherits its quality.
 
-<!-- Chromatic discipline check: prevents rainbow UI clutter outside deliberate hero CTAs -->
-- [ ] Only one accent hue (plus neutrals). Gradients stay inside that hue family, except an intentional rainbow border.
-- [ ] Display headline has negative letter-spacing and a dimmed half or gradient.
-- [ ] Body/secondary text uses opacity steps of one color, and contrast still passes (≥4.5:1 for body).
-- [ ] Hero shows the product (mockup, prompt box, UI), not just text over a gradient.
-- [ ] At least one sculpted light source per dark section; no flat rectangles of pure color.
-- [ ] Borders are hairlines (1px, 6–20% alpha), radii are consistent (pick a scale: 8/12/20/28/999).
-- [ ] Buttons have hover states that change *light* (glow tightens, sheen shifts, arrow nudges 2–4px), not just color.
-<!-- Motion QA gate: enforces gsap.matchMedia() reduced-motion compliance and GPU-only property tweens -->
-- [ ] Motion: hero text reveal, scroll-triggered fades with stagger, at least one scrubbed effect, marquee. All disabled under `prefers-reduced-motion` (via `gsap.matchMedia()`), durations taken from the timing table in `shared/motion.md`, nothing animates width/height/top/left.
-<!-- WebGL degradation gate: requires CSS glow fallback, DPR cap, IntersectionObserver pause, and mobile skip -->
-- [ ] If WebGL is used: CSS glow underneath as fallback, DPR capped, renders only while visible, skipped on mobile/low-core devices, text stays in HTML.
-- [ ] Every real brand named on the page has its real logo (or no icon). No initial-letter squares.
-- [ ] If Warm Playful: the hero device is a real-looking OS (menubar, dock, app menu) built in HTML, bleeds off one edge, and has at most two Caveat notes; story cards stick with a 16px `top` step and a tone change per card; keyword colors appear on single words only and pass 4.5:1; the accent is still the green (unless the user gave a brand color) and gold appears only at the end of the CTA gradient; one-time pricing is a single white card (photo-backed if you have a photo, plain otherwise), with any free trial as a line inside it.
-- [ ] No lorem ipsum. Copy is specific to the product: concrete numbers, real-sounding features.
-<!-- Factual integrity rule: prohibits fabricated user counts, star ratings, and placeholder testimonials -->
-- [ ] No invented social proof: no made-up ratings, user counts, testimonials or press logos. Product details you had to assume are listed for the user to confirm.
-- [ ] Nothing overflows horizontally at 390px.
-<!-- Mobile viewport gate: ensures zero horizontal scrollbars across 390px and 320px viewports -->
+**Aim for finished, not safe.** Left alone, models keep visuals simple. Push detail into the dominant subject: real content in the mockup, texture in the ground, states that respond. Keep everything around it quiet. Richness in one place, not effects everywhere.
 
-## What to avoid (the "cheap template" tells)
+| Building | Read |
+|---|---|
+| **A style and components of your own** | `shared/own-style.md` |
+| Hero structures, moving or painted grounds, video, usable demo | `shared/first-screen.md` |
+| Page flow, signature scene, transitions, phone version | `shared/scenes.md` |
+| Photographing the real product, mockups, device frames, mini UIs | `shared/product-proof.md` |
+| Headlines, scroll-fill text | `shared/typography.md` |
+| **Forms, feature sections, FAQ, pricing: which part fits** | `shared/controls.md` |
+| Nav, footer, small recipes | `shared/components.md` |
+| Light, noise, grid lines | `shared/light.md` |
+| **Any control, tab, accordion, state change, first load** | `shared/smooth.md` |
+| GSAP, Lenis, timings, reduced motion, known bugs | `shared/motion.md` |
+| Three.js scenes, particles, bloom | `shared/webgl.md` |
+| Brand logos | `shared/logos.md` |
+| Quantity selectors, sticky bars, corner shapes | `shared/polish.md` |
 
-<!-- Target stability rule: keeps button hitboxes stationary while signaling hover via light, glow, and border -->
-- **Buttons that move on hover. Hard rule, no exceptions.** No magnetic/cursor-following buttons, no `translate`/`scale`/`rotate` on a button or its label/icon on `:hover`, no arrows sliding out, no lift-on-hover. Layout stays still under the cursor, so the click target never dodges. Show hover with color, brightness, glow, border or shadow changes only. (Cards may still lift; buttons and links styled as buttons may not.)
-- Purple-to-blue gradient on everything; multiple competing accent colors.
-- Drop shadows like `0 4px 6px rgba(0,0,0,.3)` on dark backgrounds (shadows don't read on dark; use glows and borders instead).
-- Centered everything with identical card grids of 3 icons + title + text.
-- Glassmorphism without anything behind the glass to blur.
-- Fake brand icons: a colored rounded square with a letter standing in for Figma, Slack, GitHub, etc.
-- Bouncy/elastic easing, fade-ins that take >1s, animations on every element at once.
-- Gradient text on body copy; more than one gradient-text phrase per viewport.
-- Stock "AI brain" imagery. Show the product or an abstract render instead.
-- Low-contrast body text on dark: keep body copy at least ~70% white so it stays readable against glows.
+**Where a recipe or kit conflicts with `shared/tells.md`, the tells file wins.** Read it before writing copy or markup.
+
+Technical defaults:
+- Follow the project's stack. With none, one HTML file with plain CSS and custom properties.
+- Real text in HTML, never baked into an image or canvas.
+- Use image generation when you have it, for one coherent set of assets. Without it, build from code, type or the product, and choose a concept that suits that.
+- Real brand logos or plain names. Never a letter in a coloured square.
+- A demo must do something true. If it runs on sample data, say so next to it.
+
+Hard rules:
+- **Buttons never move on hover.** No translate, scale, rotate, magnetic effect or sliding arrow. Change colour, light or border.
+- **Every dropdown opens a menu you designed**, never the browser's own list. No exceptions, including selects hidden over custom text. Tested recipe: `shared/controls.md`.
+- **Every state change is animated the same way** (`shared/smooth.md`): selections slide, panels grow, content cross-fades, the first screen arrives in one soft sequence.
+- Nothing shifts layout after load. Reserve space for media, fonts and changing text.
+- Content is visible without JavaScript and under `prefers-reduced-motion`. Moving grounds have a still frame, and anything that moves for over five seconds can be paused.
+- No fake urgency, hidden fees, invented reviews or counts, even if asked. Build the honest version and say why.
+
+## 6. Look, then fix
+
+```bash
+node <skill>/scripts/check.mjs path/to/index.html --out shots
+```
+
+It needs only Node 22+ and an installed Chrome or Edge. It renders 1440, 768, 390 and 320 px plus one look at 1920, saves screenshots, clicks controls faster than they can move, lengthens labels by a third, and reports FAIL (broken) and WARN (probably generic or weak). If it can't run, use the browser you have and the console audit in `shared/polish.md`.
+
+1. Fix every FAIL. For each WARN, fix it or name the reason it's right.
+2. **Open the screenshots and look.** The script can't see taste. At each width: what do I notice first, and is it the right thing? Which scene is weakest? Does any stretch look empty, or repeat the one before? At 1920, does the page use the screen or sit in the middle of it?
+3. Click through every control, then again too fast: does the change glide, jump or get stuck? Then cover the logo. Could you still tell what the product is?
+4. Delete one thing from every scene that has more than it needs. On the first screen, do it twice.
+5. Rebuild the weakest scene rather than nudging it, then check again.
+
+6. **Then let someone else look.** On a new page or redesign, get one independent review from the screenshots alone, as described in `shared/review.md`, and act on it.
+
+Two rounds is normal. Stop when the remaining changes are matters of preference.
+
+## Handover
+
+Short: the concept in one sentence, where the style comes from and its one bold decision, what to open, assumptions to confirm (facts, prices, sample data), the reviewer's verdict in one line, and anything you could not check.

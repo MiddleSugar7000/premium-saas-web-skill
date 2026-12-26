@@ -3,15 +3,13 @@
 All five reference sites use GSAP + ScrollTrigger + SplitText. Three of them also use a smooth-scroll layer (Lenis or ScrollSmoother). Since GSAP 3.13 every plugin, including SplitText, is free and on the public CDN.
 
 ## Principles (why motion feels premium)
-<!-- Kinematic animation philosophy: physical weight, exponential deceleration, and controlled staggers -->
 - **Ease out, never linear** (except scrubbed and infinite loops). `power3.out` / `expo.out` for entrances, `power2.inOut` for state changes.
 - **Short distances, longer durations.** Move 24–60px over 0.8–1.2s. Big moves look cheap.
 - **Stagger is the luxury.** 0.04–0.08s between words/cards creates a cascade that reads as craft.
-- **One hero moment.** The headline reveal + product mockup entrance are the most choreographed thing on the page; everything else is a quiet fade-up.
+- **One hero moment.** The headline reveal + product mockup entrance are the most choreographed thing on the page; everything else stays still, or gets one quiet reveal where it helps. Don't put `data-reveal` on every section (`scenes.md`).
 - **Respect `prefers-reduced-motion`.** Skip all of it, show final states.
 
 ### Timing & easing (use these numbers, not guesses)
-<!-- Calibrated kinematic timing thresholds balance micro-interaction responsiveness with premium perceptual weight -->
 
 | Moment | Duration | Ease |
 |---|---|---|
@@ -41,7 +39,6 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 if (!reduce) {
   // Smooth scroll, synced with ScrollTrigger
-  // Inertial scroll physics: lerp 0.1 provides responsive wheel damping without disconnecting cursor feel
   const lenis = new Lenis({ lerp: 0.1, smoothWheel: true });
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add(t => lenis.raf(t * 1000));
@@ -52,7 +49,6 @@ document.fonts.ready.then(() => { if (!reduce) initMotion(); });
 
 function initMotion() {
   // 1. Hero headline: words rise from below a mask, slight 3D tilt
-  // Line-masked word typography entrance: slight 3D perspective pitch adds tangible physical weight
   const h = SplitText.create('.hero h1', { type: 'words,lines', mask: 'lines' });
   gsap.from(h.words, { yPercent: 110, rotateX: -40, opacity: 0, transformOrigin: '50% 100%',
     duration: 1.1, ease: 'expo.out', stagger: 0.06, delay: 0.15 });
@@ -102,7 +98,6 @@ function initMotion() {
 </script>
 ```
 
-<!-- Reactive media-query lifecycle: automatically reverts GSAP tweens if user toggles reduced motion -->
 ### Reduced motion + mobile in one place: `gsap.matchMedia()`
 
 The `reduce` flag above is decided once. `gsap.matchMedia()` re-evaluates when the user flips the OS setting or rotates the phone and reverts every tween it created. Use it for the reveal layer and keep cursor effects desktop-only:
@@ -120,10 +115,8 @@ document.fonts.ready.then(() => {            // tweens must be created inside th
 Add a CSS safety net as well: `@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}`, and make marquees pausable.
 
 ## Gotchas found in testing
-<!-- CSS background-clip:text breaks on block wrappers; delegate gradient clipping to split word spans -->
 - **Gradient text + SplitText:** `background-clip:text` on the parent stops working once SplitText wraps words/lines in their own elements, and the headline turns invisible. Apply the gradient to the split pieces instead (`wordsClass:'w'` + `.display-metal .w{background:inherit;-webkit-background-clip:text;background-clip:text;color:transparent}`), or use a plain color for split headlines. Scroll-fill text (`shared/typography.md`) already applies its gradient per line for this reason.
 - **SplitText lines + responsive:** lines are measured once. Create splits with `autoSplit:true` and build the animation in `onSplit(self){ return gsap.from(self.lines, …) }` so they re-measure on resize; otherwise headings break one word per line after a width change.
-<!-- autoSplit hooks automatically recalculate line break offsets during orientation swaps and viewport resizing -->
 - **Dimming stacked cards:** use `filter:brightness()`, never `opacity`, or the card underneath bleeds through.
 - **SplitText `mask:'lines'` clips accents.** The mask is a tight overflow box, so Á/Ő/Ű and descenders get cut on non-English copy. Use `mask:'lines'` only for text without diacritics, or add vertical padding to the mask (`linesClass` with `padding-block:.15em; margin-block:-.15em`), or reveal with opacity + `y`.
 - **`containerAnimation` needs `ease:'none'`** on the parent tween (horizontal-scroll sections); any ease breaks the scroll mapping.
@@ -149,8 +142,7 @@ gsap.utils.toArray('.stack-card').forEach((card, i, all) => {
       scrollTrigger: { trigger: all[i + 1], start: 'top 45%', end: 'top 96px', scrub: true } });
 });
 ```
-**Always tween `filter` with `fromTo` (or set `filter:'brightness(1)'` in CSS).**
-<!-- Explicit brightness(1) starting states prevent GSAP from initializing filter interpolations from zero blackness --> From `none`, GSAP interpolates from `brightness(0)`: the card goes black instantly and then *lightens* toward the target. This is the main reason stacked cards "go dark way too early".
+**Always tween `filter` with `fromTo` (or set `filter:'brightness(1)'` in CSS).** From `none`, GSAP interpolates from `brightness(0)`: the card goes black instantly and then *lightens* toward the target. This is the main reason stacked cards "go dark way too early".
 
 **Don't dim too early or too hard.** The card being covered is still the one the visitor is reading. Starting the dim at `start:'top bottom'` (the moment the next card peeks in at the bottom of the screen) with `brightness(.45)` turns it dark almost as soon as it pins, so its text becomes unreadable mid-read. Start only once the next card has covered roughly half the viewport (`top 45%`), stop at its pinned top, keep brightness ≥ .65, and use an ease-in so most of the darkening happens in the last stretch, when the card is already mostly hidden.
 
@@ -169,7 +161,6 @@ Why it works: three things change at once (position, tone, step counter), so eac
 
 **Pinned UI-chip wall** (one dramatic black section): a full-bleed black section whose inner wrapper is `position:sticky;top:0;height:100vh;overflow:hidden`, filled with 6–8 rows of pill/chip components (clip cards with type badges, a countdown, a shortcut keycap row `⌘ ⇧ V`, color swatch, toast "Copied to clipboard", search field, toggle, counters like "1,824 clips saved", "0.7 ms search") in dark glass tones with 1px borders and a thin tinted fill per type. Rows are offset horizontally so it reads as a dense texture. Scale the wall from ~1.15 to 0.9 and translate it slightly with scroll progress while the headline ("Everything you copy. Reimagined for Mac.") rises over it in white, then release the pin. Only worth it when the product has a large vocabulary of small UI pieces; keep it to one per page, and under `prefers-reduced-motion` show it static.
 
-<!-- Horizontal pin track requires ease:'none' so nested containerAnimation triggers stay linear -->
 **Pinned horizontal scroll** (features or case studies):
 ```js
 const track = document.querySelector('.h-track');
@@ -195,7 +186,6 @@ Direction-specific motion lives with its direction: logo arc in `directions/embe
 - On mobile (`max-width: 768px`): halve blur radii, disable magnetic/cursor effects, keep reveals.
 - Call `ScrollTrigger.refresh()` after images load if layout shifts.
 
-<!-- Progressive enhancement: @supports(animation-timeline: view()) isolates native scroll animations -->
 ## Native CSS motion (no JS, progressive enhancement)
 
 Good for a scroll-progress bar, simple reveals on pages without GSAP, and a fallback layer. Support is uneven (Firefox has no stable scroll-driven animations, Safari only recently), so guard it with `@supports` and make the un-animated state the correct one. Pick one system per element: never GSAP and `animation-timeline` on the same node.

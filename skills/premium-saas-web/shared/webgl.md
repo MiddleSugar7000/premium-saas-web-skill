@@ -4,7 +4,6 @@ Use WebGL only when the direction asks for it (Noir Spotlight's shader bg, a her
 
 ## Setup (single-file, no build)
 
-<!-- Zero-dependency Three.js ESM import map architecture and responsive canvas layering -->
 ```html
 <script type="importmap">{"imports":{
   "three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
@@ -13,10 +12,8 @@ Use WebGL only when the direction asks for it (Noir Spotlight's shader bg, a her
 <style>#gl{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity 1.2s ease-out}#gl.on{opacity:1}</style>
 ```
 
-<!-- Progressive enhancement gate: preserves low-power mobile battery life by falling back to CSS radial lighting -->
 Gate: skip WebGL entirely (keep the CSS glow) when `matchMedia('(max-width:768px)').matches || navigator.hardwareConcurrency <= 4`, and wrap setup in `try/catch` so a missing WebGL context cannot break the page. Reduced motion: render one static frame, no loop.
 
-<!-- Fullscreen quad fragment shader with 4-octave FBM noise and mouse-reactive radial light -->
 ## Recipe A: flowing accent light (fragment-only background)
 
 ```html
@@ -28,7 +25,6 @@ const lite = matchMedia('(max-width:768px)').matches || navigator.hardwareConcur
 if (!lite) try {
   const renderer = new THREE.WebGLRenderer({ canvas: el, antialias: false, alpha: false });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));          // DPR cap: 4x pixels is the #1 cost
-// Clamping device pixel ratio at 1.5 preserves fill-rate throughput on high-density Retina displays
   const scene = new THREE.Scene(), cam = new THREE.Camera();
   const u = { uTime:{value:0}, uRes:{value:new THREE.Vector2()}, uMouse:{value:new THREE.Vector2(.5,.5)},
               uBg:{value:new THREE.Color('#05060a')}, uAccent:{value:new THREE.Color('#ff5a1f')} }; // = your --bg / --accent
@@ -40,7 +36,6 @@ if (!lite) try {
       float noise(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f);
         return mix(mix(hash(i),hash(i+vec2(1,0)),f.x), mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x), f.y); }
       float fbm(vec2 p){ float v=0., a=.5; for(int i=0;i<4;i++){ v+=a*noise(p); p*=2.; a*=.5; } return v; } // 4 octaves max
-// Capping fractional Brownian motion at 4 octaves balances organic fluid motion with mobile GPU shader budget
       void main(){
         vec2 asp=vec2(uRes.x/uRes.y,1.), p=(vUv-.5)*asp, t=vec2(uTime*.05,-uTime*.05);
         float n=fbm(p*2.+t+fbm(p*3.-t));
@@ -48,7 +43,6 @@ if (!lite) try {
         vec3 c=mix(uBg,uAccent,clamp(smoothstep(.9,0.,d)*n*1.6,0.,1.));
         c+=(hash(vUv*uRes+uTime)-.5)*.014;                        // grain kills banding; above ~.02 it reads as noise
         gl_FragColor=vec4(c,1.);
-        // Accurate perceptual tonality: transforms linear shader calculations into sRGB transfer curve
         #include <colorspace_fragment>                            // uniforms are linear; convert to sRGB on output
       }` })));
   const size = () => { const r = el.getBoundingClientRect(); renderer.setSize(r.width, r.height, false);
@@ -69,7 +63,6 @@ Tie it to scroll by writing a uniform from GSAP (`ScrollTrigger.create({ trigger
 
 Keep the lit area to roughly half of the hero (raise the `smoothstep` start, e.g. `.9` to `.7`) so headline and body text keep their contrast against it; a light that floods the whole screen turns the accent into a flat green/orange wash.
 
-<!-- Single THREE.Points draw call with additive blending and depth-attenuated gl_PointSize -->
 ## Recipe B: particle field (accent specks drifting in depth)
 
 ```js
@@ -98,10 +91,8 @@ composer.addPass(new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight),
 composer.addPass(new OutputPass());
 // loop: composer.render() instead of renderer.render(); on resize: composer.setSize(w, h)
 ```
-Threshold ≈ 1 means only emissive/over-bright materials glow (set `emissiveIntensity > 1`), so text and UI stay crisp.
-<!-- High bloom thresholds isolate glow diffusion to over-bright HDR materials while maintaining crisp UI readability --> Strength above ~0.8 looks like a 2010 lens flare. A background that is already a glow (Recipe A) needs no bloom, and the CSS recipe in `light.md` is cheaper for that look.
+Threshold ≈ 1 means only emissive/over-bright materials glow (set `emissiveIntensity > 1`), so text and UI stay crisp. Strength above ~0.8 looks like a 2010 lens flare. A background that is already a glow (Recipe A) needs no bloom, and the CSS recipe in `light.md` is cheaper for that look.
 
-<!-- Lifecycle hygiene: single persistent WebGLRenderer resized via setSize() and paused offscreen -->
 ## Rules that keep it fast and leak-free
 - One canvas per page; one renderer; never re-create it on scroll or resize (call `setSize`).
 - DPR capped at 1.5; `antialias:false` for full-screen shader planes.

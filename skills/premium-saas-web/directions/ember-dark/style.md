@@ -1,7 +1,8 @@
 # Ember Dark (from OptimAI)
 
-**Why it works:** A near-black *blue-tinted* base (not pure #000) makes warm glows look like they're emitting light.
-<!-- Blue-tinted shadow ground (#0D1017) prevents muddy grayscale attenuation during atmospheric amber radiation --> The glow is carved into shape, so it reads as a light source, not a gradient. Text is one white at different opacities, so the page feels calm despite the fire.
+> For a restrained dark page use `quiet-precision`. Ember is for brands that want heat: keep the glow in one or two places, and skip mono buttons, rainbow borders and half-dimmed headlines unless the brief wants them.
+
+**Why it works:** A near-black *blue-tinted* base (not pure #000) makes warm glows look like they're emitting light. The glow is carved into shape, so it reads as a light source, not a gradient. Text is one white at different opacities, so the page feels calm despite the fire.
 
 ## Tokens
 
@@ -25,11 +26,10 @@
 - **Signature pieces:** sculpted red/orange hero glow (`shared/light.md`), prompt-box hero, rainbow-border primary button with blurred rainbow under-glow, avatar stack + rating eyebrow, AI-model logo arc (center logo enlarged, glow behind), tilted image cards on an arc, browser-frame mockup with neon edge glow, bento with corner light leaks, integration logos on a blue radial spotlight band, dark/light section alternation.
 - **Light sections:** `--light-0` bg, cards white with 1px `rgb(16 24 40 / .08)` border and `0 1px 4px rgb(16 24 40 / .1)` shadow; dark CTA buttons inside them keep the rainbow glow.
 - **Cards:** `background:var(--bg-2); border:1px solid var(--line); border-radius:20px;` plus an optional top hairline highlight `box-shadow: inset 0 1px 0 rgb(255 255 255/.06)`.
-- **Elevation & Tinting:** Maintaining slight blue undertones (`#0D1017` to `#191D2A`) ensures natural contrast falloff without muddying deep saturation during bright amber/red emission.
 
 ## Animated rainbow border + under-glow
 
-*Why:* A moving gradient border signals "AI / live / special" and draws the eye to the one action that matters. The blurred copy underneath makes the button look like it's casting colored light onto the page. **Use it on one or two elements per page only.** Establishing an isolated stacking context (`isolation: isolate`) prevents blur spillover from interfering with adjacent interactive layout blocks while maintaining 60fps hardware acceleration.
+*Why:* A moving gradient border signals "AI / live / special" and draws the eye to the one action that matters. The blurred copy underneath makes the button look like it's casting colored light onto the page. **Use it on one or two elements per page only.**
 
 ```css
 .btn-rainbow{
@@ -56,8 +56,7 @@
 .btn-rainbow:hover::before{filter:blur(10px)}  /* light "focuses" on hover */
 @keyframes rainbow{to{background-position:400% 0}}
 ```
-The middle layer (dark→transparent, top→bottom) hides the rainbow on the top edge, so the color seems to come from *below*.
-<!-- Dual border-box stacking isolates directional illumination while hardware-accelerated linear loops sustain 60fps --> For a prompt box, apply the same background stack to the input wrapper with `border-radius:999px`.
+The middle layer (dark→transparent, top→bottom) hides the rainbow on the top edge, so the color seems to come from *below*. For a prompt box, apply the same background stack to the input wrapper with `border-radius:999px`.
 
 ## Pill button with side glow
 
@@ -72,10 +71,8 @@ The middle layer (dark→transparent, top→bottom) hides the rainbow on the top
 .side-glow{position:absolute;z-index:-1;right:0;top:50%;translate:0 -50%;width:88px;height:56px;border-radius:999px;
   background:linear-gradient(270deg,#5A9FFF 0%,rgb(255 250 107/.2) 95%);filter:blur(12px);transition:filter .4s,opacity .4s}
 .btn-pill:hover .side-glow{filter:blur(9px);opacity:1}  /* light intensifies in place, nothing slides */
-/* Side-glow boundary stability ensures crisp CTA focus while preventing accidental layout shifts on cursor hover */
 ```
 
-<!-- Interactive AI prompt-box hero combining rainbow-border wrapper with capability check pills -->
 ## Prompt-box hero (AI tools)
 
 Rounded-full input (`background:var(--bg-2)` + the rainbow border stack above at reduced opacity), icons for voice/attach, a white circular send button, and under it a row of ghost dropdown chips (`Model ▾  Deep Search ▾  Think ▾  Edit Image ▾`) with 1px `--line` borders. Above it, a row of ✓ capability checks ("Text to Image · Photo to Text · …") at 60% opacity.
