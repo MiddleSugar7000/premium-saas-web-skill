@@ -3,326 +3,669 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<script>document.documentElement.classList.add('js')</script>
 <title>premium-saas-web: landing page design skill for Claude Code, Codex and Cursor</title>
-<meta name="description" content="Free Agent Skill that makes Claude Code, Codex, Cursor and Antigravity build SaaS landing pages with a design of their own. See six live pages made from one-line prompts, plus the benchmark.">
+<meta name="description" content="Free Agent Skill that makes Claude Code, Codex, Cursor and Antigravity build SaaS landing pages with a design of their own. Explore six live pages and compare designs made with and without the skill.">
 <link rel="canonical" href="https://middlesugar7000.github.io/premium-saas-web-skill/">
 <meta name="author" content="MiddleSugar7000">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Six one-line prompts. Six different websites.">
-<meta property="og:description" content="premium-saas-web is a free Agent Skill that gives every product its own landing page design. Live examples and benchmark.">
+<meta property="og:title" content="A website that feels like your product.">
+<meta property="og:description" content="premium-saas-web is a free skill for Claude Code, Codex and Cursor. It finds the design in your product instead of a template.">
 <meta property="og:url" content="https://middlesugar7000.github.io/premium-saas-web-skill/">
 <meta property="og:image" content="https://middlesugar7000.github.io/premium-saas-web-skill/og.jpg">
 <meta property="og:image:width" content="2560"><meta property="og:image:height" content="1280">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://middlesugar7000.github.io/premium-saas-web-skill/og.jpg">
-<meta name="theme-color" content="#0D1017">
+<meta name="theme-color" content="#f8f7f4">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600&family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+
+<link rel="preload" href="fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","name":"premium-saas-web","description":"A free, open-source Agent Skill that teaches AI coding agents to design and build premium websites for SaaS products, AI tools, apps, agencies and portfolios. It works out a concept and a style from the product itself, then checks the finished page in a real browser.","codeRepository":"https://github.com/MiddleSugar7000/premium-saas-web-skill","programmingLanguage":["HTML","CSS","JavaScript","Markdown"],"license":"https://opensource.org/licenses/MIT","author":{"@type":"Person","name":"MiddleSugar7000","url":"https://github.com/MiddleSugar7000"},"keywords":"agent skill, SKILL.md, Claude Code skill, landing page design, AI website design, SaaS landing page, Codex skill, Cursor skill, Antigravity skill","version":"2.0.0","dateModified":"2026-12-26"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is premium-saas-web?","acceptedAnswer":{"@type":"Answer","text":"A free, open-source Agent Skill that teaches AI coding agents to design and build premium websites for SaaS products, AI tools, apps, agencies and portfolios. It works out a concept and a style from the product itself, then checks the finished page in a real browser."}},{"@type":"Question","name":"Which AI coding agents does it work with?","acceptedAnswer":{"@type":"Answer","text":"There are install guides for Claude Code, OpenAI Codex, Cursor and Google Antigravity, and any agent that reads the SKILL.md format can use it. The published benchmarks were run only in Claude Code. Install: npx skills add MiddleSugar7000/premium-saas-web-skill"}},{"@type":"Question","name":"How do I stop AI from making generic-looking websites?","acceptedAnswer":{"@type":"Answer","text":"Give it real product material, rule out the first idea it would reach for, and check the rendered page instead of the code. The skill builds these steps into the agent's work."}},{"@type":"Question","name":"How was it tested?","acceptedAnswer":{"@type":"Answer","text":"Claude Opus 5.6 built four products with version 1.4 and version 2. In a blind comparison, version 2 was preferred in 8 of 8 judgements. The judge was also Claude Opus 5.6 and there was one build per version, so it is a small test. In an earlier test, version 1 passed 97.5% of automated checks against 75% without the skill."}},{"@type":"Question","name":"How much does a page cost to build?","acceptedAnswer":{"@type":"Answer","text":"The six version 2 test pages cost $2.67 to $3.44 each in API usage. Most took 9 to 13 minutes."}},{"@type":"Question","name":"Does it work with Next.js, React or Tailwind CSS?","acceptedAnswer":{"@type":"Answer","text":"Yes. In an existing project it follows your stack. In an empty folder it writes a single HTML file."}},{"@type":"Question","name":"Is it free for client work?","acceptedAnswer":{"@type":"Answer","text":"Yes. The MIT license allows commercial use."}}]}]}
+{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","name":"premium-saas-web","description":"A free, open-source Agent Skill that teaches AI coding agents to design and build premium websites for SaaS products, AI tools, apps, agencies and portfolios. It works out a concept and a style from the product itself, then checks the finished page in a real browser.","codeRepository":"https://github.com/MiddleSugar7000/premium-saas-web-skill","programmingLanguage":["HTML","CSS","JavaScript","Markdown"],"license":"https://opensource.org/licenses/MIT","author":{"@type":"Person","name":"MiddleSugar7000","url":"https://github.com/MiddleSugar7000"},"keywords":"agent skill, SKILL.md, Claude Code skill, landing page design, AI website design, SaaS landing page, Codex skill, Cursor skill, Antigravity skill","version":"2.0.0","dateModified":"2026-12-26"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is premium-saas-web?","acceptedAnswer":{"@type":"Answer","text":"A free, open-source Agent Skill: a folder of instructions that teaches AI coding agents to design and build websites for software products, apps, agencies and portfolios. It finds a concept and a style in the product itself, then checks the finished page in a real browser."}},{"@type":"Question","name":"Will my page look like one of these six?","acceptedAnswer":{"@type":"Answer","text":"It shouldn’t. The skill works out a new style for each product and is told not to repeat the last one. It does carry seven worked style examples, which it opens when one truly fits or when you ask for it."}},{"@type":"Question","name":"Does it work with my stack?","acceptedAnswer":{"@type":"Answer","text":"Yes. In an existing Next.js, React, Vue, Svelte or Astro project it follows your components and conventions. In an empty folder it writes one HTML file."}},{"@type":"Question","name":"What does a page cost?","acceptedAnswer":{"@type":"Answer","text":"The skill is free, also for client work. Building the six pages above used $2.67 to $3.44 of Claude Opus 5.6 each. Most took 9 to 13 minutes, one took about 27."}},{"@type":"Question","name":"Which agents can use it?","acceptedAnswer":{"@type":"Answer","text":"Any agent that reads the SKILL.md format. There are guides for Claude Code, Codex, Cursor and Antigravity, but so far it has only been tested in Claude Code."}},{"@type":"Question","name":"Will it invent customers or numbers?","acceptedAnswer":{"@type":"Answer","text":"It is told never to. It uses the facts you give, labels sample data, and ends with a list of what it assumed, for you to confirm."}}]}]}
 </script>
 <style>
-:root{
-  --bg-0:#0D1017;--bg-1:#11141D;--bg-2:#191D2A;--bg-3:#252A32;
-  --line:rgb(148 163 184/.16);--line-2:rgb(148 163 184/.3);
-  --accent:#FF7300;--glow:#FF2A00;--brand-a:#FF4F8B;--brand-b:#8B6CFF;
-  --display:'Sora',system-ui,sans-serif;--body:'Inter Tight',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace;
-}
+@font-face{font-family:Schibsted;src:url(fonts/schibsted-grotesk.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:Schibsted;src:url(fonts/schibsted-grotesk-ext.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0100-02BA}
+:root{--ff:Schibsted;--fw:600;--fs:1;--ls:-.045em;--scene:clamp(88px,10vw,176px);
+  --h2:clamp(36px,4.6vw,84px);--h3:clamp(22px,1.9vw,32px);--t:clamp(17px,1.2vw,20px);
+  --r:4px;--rb:8px;--quick:140ms;--move:420ms;--enter:700ms;--ease:cubic-bezier(.22,1,.36,1)}
 *{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg-0);color:#fff;font:400 17px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
-a{color:inherit;text-decoration:none}
-img{display:block;max-width:100%;height:auto}
-.wrap{width:min(1200px,calc(100% - 32px));margin-inline:auto}
-.mono{font-family:var(--mono)}
-.dim{color:rgb(255 255 255/.5)}
-.muted{color:rgb(255 255 255/.62)}
+html{scroll-behavior:smooth;scroll-padding-top:32px;-webkit-text-size-adjust:100%}
+body{font:400 var(--t)/1.5 Schibsted,system-ui,sans-serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1.5px}
+.wrap{padding-inline:max(var(--gut),(100vw - 1840px)/2)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-80px;z-index:9;padding:12px 16px;background:var(--ink);color:var(--bk)}.skip:focus{top:12px}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:var(--r)}
+h1,h2{font-family:var(--ff),Schibsted,sans-serif;font-weight:var(--fw);letter-spacing:var(--ls);line-height:1.04;text-wrap:balance}
+h2{font-size:calc(var(--h2)*var(--fs));max-width:18ch}
+h3{font-size:var(--h3);line-height:1.2;font-weight:600;letter-spacing:-.02em}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 24px;border:0;border-radius:var(--rb);background:var(--b);color:var(--bk);font:600 17px/1.2 Schibsted,sans-serif;cursor:pointer;transition:background var(--move),color var(--move),filter var(--quick)}
+.btn:hover{filter:brightness(.86)}
+.swap{display:grid;justify-items:center}.swap>*{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity var(--quick),visibility var(--quick)}
+.swap>.on{opacity:1;visibility:visible;transition:opacity var(--move) var(--ease) 80ms,visibility 0s}
 
-/* nav */
-.nav{position:fixed;top:16px;left:50%;translate:-50% 0;z-index:50;width:min(1200px,calc(100% - 32px));display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 10px 10px 18px;border-radius:16px;background:rgb(255 255 255/.05);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border:1px solid rgb(255 255 255/.08)}
-.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px}
-.nav ul{display:flex;gap:26px;list-style:none;padding:0;font-size:14px}
-.nav ul a{color:rgb(255 255 255/.7);transition:color .2s}.nav ul a:hover{color:#fff}
-@media(max-width:760px){.nav ul{display:none}}
+:root{--paper:#f8f7f4;--ink:#191917;--ink-2:#61605b;--tone:#eeede8;--tone-2:#e4e3df;--b:#191917;--bk:#fff;--accent:#fa5321;--gut:clamp(20px,4vw,86px);color-scheme:light}
+html{scroll-padding-top:0}
+.btn{border-radius:100px;font-size:15px;min-height:52px;gap:12px}
+.btn:hover{background:#393936;box-shadow:0 3px 14px #0002}
+.nav,.nav a,.nav nav,.actions,.actions a,.controls,.controls>div{display:flex;align-items:center}
+.nav{justify-content:space-between;height:88px;font-size:14px;font-weight:550;position:relative;z-index:5}
+.nav a,.actions a,.controls a{text-decoration:none;min-height:44px}
+.brand{font-size:19px;letter-spacing:-.055em;font-weight:700;gap:10px}
+.brand svg{color:var(--accent)}
+.nav nav{gap:clamp(20px,2.4vw,48px);position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}
+.nav a:hover,.actions a:hover,.controls a:hover{text-decoration:underline;text-underline-offset:5px}
+.gh,.menu{border:1px solid #19191740;border-radius:100px;padding:0 20px}
+.menu{display:none}
+.intro{text-align:center;padding-top:clamp(52px,7svh,102px);padding-bottom:clamp(32px,4svh,72px)}
+h1{font-size:clamp(56px,min(7.7vw,12svh),148px);font-weight:550;line-height:.98;letter-spacing:-.078em}
+em{font:italic 1.06em/.9 Georgia,'Times New Roman',serif;letter-spacing:-.068em}
+.intro p{max-width:48ch;text-wrap:balance;margin:28px auto;color:#585751;font-size:clamp(17px,1.3vw,22px);letter-spacing:-.02em}
+.actions{justify-content:center;gap:28px;font-size:15px;font-weight:600}
+.actions span:not(.swap,.swap *){font-size:20px;margin-left:10px}
+#examples{overflow:clip;--size:min(57vw,98svh,1380px);--picture:calc(var(--size)*.625)}
+.reel{padding:40px var(--gut)}
+.controls{display:none}
+.sample{max-width:1000px;margin:0 auto 60px}
+.print,.print img{display:block;width:100%;border-radius:14px}
+.print{box-shadow:0 0 0 1px #0001,0 12px 40px -10px #24140026}
+.caption{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;padding-top:24px}
+.caption p{max-width:52ch;color:var(--ink-2);font-size:15px}
+.caption a{white-space:nowrap;font-size:15px;font-weight:600;display:inline-flex;align-items:center;min-height:44px}
+.enhanced .reel{height:calc(var(--picture) + 230px);padding:0;display:grid;align-content:center;gap:12px}
+.enhanced .prints{height:calc(var(--picture) + 148px);position:relative}
+.enhanced .sample{position:absolute;left:50%;margin:0 0 0 calc(var(--size)*-.5);width:var(--size);max-width:none;transform-origin:50% 80%;will-change:transform}
+.enhanced .sample:not(.current) .caption{opacity:0}
+.enhanced .caption{transition:opacity .25s}
+.scroll-gallery #examples{height:350svh}
+.scroll-gallery .reel{position:sticky;top:0;height:100svh;gap:24px}
+.scroll-gallery .prints{height:calc(var(--picture) + 124px)}
+@media(max-width:1100px){
+ #examples{--size:min(78vw,92svh)}
+ .caption{flex-wrap:wrap;gap:6px;align-items:center;padding-top:12px}
+ .caption p{order:3;max-width:none;width:100%}
+}
+@media(max-width:960px){
+ .nav{height:72px;gap:12px}
+ .nav nav{display:none;top:100%;background:var(--paper);width:100%;padding:12px var(--gut) 24px;box-shadow:0 24px 24px #0001}
+ .nav nav.open{display:block}
+ .menu{display:block;padding:0 14px}
+ .gh{margin-left:auto;border:none;padding:0}
+}
+@media(max-width:760px){
+ .brand{font-size:16px;gap:6px}.brand svg{width:24px}
+ .intro{padding-top:48px;padding-bottom:24px}
+ h1{font-size:10.1vw}
+ .intro p{margin:22px auto;font-size:16px;max-width:38ch}
+ .actions{gap:14px;flex-wrap:wrap;font-size:14px}
+ .actions .btn{font-size:14px;padding-inline:18px}
+ #examples{--size:86vw}
+ .enhanced .reel{height:auto;padding:30px 0 44px}
+ .enhanced .prints{height:calc(var(--picture) + 200px)}
+ .caption p{font-size:14px}
+}
+@media(max-width:370px){.gh{display:none}.menu{margin-left:auto}}
 
-/* buttons */
-.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:999px;font:500 15px/1.2 var(--mono);transition:filter .2s}
-.btn:hover{filter:brightness(1.12)}
-.btn-white{background:linear-gradient(90deg,#DBE2E6,#fff 72%);color:#0D1017;position:relative;isolation:isolate}
-.btn-white::after{content:"";position:absolute;z-index:-1;right:0;top:50%;translate:0 -50%;width:80px;height:46px;border-radius:999px;background:linear-gradient(270deg,#5A9FFF,rgb(255 250 107/.2));filter:blur(12px)}
-.btn-ghost{border:1px solid var(--line-2);background:rgb(255 255 255/.04);color:#fff}
-.btn-rainbow{--fill:var(--bg-2);position:relative;isolation:isolate;border-radius:10px;color:#fff;border:2px solid transparent;
-  background:linear-gradient(var(--fill),var(--fill)) padding-box,linear-gradient(#121213 0%,rgb(18 18 19/.6) 80%,rgb(18 18 19/0)) border-box,linear-gradient(90deg,var(--fill),#8765FF,#FFF181,#FF4C52,#734CFF,#8765FF,#FFF181,#FF4C52,#734CFF,var(--fill)) border-box;background-size:400% 100%;animation:rainbow 15s linear infinite}
-.btn-rainbow::before{content:"";position:absolute;z-index:-1;left:50%;bottom:-25%;width:80%;height:40%;translate:-50% 0;background:linear-gradient(90deg,#30E3FF,#8765FF,#FFF181,#FF4C52,#734CFF,#30E3FF,#8765FF,#FFF181,#FF4C52,#734CFF,#30E3FF);background-size:400% 100%;animation:rainbow 15s linear infinite;filter:blur(14px)}
-@keyframes rainbow{to{background-position:400% 0}}
-.btn-brand{background:linear-gradient(135deg,var(--brand-a),var(--brand-b));color:#fff;box-shadow:0 12px 40px -10px rgb(139 108 255/.7),inset 0 1px 0 rgb(255 255 255/.3)}
+@media(max-width:760px){
+ .scroll-gallery #examples{height:285svh}
+ .scroll-gallery .reel{height:100svh;padding:0;gap:12px}
+ .scroll-gallery .prints{height:calc(var(--picture) + 188px)}
+ .scroll-gallery #examples{--size:min(86vw,84svh)}
+}
+@media(min-width:761px) and (max-width:1100px){
+ .scroll-gallery .prints{height:calc(var(--picture) + 176px)}
+ .scroll-gallery .reel{gap:8px}
+}
 
-/* hero */
-.hero{position:relative;overflow:hidden;isolation:isolate;padding:170px 0 90px;text-align:center}
-.glow{position:absolute;inset:0;z-index:-1;pointer-events:none}
-.glow span{position:absolute;display:block}
-.g1{top:-18%;left:50%;width:820px;height:480px;translate:-80% 0;background:var(--glow);filter:blur(100px);opacity:.85;animation:drift 18s ease-in-out infinite alternate}
-.g2{top:-6%;right:-6%;width:360px;height:320px;background:var(--brand-b);filter:blur(120px);opacity:.8}
-.e1{top:-24%;left:50%;width:680px;height:480px;translate:-80% 0;border-radius:200px;background:var(--bg-0);filter:blur(100px)}
-.e2{bottom:-30%;left:50%;width:min(1800px,160vw);height:900px;translate:-50% 0;border-radius:200px;background:var(--bg-0);filter:blur(140px)}
-@keyframes drift{to{transform:translate(50px,20px)}}
-.dots{position:absolute;inset:0;z-index:-1;background-image:radial-gradient(rgb(255 255 255/.08) 1px,transparent 1px);background-size:24px 24px;mask-image:radial-gradient(ellipse at 50% 30%,#000 25%,transparent 70%)}
-.eyebrow{display:inline-flex;align-items:center;gap:10px;padding:7px 14px;border-radius:999px;border:1px solid rgb(255 255 255/.1);background:rgb(255 255 255/.05);backdrop-filter:blur(10px);font-size:14px;color:rgb(255 255 255/.85)}
-.eyebrow i{width:8px;height:8px;border-radius:50%;background:#3BE38B;box-shadow:0 0 12px #3BE38B;animation:pulse 2.4s infinite}
-@keyframes pulse{50%{opacity:.35}}
-h1,h2,h3{font-family:var(--display);font-weight:400}
-h1{font-size:clamp(42px,7vw,84px);line-height:1.05;letter-spacing:-.05em;margin:26px auto 22px;text-wrap:balance;max-width:16ch}
-h2{font-size:clamp(32px,4.6vw,56px);line-height:1.08;letter-spacing:-.045em;text-wrap:balance}
-.lead{font-size:clamp(17px,1.6vw,20px);max-width:640px;margin:0 auto 36px;color:rgb(255 255 255/.62)}
-.cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
-.cmd{display:inline-flex;align-items:center;gap:10px;margin-top:26px;padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg-1);font:500 14px var(--mono);color:rgb(255 255 255/.8);cursor:pointer}
-.cmd b{color:var(--accent);font-weight:500}
-.cmd small{font-size:12px;color:rgb(255 255 255/.45)}
+.seg{position:relative;isolation:isolate;display:inline-flex;margin:clamp(36px,4vw,64px) 0 20px;padding:4px;border-radius:var(--rb);background:var(--tone-2)}
+.seg label{position:relative;cursor:pointer}.seg input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0}
+.seg span{display:flex;align-items:center;height:46px;padding:0 20px;font-weight:600;font-size:16px;transition:color var(--move)}
+.seg:not(.ready) :checked+span{background:#4A4A45;border-radius:var(--r)}.seg:has(:focus-visible){outline:2px solid var(--ink);outline-offset:3px}
+.thumb{position:absolute;z-index:-1;left:0;top:0;width:var(--w);height:var(--h);translate:var(--x) var(--y);border-radius:var(--r);background:#4A4A45}
+.ready .thumb{transition:translate var(--move) var(--ease),width var(--move) var(--ease)}
+.limits{display:grid;grid-template-columns:1fr 1fr;gap:28px clamp(16px,2vw,36px);margin-top:clamp(32px,4vw,64px)}.limits p{max-width:58ch}.limits a{font-weight:600}
 
-section{padding:110px 0}
-.kicker{font:500 13px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#FF8A3D;margin-bottom:16px}
-.head{max-width:760px;margin-bottom:56px}
+.install{padding-block:var(--scene) calc(var(--scene)*.6)}
+.cmd{display:flex;align-items:center;justify-content:space-between;gap:24px;margin:clamp(28px,3vw,52px) 0 20px;padding:14px 14px 14px clamp(18px,2.4vw,40px);border-radius:var(--rb);background:var(--tone)}
+.cmd code{font:500 clamp(15px,1.75vw,30px)/1.4 ui-monospace,"Cascadia Mono",Consolas,monospace;overflow-wrap:anywhere}.cmd .btn{min-width:120px;flex:none}
+.note{max-width:64ch}
+table{width:100%;border-collapse:collapse;margin-top:clamp(40px,4.4vw,72px);text-align:left}caption{text-align:left;font-size:var(--h3);font-weight:600;letter-spacing:-.02em;padding-bottom:16px}
+thead th{font-weight:500;color:var(--ink-2);font-size:16px;padding:8px 16px 8px 0}tbody th,td{padding:14px 16px 14px 0;border-top:1px solid #33332F}tbody th{font-weight:600}td code{font:500 16px ui-monospace,"Cascadia Mono",Consolas,monospace}td:last-child{text-align:right}
+.qs{padding-block:calc(var(--scene)*.6) var(--scene)}.qs .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:40px clamp(28px,5vw,96px)}
+.fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px;width:100%}.f{display:grid;gap:8px;font-weight:500}
+.f input{height:60px;width:100%;padding:0 18px;border:0;border-radius:var(--rb);background:var(--tone-2);color:inherit;font:500 18px Schibsted,sans-serif;box-shadow:inset 0 0 0 2px transparent;transition:box-shadow var(--quick),background var(--quick)}.f input::placeholder{color:#A9A69E;opacity:1}
+.f input:focus{outline:0;box-shadow:inset 0 0 0 2px var(--ink)}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 32px;padding-block:28px;font-size:16px}.foot a{display:inline-flex;align-items:center;min-height:44px}.foot p{display:flex;align-items:center;flex-wrap:wrap;gap:0 24px}
 
-/* comparison */
-.cmp{display:grid;gap:28px;margin-bottom:72px}
-.cmp-top{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
-.cmp-top h3{font-size:28px;letter-spacing:-.03em}
-.prompt{margin-top:8px;font-size:15px;color:rgb(255 255 255/.6);max-width:640px}
-.prompt em{color:rgb(255 255 255/.85)}
-.slider{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/10;background:var(--bg-1);box-shadow:0 0 0 1px rgb(90 159 255/.08),0 40px 120px -40px rgb(255 115 0/.35);--pos:50%;user-select:none;touch-action:pan-y}
-.slider img{position:absolute;inset:0;width:100%;height:100%!important;object-fit:cover;object-position:top}
-.slider .after{clip-path:inset(0 0 0 var(--pos))}
-.slider .handle{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;translate:-1px 0;background:#fff;box-shadow:0 0 20px rgb(255 255 255/.6);pointer-events:none}
-.slider .handle::after{content:"⟷";position:absolute;top:50%;left:50%;translate:-50% -50%;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#0D1017;font-size:20px;box-shadow:0 8px 30px rgb(0 0 0/.5)}
-.slider input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
-.tag{position:absolute;top:14px;padding:6px 12px;border-radius:8px;font:500 12px var(--mono);backdrop-filter:blur(12px);pointer-events:none}
-.tag.l{left:14px;background:rgb(13 16 23/.75);border:1px solid var(--line-2)}
-.tag.r{right:14px;background:linear-gradient(135deg,#FF2A00,#FF7300);color:#fff}
-.links{display:flex;gap:10px;flex-wrap:wrap}
-.links a{padding:8px 14px;border-radius:999px;border:1px solid var(--line);font:500 13px var(--mono);color:rgb(255 255 255/.75);transition:border-color .2s,color .2s}
-.links a:hover{border-color:var(--line-2);color:#fff}
-.links a.hot{border-color:rgb(255 115 0/.5);color:#FFB27A}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.tabs button{padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:rgb(255 255 255/.03);font:500 13px var(--mono);color:rgb(255 255 255/.72);cursor:pointer;transition:border-color .2s,color .2s,background .2s}
-.tabs button:hover{border-color:var(--line-2);color:#fff}
-.tabs button[aria-selected="true"]{background:#fff;border-color:#fff;color:#0D1017}
-.tabs .open{margin-left:auto;font:500 13px var(--mono);color:#FFB27A;padding:9px 4px}
-.tabs .open[hidden]{display:none}
-.tabs .open:hover{color:#fff}
-.live{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/10;background:var(--bg-1);box-shadow:0 0 0 1px rgb(90 159 255/.08),0 40px 120px -40px rgb(255 115 0/.35)}
-.live[hidden]{display:none}
-.live iframe{position:absolute;top:0;left:0;width:1440px;height:900px;border:0;transform-origin:0 0;background:#fff}
-.live .tag{top:auto;bottom:14px;z-index:2}
-@media(max-width:640px){.tabs .open{margin-left:0;width:100%}}
+@media (prefers-reduced-motion:no-preference){.in{animation:in var(--enter) var(--ease) both;animation-delay:calc(var(--i,0)*70ms)}@keyframes in{from{opacity:0;translate:0 var(--rise,14px)}}}
+@media(max-width:1100px){.qs .wrap,.lead{grid-template-columns:1fr;gap:24px}}
+@media(max-width:760px){
+  :root{--h2:clamp(33px,9.6vw,42px)}
+  .limits,.fields{grid-template-columns:minmax(0,1fr)}
+  .seg{display:flex;width:100%}.seg label{flex:1}.seg span{justify-content:center;padding:0 2px;font-size:14px}.pair figcaption{min-height:0;padding-bottom:20px}
+  .cmd{display:grid;padding:20px}.cmd code{font-size:16px}
+  thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}tr{display:grid;gap:4px;padding:18px 0;border-top:1px solid #33332F}tbody th,td{padding:0;border:0;overflow-wrap:anywhere}td[data-l]::before{content:attr(data-l);display:block;color:var(--ink-2);font-size:15px}td:last-child{text-align:left}td a{display:inline-flex;min-height:44px;align-items:center}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important}}
+@media(max-width:760px){.enhanced .caption{padding-top:calc(12px + var(--fan,0)*32px)}}
+@media(prefers-reduced-motion:no-preference){
+ @supports(animation-timeline:scroll()){
+  body:before{content:"";position:fixed;inset:0 0 auto;height:2px;z-index:10;pointer-events:none;background:var(--accent);transform-origin:left;animation:read linear both;animation-timeline:scroll(root)}
+  @keyframes read{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+ }
+}
+.swap>:not(.on){opacity:1;visibility:hidden;transition:none}
+.enhanced .sample:not(.current) .caption{pointer-events:none}
+@media(min-width:761px) and (max-width:1100px){
+ .enhanced:not(.scroll-gallery) .reel{height:calc(var(--picture) + 286px)}
+ .enhanced:not(.scroll-gallery) .prints{height:calc(var(--picture) + 190px)}
+}
 
-/* stats */
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.stat{padding:28px;border-radius:20px;background:var(--bg-2);border:1px solid var(--line);position:relative;overflow:hidden}
-.stat::before{content:"";position:absolute;top:-40%;right:-30%;width:70%;height:70%;border-radius:50%;background:radial-gradient(circle,rgb(255 115 0/.35),transparent 70%);filter:blur(30px)}
-.stat b{display:block;font:600 44px/1 var(--display);letter-spacing:-.04em}
-.stat b span{font-size:20px;color:rgb(255 255 255/.7);font-weight:400}
-.stat p{margin-top:10px;font-size:14px;color:rgb(255 255 255/.55)}
-@media(max-width:900px){.stats{grid-template-columns:1fr 1fr}}
-.note{margin-top:20px;font-size:14px;color:rgb(255 255 255/.5)}
-.note a{text-decoration:underline;text-underline-offset:3px}
 
-/* install */
-.agents{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:28px}
-.agent{padding:22px;border-radius:16px;border:1px solid var(--line);background:var(--bg-1);transition:border-color .3s,translate .3s}
-.agent:hover{border-color:var(--line-2);translate:0 -3px}
-.agent h3{font:600 17px var(--body)}
-.agent code{display:block;margin-top:10px;font:500 12.5px var(--mono);color:rgb(255 255 255/.6);word-break:break-all}
-.agent span{display:inline-block;margin-top:14px;font:500 13px var(--mono);color:#FFB27A}
-@media(max-width:900px){.agents{grid-template-columns:1fr 1fr}}
-@media(max-width:520px){.agents{grid-template-columns:1fr}}
-pre{margin-top:18px;padding:18px 20px;border-radius:14px;background:var(--bg-1);border:1px solid var(--line);font:500 15px var(--mono);overflow-x:auto}
+/* Gallery navigation */
+.enhanced .controls{display:grid;grid-template-columns:1fr auto 1fr;width:min(94%,max(var(--size),1180px));margin:auto;position:relative;z-index:3;font-size:14px;font-weight:550}
+.controls output{font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.controls a{justify-self:end;display:flex;align-items:center}
+.controls button,.menu,.versions button{border:0;color:inherit;background:none;font:inherit;cursor:pointer;height:44px}
+.rail{display:flex;align-items:center;gap:14px}
+.rail>button{width:44px;font-size:22px;border-radius:50%;border:1px solid #19191725}
+.rail>button:hover,.menu:hover,.gh:hover{background:#0000000a}
+.picks{position:relative;isolation:isolate;border-radius:100px;padding:4px;background:#eae9e5;box-shadow:inset 0 0 0 1px #17171008}
+.picks button{position:relative;padding:0 clamp(12px,1.12vw,22px);color:#54534e;border-radius:100px;transition:color .18s}
+.picks button:hover{color:black;background:#fff5}
+.picks button[aria-pressed=true]{color:#111;background:none}
+.picks:before{content:"";position:absolute;top:4px;bottom:4px;left:0;width:var(--width);transform:translateX(var(--left));border-radius:100px;background:white;box-shadow:0 2px 6px #0002;transition:transform .42s var(--ease),width .42s var(--ease)}
+.picks button:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px;background:var(--spot);box-shadow:inset 0 0 0 1px #0001}
+.picks button:nth-of-type(1){--spot:#ff942a}.picks button:nth-of-type(2){--spot:#f092af}.picks button:nth-of-type(3){--spot:#78bfdf}.picks button:nth-of-type(4){--spot:#b699ff}.picks button:nth-of-type(5){--spot:#ffcd2e}.picks button:nth-of-type(6){--spot:#79c5ad}
+.caption a{text-decoration:none;border:1px solid #19191730;border-radius:100px;padding:0 18px;font-size:14px}
+.caption a:hover{background:var(--ink);color:white}
+.caption h3{letter-spacing:-.05em}
+@media(min-width:1101px){.caption{align-items:center}.caption p{max-width:45ch}}
+@media(max-width:1099px){
+ .picks button{padding-inline:10px;font-size:13px}.rail{gap:6px}
+ .picks button:before{display:none}
+}
+@media(max-width:900px){
+ .enhanced .controls{width:88%;grid-template-columns:1fr auto 1fr;font-size:13px}
+ .controls .picks{display:none}
+ .rail{gap:10px}
+}
+/* Working hours */
+.how,.setup,.qs .wrap,.lead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);align-items:center;gap:6vw}
+.how,.tested,.install,.qs{padding-block:clamp(72px,8vw,144px)}
+.how{border-top:1px solid #19191720}
+h2{font-size:clamp(44px,5.4vw,108px);letter-spacing:-.07em;font-weight:530;line-height:1}
+.explain p,.lead p{margin:26px 0;max-width:44ch;font-size:clamp(17px,1.3vw,23px);color:var(--ink-2)}
+.explain a{display:inline-flex;align-items:center;font-weight:600;min-height:44px}
+.timepiece{background:#fff;border-radius:22px;padding:clamp(20px,3vw,60px);box-shadow:0 1px 3px #201b100c,0 20px 70px -24px #25170026}
+.clockhead,.cities,.versions,summary,.tools{display:flex;align-items:center;justify-content:space-between}
+.clockhead{font-size:14px}
+.clockhead strong{font-size:26px;letter-spacing:-.065em}
+.hours{height:clamp(124px,14vw,280px);margin:32px 0 0;position:relative;isolation:isolate}
+.hours i{position:absolute;height:55%;width:61.538%;mix-blend-mode:multiply;background:#91caff;transform-origin:left}
+.hours i:nth-child(2){background:#ffa7b5;left:38.462%;top:22.5%}
+.hours i:nth-child(3){background:#ffcf52;left:53.846%;top:45%;width:46.154%}
+.hours b{position:absolute;inset:-8px auto 0 var(--time);width:2px;background:#191917;box-shadow:0 0 0 1px #fff9}
+#hour{width:100%;height:44px;accent-color:#191917;cursor:ew-resize;margin:0}
+.cities{font-size:14px;margin:12px 0 24px}
+.cities b{display:block;font-size:clamp(26px,3vw,56px);font-weight:550;letter-spacing:-.06em;font-variant-numeric:tabular-nums}
+#availability{display:block;padding-top:18px;border-top:1px solid #0002;font-weight:550;font-size:15px}
+/* Comparison */
+.tested{background:#191917;color:white;--ink-2:#bfbeba;--tone-2:#30302d}
+.lead{align-items:end}
+.lead p{margin:0}
+.tools{gap:20px;flex-wrap:wrap;margin:48px 0 18px}
+.seg{margin:0;border-radius:100px}
+.thumb,.seg:not(.ready) :checked+span{border-radius:100px;background:#f8f7f4}
+.seg :checked+span{color:#191917}
+.versions{gap:4px;padding:4px;border-radius:100px;background:#30302d}
+.versions button{color:#e4e3df;font-weight:550;font-size:14px;padding:0 16px;border-radius:100px;transition:background .2s}
+.versions button:hover{background:#ffffff14}
+.versions button[aria-pressed=true]{color:white;background:#575752}
+.pairs{display:grid;position:relative}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.pair img{border-radius:12px;width:100%}
+.js .pair{display:none}
+.js .pair.on{display:block;position:relative;animation:compare-in .24s var(--ease)}
+@keyframes compare-in{from{opacity:.55}}
+.js .pairs:not(.both) figcaption{display:none}
+.js .both .pair.on{display:grid}
+.pair figcaption{order:-1;min-height:0;padding:0 0 12px;color:#dddcd6;font-size:15px;font-weight:550}
+.pair figure{display:flex;flex-direction:column}
+.pair figure:nth-child(2) figcaption:before{content:"";display:inline-block;background:var(--accent);border-radius:50%;width:8px;height:8px;margin-right:8px}
+.both .brief{margin-top:0}
+.js .both .split{display:none}
 
-/* hire */
-.hire{position:relative;overflow:hidden;isolation:isolate;border-radius:32px;border:1px solid rgb(255 255 255/.08);background:#0E1018;padding:64px;display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
-.hire::before{content:"";position:absolute;z-index:-1;top:-30%;right:-10%;width:60%;height:80%;border-radius:50%;background:radial-gradient(circle,rgb(139 108 255/.7),rgb(255 79 139/.35) 45%,transparent 70%);filter:blur(60px)}
-.hire h2 em{font-style:normal;background:linear-gradient(90deg,#FF7AA8,#A994FF);-webkit-background-clip:text;background-clip:text;color:transparent}
-.prices{display:grid;gap:12px;margin:28px 0}
-.price{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 20px;border-radius:14px;background:radial-gradient(75% 120% at 28% -10%,rgb(255 255 255/.07),transparent),#161925;border:1px solid rgb(255 255 255/.08)}
-.price.feat{border-color:rgb(255 79 139/.5);box-shadow:0 20px 60px -20px rgb(255 79 139/.45)}
-.price b{font:600 26px var(--display);letter-spacing:-.03em;white-space:nowrap}
-.price small{display:block;font-size:13px;color:rgb(255 255 255/.5)}
-.shot{display:block;border-radius:18px;overflow:hidden;border:1px solid rgb(255 255 255/.1);box-shadow:0 40px 100px -30px rgb(0 0 0/.8);transform:perspective(1200px) rotateY(-8deg) rotateX(3deg);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
-.shot:hover{transform:none}
-@media(max-width:900px){.hire{grid-template-columns:1fr;padding:36px 22px}.shot{transform:none}}
+@media(max-width:1100px){.versions button{padding-inline:10px}}
+@media(max-width:760px){.versions{display:grid;grid-template-columns:repeat(4,1fr)}.versions button{padding:0 1px!important;font-size:clamp(11px,3vw,14px)!important}}
 
-/* faq */
-details{border-bottom:1px solid var(--line);padding:22px 0}
-summary{cursor:pointer;font-size:19px;font-weight:500;list-style:none;display:flex;justify-content:space-between;gap:16px}
-summary::after{content:"+";color:rgb(255 255 255/.5);font-size:22px;transition:rotate .3s}
-details[open] summary::after{rotate:45deg}
-details p{margin-top:12px;color:rgb(255 255 255/.62);max-width:760px}
+.js .pairs:not(.both) .pair figure:first-child img{position:absolute;inset:0 auto auto 0;z-index:1;clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+.brief{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px 32px;flex-wrap:wrap;margin-top:18px;font-size:16px}
+.brief p{max-width:65ch;color:var(--ink-2)}
+.brief b{color:white;margin-right:10px}
+.brief a{display:inline-flex;min-height:44px;align-items:center;font-weight:600;white-space:nowrap}
+.split{display:none;position:absolute;top:0;width:100%;aspect-ratio:1.6;z-index:2}
+.js .split{display:block}
+.split:before,.split i{content:"";position:absolute;top:0;bottom:0;left:clamp(0px,var(--cut),calc(100% - 2px));width:2px;background:white;box-shadow:0 0 4px #0005}
+.split i{width:48px;height:48px;display:grid;place-items:center;top:50%;left:clamp(24px,var(--cut),calc(100% - 24px));transform:translate(-50%,-50%);border-radius:50%;font:24px Schibsted;color:#191917}
+#compare{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.split:has(:focus-visible) i{outline:3px solid var(--accent)}
+.method{margin-top:36px;border-color:#fff3}
+.limits{margin:8px 0;font-size:16px;color:var(--ink-2)}
+.lab{max-width:min(1440px,156svh);margin:auto}
+.tested .lead,.method{max-width:min(1440px,156svh);margin-inline:auto}
+/* Installation */
+.setup{align-items:start;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:60px}
+.setup h3{margin-bottom:26px;letter-spacing:-.05em}
+.cmd{display:grid;gap:20px;background:#191917;color:white;padding:22px;margin:0 0 22px}
+.cmd code{font-size:16px;word-break:break-word}
+.cmd .btn{justify-self:start;--b:white;--bk:#191917;min-height:44px}
+.cmd .btn:hover{background:#eee}
+.note,.qa p{color:var(--ink-2);font-size:16px;max-width:53ch;line-height:1.6}
+.note{margin-bottom:28px}
+.fields{grid-template-columns:1fr;font-size:15px;gap:16px}
+.f input{background:#fff;box-shadow:inset 0 0 0 1px #19191725;height:52px;font-size:16px}
+.f input::placeholder{color:#696860}
+.made{font-size:clamp(20px,1.7vw,32px);letter-spacing:-.035em;line-height:1.3;overflow-wrap:anywhere;margin:26px 0}
+details{border-top:1px solid #1919172b}
+summary{list-style:none;cursor:pointer;gap:12px;padding:22px 0;font-weight:550;letter-spacing:-.025em}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font:24px Schibsted}
+details[open]>summary:after{content:"−"}
+.qa summary{font-size:clamp(18px,1.5vw,26px)}
+.qa p{padding-bottom:26px}
+.qs{border-top:1px solid #19191729;padding-bottom:80px}
+.qs .wrap{align-items:start;padding-block:0}
+.foot{border-top:1px solid #19191729}
+@media(min-width:761px){
+ .setup table{margin:0;font-size:14px}
+ .setup tr{display:grid;gap:5px;padding:12px 0;border-top:1px solid #19191720}
+ .setup td,.setup th{border:0;padding:0;text-align:left}
+ .setup td[data-l]:before{content:attr(data-l)'  ';color:var(--ink-2)}
+ .setup thead{display:none}
+}
+@media(max-width:960px){
+ .how,.setup,.qs .wrap,.lead{grid-template-columns:1fr;gap:34px}
+ .tools{margin:32px 0 12px;gap:6px}
+ .versions{width:100%}
+ .seg span{padding:0 8px;font-size:14px}
+ .pair{gap:22px}
+}
+@media(max-width:760px){
+ .pair{grid-template-columns:1fr;gap:18px}
 
-footer{padding:80px 0 0;border-top:1px solid var(--line);overflow:hidden}
-.foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font-size:14px;color:rgb(255 255 255/.55)}
-.foot a:hover{color:#fff}
-.wordmark{font:600 clamp(40px,10.5vw,160px)/.8 var(--display);letter-spacing:-.06em;text-align:center;margin-top:60px;translate:0 18%;background:linear-gradient(#fff 0%,rgb(255 255 255/0) 85%);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+ .pair figcaption{padding:0;font-size:15px}
+ .pair span{font-size:15px}
+ .seg span{font-size:clamp(12px,3.55vw,14px);padding:0 1px}
+ .versions button{padding:0 7px;font-size:clamp(12px,3.55vw,14px)}.brief{font-size:15px;gap:4px}
+ .split i{width:36px;height:36px}
+ .setup{margin-top:36px}
+ .cities{font-size:12px}
+ .cities b{font-size:clamp(21px,6.6vw,32px)}
+ .caption a{padding:0 10px}
+}
+@media(prefers-reduced-motion:no-preference){
+ @supports(animation-timeline:view()){
+  .hours i,.lead h2,.explain h2,.setup>*,.qa details{animation:appear linear both;animation-timeline:view();animation-range:entry 0% entry 45%}
+  @keyframes appear{from{transform:translateY(30px)}}
+  .hours i{animation-name:bands;animation-range:entry 0% entry 100%}
+  @keyframes bands{from{transform:scaleX(.22)}}
+ }
+}
 
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-.exs{display:grid;grid-template-columns:1fr 1fr;gap:40px 28px}.ex img{width:100%;border-radius:14px;margin-bottom:14px}.ex b{display:block;font-size:19px;font-weight:600}.ex span{color:rgb(255 255 255/.7);font-size:16px}.ex:hover b{text-decoration:underline;text-underline-offset:4px}.ex:focus-visible{outline:2px solid #fff;outline-offset:6px;border-radius:14px}
-@media(max-width:760px){.exs{grid-template-columns:1fr}}
-.lead{max-width:60ch!important}.brand{min-height:44px}#cmps{min-height:2590px}@media(min-width:760px){#cmps{min-height:3060px}}@media(min-width:1000px){#cmps{min-height:3600px}}@media(min-width:1240px){#cmps{min-height:4000px}}</style>
+.chooser{display:none}
+.menu{border:1px solid #19191740}
+@media(max-width:900px){
+ .chooser{display:block;color:inherit;background:#eeede9;border:0;border-radius:100px;padding:0 10px;height:44px;font:inherit;max-width:31vw}
+ .enhanced .controls{width:94%}
+ .rail{gap:4px}
+ .controls output{display:none}
+ .enhanced .controls{grid-template-columns:auto 1fr}
+}
+@media(min-width:901px) and (max-width:1200px){
+ .rail{gap:6px}.picks button{font-size:13px;padding:0 9px}
+}
+@media(max-width:360px){.controls .rail>button{width:40px;height:40px}.chooser{padding:0 3px}}
+@media(max-width:760px){.install,.how,.tested,.qs{padding-block:52px}.pair figcaption{overflow-wrap:anywhere}}
+
+</style>
 </head>
 <body>
-
-<nav class="nav" aria-label="Main">
-  <a class="brand" href="#top"><img src="favicon.svg" width="28" height="28" alt=""> premium-saas-web</a>
-  <ul><li><a href="#examples">Examples</a></li><li><a href="#benchmark">Benchmark</a></li><li><a href="#install">Install</a></li><li><a href="#faq">FAQ</a></li></ul>
-  <a class="btn btn-white" href="https://github.com/MiddleSugar7000/premium-saas-web-skill" style="padding:10px 18px;font-size:14px">GitHub <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></a>
-</nav>
-
-<header class="hero" id="top">
-  <div class="glow" aria-hidden="true"><span class="g1"></span><span class="g2"></span><span class="e1"></span><span class="e2"></span></div>
-  <div class="dots" aria-hidden="true"></div>
-  <div class="wrap">
-    <h1>One sentence in. A website with its own design out.</h1>
-    <p class="lead">premium-saas-web is a free Agent Skill for Claude Code, Codex, Cursor and Antigravity. It finds the style in your product, builds the page, then checks it in a real browser.</p>
-    <div class="cta">
-      <a class="btn btn-rainbow" href="#examples">See six live pages <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></a>
-    </div>
-    <button class="cmd" id="copy" type="button" title="Copy install command"><b>$</b> npx skills add MiddleSugar7000/premium-saas-web-skill <small id="copied">copy</small></button>
-  </div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav wrap" id="top">
+  <a class="brand" href="#top"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M0 27 8 5h6L6 27zm9 0 8-22h6l-8 22zm9 0 8-22h6l-8 22z"/></svg>premium-saas-web</a>
+  <nav id="links" aria-label="Main"><a href="#examples">Examples</a><a href="#how">How it works</a><a href="#tested">Compare</a><a href="#install">Install</a><a href="#questions">FAQ</a></nav>
+  <a class="gh" href="https://github.com/MiddleSugar7000/premium-saas-web-skill">GitHub ↗</a>
+  <button class="menu" aria-controls="links" aria-expanded="false">Menu</button>
 </header>
-
-<main>
-<section id="examples" style="padding-top:40px">
-  <div class="wrap">
-    <div class="head"><h2>Six one-line prompts, six designs</h2>
-      <p class="muted" style="margin-top:16px">Unedited pages from Claude Opus 5.6 with version 2 of the skill. The products are fictional. Open one to try it.</p></div>
-    <div class="exs"><a class="ex" href="demos/v2/harbourbook/"><img src="img/v2/harbourbook-v2.jpg" alt="Harbourbook landing page built by Claude Opus 5.6 with premium-saas-web" width="1440" height="900"><b>Harbourbook</b><span>Marina berth management</span></a><a class="ex" href="demos/v2/overlap/"><img src="img/v2/overlap-v2.jpg" alt="Overlap landing page built by Claude Opus 5.6 with premium-saas-web" width="1440" height="900"><b>Overlap</b><span>Meetings across time zones</span></a><a class="ex" href="demos/v2/kilnly/"><img src="img/v2/kilnly-v2.jpg" alt="Kilnly landing page built by Claude Opus 5.6 with premium-saas-web" width="1440" height="900" loading="lazy"><b>Kilnly</b><span>Pottery studio software</span></a><a class="ex" href="demos/v2/flowpilot/"><img src="img/v2/flowpilot-v2.jpg" alt="Flowpilot landing page built by Claude Opus 5.6 with premium-saas-web" width="1440" height="900" loading="lazy"><b>Flowpilot</b><span>AI agents for Slack, Notion and Gmail</span></a><a class="ex" href="demos/v2/clipnest/"><img src="img/v2/clipnest-v2.jpg" alt="Clipnest landing page built by Claude Opus 5.6 with premium-saas-web" width="1440" height="900" loading="lazy"><b>Clipnest</b><span>Clipboard manager for Mac and Windows</span></a><a class="ex" href="demos/v2/szamlakor/"><img src="img/v2/szamlakor-v2.jpg" alt="Számlakör landing page built by Claude Opus 5.6 with premium-saas-web" width="1440" height="900" loading="lazy"><b>Számlakör</b><span>Online invoicing, in Hungarian</span></a></div>
+<main id="main">
+<div class="intro wrap">
+  <h1 class="in">A website that feels<br>like <em>your product.</em></h1>
+  <p class="in" style="--i:1">A free design skill for AI coding agents. Turn a short brief into a distinctive SaaS landing page.</p>
+  <div class="actions in" style="--i:2">
+    <button class="btn" data-copy="npx skills add MiddleSugar7000/premium-saas-web-skill"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/></svg><span class="swap"><span class="on">Copy install command</span><span>Copied!</span></span></button>
+    <a href="#examples">Explore examples <span>↓</span></a>
   </div>
-</section>
-<section id="demo" style="padding-top:40px">
-  <div class="wrap">
-    <div class="head"><h2>Where it started: version 1, with and without the skill</h2>
-      <p class="muted" style="margin-top:16px">Left of the handle: plain Claude Opus 5.5. Right: the same model with the skill. The prompts were written in Hungarian, so the pages were generated in Hungarian and then translated to English for this demo (text only, nothing re-generated). Use the tabs under each prompt to open the live pages and see the motion.</p></div>
-    <div id="cmps"></div>
-  </div>
-</section>
-
-<section id="benchmark" style="padding-top:20px">
-  <div class="wrap">
-    <div class="head"><h2>Benchmark, with its limits</h2></div>
-    <div class="stats">
-      <div class="stat"><b>8<span> of 8</span></b><p>blind judgements preferred version 2 over version 1.4, on four products, each pair judged in both orders</p></div>
-      <div class="stat"><b>0<span> / 13</span></b><p>warnings for a generic look on those four pages, version 2 against version 1.4</p></div>
-      <div class="stat"><b>~$3</b><p>of API usage per page with Claude Opus 5.6, against $2.60 with version 1.4</p></div>
-      <div class="stat"><b>98%<span> / 75%</span></b><p>automated checks passed by version 1 with and without the skill, with Claude Opus 5.5</p></div>
+</div>
+<section id="examples" aria-label="Six live examples">
+  <div class="reel">
+    <div class="controls">
+      <output>01 / 06</output>
+      <div class="rail">
+        <button class="prev" aria-label="Previous example">←</button>
+        <div class="picks"></div><select class="chooser" aria-label="Select example"></select>
+        <button class="next" aria-label="Next example">→</button>
+      </div>
+      <a href="#how">Skip gallery ↓</a>
     </div>
-    <p class="note">A small test: one build per version, and the judge was also Claude Opus 5.6. The warning check measures rules that version 2 teaches. Method, pages and raw results: <a href="https://github.com/MiddleSugar7000/premium-saas-web-skill/blob/main/benchmark/v2/README.md">version 2 benchmark</a></p>
-  </div>
-</section>
-
-<section id="install">
-  <div class="wrap">
-    <div class="head"><h2>Install it in your agent</h2></div>
-    <pre class=""><span style="color:#FF7300">$</span> npx skills add MiddleSugar7000/premium-saas-web-skill</pre>
-    <div class="agents">
-      <a class="agent" href="https://github.com/MiddleSugar7000/premium-saas-web-skill/blob/main/guides/claude-code.md"><h3>Claude Code</h3><code>~/.claude/skills/</code><span>Guide →</span></a>
-      <a class="agent" href="https://github.com/MiddleSugar7000/premium-saas-web-skill/blob/main/guides/codex.md"><h3>OpenAI Codex</h3><code>~/.codex/skills/</code><span>Guide →</span></a>
-      <a class="agent" href="https://github.com/MiddleSugar7000/premium-saas-web-skill/blob/main/guides/cursor.md"><h3>Cursor</h3><code>~/.cursor/skills/</code><span>Guide →</span></a>
-      <a class="agent" href="https://github.com/MiddleSugar7000/premium-saas-web-skill/blob/main/guides/antigravity.md"><h3>Antigravity</h3><code>~/.gemini/antigravity/skills/</code><span>Guide →</span></a>
+    <div class="prints">
+      <article class="sample">
+        <a class="print" href="demos/v2/kilnly/"><img fetchpriority="high" src="img/site/kilnly.webp" width="2000" height="1250" alt="Kilnly, pottery studio landing page set inside a glowing kiln"></a>
+        <div class="caption"><h3>Kilnly</h3><p>“Landing page for Kilnly, software that helps shared pottery studios plan kiln firings and tells members when their pieces are ready to pick up.”</p><a href="demos/v2/kilnly/">Open demo ↗</a></div>
+      </article>
+      <article class="sample">
+        <a class="print" href="demos/v2/overlap/"><img src="img/site/overlap.webp" width="2000" height="1250" alt="Overlap, meeting scheduler landing page with overlapping sheets of colour"></a>
+        <div class="caption"><h3>Overlap</h3><p>“Landing page for Overlap, a meeting scheduler for teams spread across time zones. I don’t want any of the usual SaaS looks, I want a style of our own…”</p><a href="demos/v2/overlap/">Open demo ↗</a></div>
+      </article>
+      <article class="sample">
+        <a class="print" href="demos/v2/harbourbook/"><img src="img/site/harbourbook.webp" width="2000" height="1250" alt="Harbourbook, marina software landing page with a scale plan of the berths"></a>
+        <div class="caption"><h3>Harbourbook</h3><p>“Landing page for Harbourbook, a firing planner for pottery studios and visiting boats.”</p><a href="demos/v2/harbourbook/">Open demo ↗</a></div>
+      </article>
+      <article class="sample">
+        <a class="print" href="demos/v2/flowpilot/"><img src="img/site/flowpilot.webp" width="2000" height="1250" alt="Flowpilot, dark landing page showing Gmail, Notion and Slack"></a>
+        <div class="caption"><h3>Flowpilot</h3><p>“Make a website for a software called Flowpilot. It uses AI agents to automate teams’ work in Slack, Notion and Gmail.”</p><a href="demos/v2/flowpilot/">Open demo ↗</a></div>
+      </article>
+      <article class="sample">
+        <a class="print" href="demos/v2/szamlakor/"><img src="img/site/szamlakor.webp" width="2000" height="1250" alt="Számlakör, Hungarian invoicing landing page with an editable invoice"></a>
+        <div class="caption"><h3>Számlakör</h3><p>“Make a landing page for Számlakör, an online invoicing program for small businesses.” Asked in Hungarian.</p><a href="demos/v2/szamlakor/">Open demo ↗</a></div>
+      </article>
+      <article class="sample">
+        <a class="print" href="demos/v2/clipnest/"><img src="img/site/clipnest-live.jpg" width="1600" height="1000" alt="Clipnest on a laptop, ready to paste an earlier clip into a message"></a>
+        <div class="caption"><h3>Clipnest</h3><p>“Make a landing page for Clipnest, a $9 one-time-purchase clipboard manager for Mac and Windows… I want it to feel friendly and trustworthy, not corporate.”</p><a href="demos/v2/clipnest/">Open demo ↗</a></div>
+      </article>
     </div>
   </div>
 </section>
-
-<section id="faq" style="padding-top:40px">
-  <div class="wrap">
-    <div class="head"><h2>Questions</h2></div>
-    <details><summary>What is premium-saas-web?</summary><p>A free, open-source Agent Skill that teaches AI coding agents to design and build premium websites for SaaS products, AI tools, apps, agencies and portfolios. It works out a concept and a style from the product itself, then checks the finished page in a real browser.</p></details>
-    <details><summary>Which AI coding agents does it work with?</summary><p>There are install guides for Claude Code, OpenAI Codex, Cursor and Google Antigravity, and any agent that reads the SKILL.md format can use it. The published benchmarks were run only in Claude Code. Install: npx skills add MiddleSugar7000/premium-saas-web-skill</p></details>
-    <details><summary>How do I stop AI from making generic-looking websites?</summary><p>Give it real product material, rule out the first idea it would reach for, and check the rendered page instead of the code. The skill builds these steps into the agent's work.</p></details>
-    <details><summary>How was it tested?</summary><p>Claude Opus 5.6 built four products with version 1.4 and version 2. In a blind comparison, version 2 was preferred in 8 of 8 judgements. The judge was also Claude Opus 5.6 and there was one build per version, so it is a small test. In an earlier test, version 1 passed 97.5% of automated checks against 75% without the skill.</p></details>
-    <details><summary>How much does a page cost to build?</summary><p>The six version 2 test pages cost $2.67 to $3.44 each in API usage. Most took 9 to 13 minutes.</p></details>
-    <details><summary>Does it work with Next.js, React or Tailwind CSS?</summary><p>Yes. In an existing project it follows your stack. In an empty folder it writes a single HTML file.</p></details>
-    <details><summary>Is it free for client work?</summary><p>Yes. The MIT license allows commercial use.</p></details>
+<section id="how" class="how wrap">
+  <div class="explain">
+    <h2>Start with what the product <em>does.</em></h2>
+    <p>For Overlap, the brief was a meeting scheduler for teams across time zones. The skill turned each city’s working day into a strip of colour. Where the three meet, everyone’s at work.</p>
+    <a href="demos/v2/overlap/#try">Try Overlap ↗</a>
+  </div>
+  <div class="timepiece">
+    <div class="clockhead"><strong>Overlap</strong><span>January · UTC</span></div>
+    <div class="hours" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
+    <input id="hour" type="range" min="9" max="22" step=".5" value="16" aria-label="Meeting time in UTC">
+    <div class="cities"><div>London<b>16:00</b></div><div>New York<b>11:00</b></div><div>Denver<b>09:00</b></div></div>
+    <output for="hour" id="availability">All three are at work</output>
   </div>
 </section>
-</main>
-
-<footer>
-  <div class="wrap foot">
-    <span>© 2026 MiddleSugar7000 · MIT license</span>
-    <span><a href="https://github.com/MiddleSugar7000/premium-saas-web-skill">GitHub</a></span>
-  </div>
-  <div class="wordmark" aria-hidden="true">premium-saas-web</div>
-</footer>
-
-<script>
-const demos = [
-  { id: "flowpilot", title: "Flowpilot", kind: "AI automation SaaS", prompt: "Make a website for Flowpilot, software that automates teams' work in Slack, Notion and Gmail with AI agents." },
-  { id: "invoicing", title: "Billcircle", kind: "Invoicing SaaS", prompt: "Make a landing page for Billcircle, an online invoicing app for small businesses." },
-  { id: "northlane", title: "Northlane", kind: "AI consulting agency", prompt: "Need a website for Northlane, a company doing AI consulting for businesses." },
-  { id: "portfolio", title: "Ben Kovacs", kind: "UX/UI designer portfolio", prompt: "Make me a portfolio site, I'm Ben Kovacs, a UX/UI designer." },
-];
-const root = document.getElementById("cmps");
-for (const d of demos) {
-  const el = document.createElement("article");
-  el.className = "cmp";
-  el.innerHTML = `
-    <div class="cmp-top">
-      <div><p class="kicker" style="margin:0 0 6px">${d.kind}</p><h3>${d.title}</h3><p class="prompt">Prompt: <em>"${d.prompt}"</em></p></div>
-      <div class="links">
-        <a href="demos/${d.id}-before/full-desktop.jpg">Full-page screenshot: before</a><a class="hot" href="demos/${d.id}-after/full-desktop.jpg">Full-page screenshot: after</a>
+<section class="tested" id="tested">
+  <div class="wrap">
+    <div class="lead"><h2>Same brief.<br><em>With and without.</em></h2>
+      <p>Compare a first pass without a design skill with the finished premium-saas-web demo. Choose Slider to drag between the two.</p></div>
+    <div class="lab">
+      <div class="tools">
+        <div class="seg" data-slide role="radiogroup" aria-label="Product to compare"><label><input type="radio" name="duel" value="clipnest" checked><span>Clipnest</span></label><label><input type="radio" name="duel" value="kilnly"><span>Kilnly</span></label><label><input type="radio" name="duel" value="flowpilot"><span>Flowpilot</span></label><label><input type="radio" name="duel" value="szamlakor"><span>Számlakör</span></label></div>
+        <div class="versions" role="group" aria-label="Comparison view">
+          <button id="both" aria-pressed="true">Side by side</button>
+          <button data-cut="100">Without skill</button>
+          <button data-cut="50">Slider</button>
+          <button data-cut="0">With skill</button>
+        </div>
+      </div>
+      <div class="pairs both">
+      <div class="pair on" data-p="clipnest">
+        <figure><img src="img/site/clipnest-plain.jpg" width="1600" height="1000" loading="lazy" alt="Clipnest without the skill"><figcaption>Without skill</figcaption></figure>
+        <figure><img src="img/site/clipnest-live.jpg" width="1600" height="1000" loading="lazy" alt="Clipnest with premium-saas-web"><figcaption>With skill</figcaption></figure>
+        <div class="brief"><p><b>Clipnest</b> A $9 clipboard manager for Mac and Windows. One payment, offline, no account.</p><a href="demos/v2/clipnest/">Open demo ↗</a></div>
+      </div>
+      <div class="pair" data-p="kilnly">
+        <figure><img src="img/site/kilnly-plain.jpg" width="1600" height="1000" loading="lazy" alt="Kilnly without the skill"><figcaption>Without skill</figcaption></figure>
+        <figure><img src="img/site/kilnly.webp" width="2000" height="1250" loading="lazy" alt="Kilnly with premium-saas-web"><figcaption>With skill</figcaption></figure>
+        <div class="brief"><p><b>Kilnly</b> Help pottery studios plan firings and tell members when their pieces are ready.</p><a href="demos/v2/kilnly/">Open demo ↗</a></div>
+      </div>
+      <div class="pair" data-p="flowpilot">
+        <figure><img src="img/site/flowpilot-plain.jpg" width="1600" height="1000" loading="lazy" alt="Flowpilot without the skill"><figcaption>Without skill</figcaption></figure>
+        <figure><img src="img/site/flowpilot.webp" width="2000" height="1250" loading="lazy" alt="Flowpilot with premium-saas-web"><figcaption>With skill</figcaption></figure>
+        <div class="brief"><p><b>Flowpilot</b> Automate team workflows across Slack, Notion and Gmail with AI agents.</p><a href="demos/v2/flowpilot/">Open demo ↗</a></div>
+      </div>
+      <div class="pair" data-p="szamlakor">
+        <figure><img src="img/site/szamlakor-plain.jpg" width="1600" height="1000" loading="lazy" alt="Számlakör without the skill"><figcaption>Without skill</figcaption></figure>
+        <figure><img src="img/site/szamlakor.webp" width="2000" height="1250" loading="lazy" alt="Számlakör with premium-saas-web"><figcaption>With skill</figcaption></figure>
+        <div class="brief"><p><b>Számlakör</b> Build a Hungarian landing page for an invoicing tool for small businesses.</p><a href="demos/v2/szamlakor/">Open demo ↗</a></div>
+      </div>
+        <div class="split"><i aria-hidden="true">↔</i><input id="compare" aria-label="Reveal more of the page without the skill" type="range" min="0" max="100" value="50"></div>
       </div>
     </div>
-    <div class="tabs" role="tablist" aria-label="${d.title} view">
-      <button type="button" role="tab" aria-selected="true" data-view="compare">Compare</button>
-      <button type="button" role="tab" aria-selected="false" data-view="before">Without skill: live page</button>
-      <button type="button" role="tab" aria-selected="false" data-view="after">With skill: live page</button>
-      <a class="open" href="#" target="_blank" rel="noopener" hidden>Open in a new tab ↗</a>
-    </div>
-    <div class="slider" data-panel="compare" role="tabpanel">
-      <img src="img/${d.id}-before.jpg" alt="${d.title} built by Claude Opus 5.5 without the skill" width="1440" height="900" loading="lazy">
-      <img class="after" src="img/${d.id}-after.jpg" alt="${d.title} built by Claude Opus 5.5 with the premium-saas-web skill" width="1440" height="900" loading="lazy">
-      <span class="tag l">Without skill</span><span class="tag r">With premium-saas-web</span>
-      <div class="handle"></div>
-      <input type="range" min="0" max="100" value="50" aria-label="Before / after position for ${d.title}">
-    </div>
-    ${["before", "after"].map(k => `<div class="live" data-panel="${k}" role="tabpanel" hidden>
-      <span class="tag ${k === "before" ? "l" : "r"}">${k === "before" ? "Without skill" : "With premium-saas-web"} · live, scroll inside</span>
-    </div>`).join("")}`;
-  root.appendChild(el);
-  const s = el.querySelector(".slider"), r = el.querySelector("input");
-  r.addEventListener("input", () => s.style.setProperty("--pos", r.value + "%"));
+    <details class="method"><summary>How these previews were made</summary>
+      <div class="limits">
+        <p>For each product, we gave the original brief to a fresh Codex session without design skills or reference pages. The right side shows the existing skill demo. We refined Clipnest’s opening screen after the original build.</p>
+        <p>The builds used different models and editing time, so these examples illustrate design choices. The <a href="https://github.com/MiddleSugar7000/premium-saas-web-skill/blob/main/benchmark/v2/README.md">original blind test</a> compared versions 1.4 and 2 of the skill.</p>
+      </div>
+    </details>
+  </div>
+</section>
 
-  // Live page tabs: the page is loaded on first open and scaled from a 1440px desktop viewport to fit the card.
-  const tabs = [...el.querySelectorAll(".tabs button")], open = el.querySelector(".open");
-  const panels = Object.fromEntries([...el.querySelectorAll("[data-panel]")].map(p => [p.dataset.panel, p]));
-  const fit = p => {
-    const f = p.querySelector("iframe"); if (!f) return;
-    const k = p.clientWidth / 1440;
-    f.style.transform = `scale(${k})`;
-    f.style.height = Math.ceil(p.clientHeight / k) + "px";
-  };
-  const show = view => {
-    tabs.forEach(t => t.setAttribute("aria-selected", String(t.dataset.view === view)));
-    Object.entries(panels).forEach(([k, p]) => { p.hidden = k !== view; });
-    const live = view !== "compare";
-    open.hidden = !live;
-    if (!live) return;
-    open.href = `demos/${d.id}-${view}/`;
-    const p = panels[view];
-    if (!p.querySelector("iframe")) {
-      const f = document.createElement("iframe");
-      f.src = `demos/${d.id}-${view}/`;
-      f.title = `${d.title} page built ${view === "before" ? "without" : "with"} the skill`;
-      f.loading = "lazy";
-      p.prepend(f);
-      new ResizeObserver(() => fit(p)).observe(p);
-    }
-    fit(p);
-  };
-  tabs.forEach(t => t.addEventListener("click", () => show(t.dataset.view)));
+<section id="install" class="install wrap">
+  <h2>Make it <em>yours.</em></h2>
+  <div class="setup"><div>
+    <h3>01 &nbsp; Install the skill</h3>
+    <div class="cmd"><code>npx skills add MiddleSugar7000/premium-saas-web-skill</code><button type="button" class="btn" data-copy="npx skills add MiddleSugar7000/premium-saas-web-skill"><span class="swap"><span class="on">Copy</span><span>Copied</span></span></button></div>
+    <p class="note">After installation, ask your agent for a landing page. Tested in Claude Code, with guides for Codex, Cursor and Antigravity. The page check needs Node.js 22 and Chrome or Edge.</p>
+    <details><summary>Manual setup and agent guides</summary><table><thead><tr><th scope="col">Agent</th><th scope="col">All projects</th><th scope="col">One project</th><th scope="col"><span class="sr">Guide</span></th></tr></thead><tbody><tr><th scope="row">Claude Code</th><td data-l="All projects"><code>~/.claude/skills/</code></td><td data-l="One project"><code>.claude/skills/</code></td><td><a href="https://github.com/MiddleSugar7000/premium-saas-web-skill/blob/main/guides/claude-code.md">Claude Code guide</a></td></tr><tr><th scope="row">Codex</th><td data-l="All projects"><code>~/.codex/skills/</code></td><td data-l="One project"><code>.codex/skills/</code></td><td><a href="https://github.com/MiddleSugar7000/premium-saas-web-skill/blob/main/guides/codex.md">Codex guide</a></td></tr><tr><th scope="row">Cursor</th><td data-l="All projects"><code>~/.cursor/skills/</code></td><td data-l="One project"><code>.cursor/skills/</code></td><td><a href="https://github.com/MiddleSugar7000/premium-saas-web-skill/blob/main/guides/cursor.md">Cursor guide</a></td></tr><tr><th scope="row">Antigravity</th><td data-l="All projects"><code>~/.gemini/antigravity/skills/</code></td><td data-l="One project"><code>.agents/skills/</code></td><td><a href="https://github.com/MiddleSugar7000/premium-saas-web-skill/blob/main/guides/antigravity.md">Antigravity guide</a></td></tr></tbody></table></details>
+  </div>
+  <form class="empty" id="yours" autocomplete="off">
+    <h3>02 &nbsp; Write your brief</h3>
+    <div class="fields"><label class="f"><span>What is it called?</span><input name="n" maxlength="28" placeholder="Kilnly"></label>
+    <label class="f"><span>What is it, and who is it for?</span><input name="w" maxlength="140" placeholder="a firing planner for pottery studios"></label></div>
+    <p class="made" id="made" aria-live="polite">Landing page for your product, what it does and who it’s for.</p>
+    <button type="submit" class="btn"><span class="swap"><span class="on">Copy my prompt</span><span>Copied</span></span></button>
+  </form></div>
+</section>
+<section class="qs" id="questions"><div class="wrap"><h2>Questions<em>?</em></h2><div class="qa"><details><summary>How does it check the finished page?</summary><p>A script opens the page at five widths. A separate reviewer checks screenshots against the claims on the page. One test caught a 356 px headline on a 320 px screen. <a href="img/site/cut-320.webp">See the original screenshot ↗</a></p></details><details><summary>What is premium-saas-web?</summary><p>A free, open-source Agent Skill: a folder of instructions that teaches AI coding agents to design and build websites for software products, apps, agencies and portfolios. It finds a concept and a style in the product itself, then checks the finished page in a real browser.</p></details><details><summary>Will my page look like one of these six?</summary><p>It shouldn’t. The skill works out a new style for each product and is told not to repeat the last one. It does carry seven worked style examples, which it opens when one truly fits or when you ask for it.</p></details><details><summary>Does it work with my stack?</summary><p>Yes. In an existing Next.js, React, Vue, Svelte or Astro project it follows your components and conventions. In an empty folder it writes one HTML file.</p></details><details><summary>What does a page cost?</summary><p>The skill is free, also for client work. Building the six pages above used $2.67 to $3.44 of Claude Opus 5.6 each. Most took 9 to 13 minutes, one took about 27.</p></details><details><summary>Which agents can use it?</summary><p>Any agent that reads the SKILL.md format. There are guides for Claude Code, Codex, Cursor and Antigravity, but so far it has only been tested in Claude Code.</p></details><details><summary>Will it invent customers or numbers?</summary><p>It is told never to. It uses the facts you give, labels sample data, and ends with a list of what it assumed, for you to confirm.</p></details></div></div></section>
+</main>
+<footer class="foot wrap"><p>Free and open source, MIT license. The six products are made up.</p><p><a href="https://github.com/MiddleSugar7000/premium-saas-web-skill">GitHub</a><a href="https://github.com/MiddleSugar7000/premium-saas-web-skill/blob/main/benchmark/v2/README.md">Benchmark</a><a href="https://github.com/MiddleSugar7000/premium-saas-web-skill/issues">Report a page that looks generic</a></p></footer>
+<script>
+const $$ = (s, r = document) => [...r.querySelectorAll(s)], root = document.documentElement;
+const one = s => document.querySelector(s);
+const menu = one('.menu'), links = one('#links');
+function toggleMenu(open) {
+  links.classList.toggle('open',open);
+  menu.setAttribute('aria-expanded',open);
+  menu.textContent = open ? 'Close' : 'Menu';
 }
-document.getElementById("copy").addEventListener("click", async () => {
-  try { await navigator.clipboard.writeText("npx skills add MiddleSugar7000/premium-saas-web-skill"); document.getElementById("copied").textContent = "copied ✓"; } catch (e) {}
+menu.onclick = () => toggleMenu(!links.classList.contains('open'));
+document.addEventListener('click',e => { if(e.target !== menu) toggleMenu(false) });
+document.addEventListener('keydown',e => {
+  if(e.key==='Escape' && links.classList.contains('open')) { toggleMenu(false); menu.focus() }
 });
+
+const gallery=one('#examples'), samples=$$('.sample'), count=samples.length;
+const controls=one('.controls'), rail=one('.picks'), chooser=one('.chooser');
+const motion=matchMedia('(prefers-reduced-motion:no-preference) and (min-height:650px)');
+const clamp=n=>Math.min(1,Math.max(0,n));
+const wrap=n=>(n+count)%count;
+let position=0, target=0, current=-1, spread=1, lift=0, frame=0, last=0, velocity=0;
+let origin, travel, entry, stops;
+root.classList.add('enhanced');
+const picks=samples.map((sample,i)=>{
+  const button=document.createElement('button');
+  button.textContent=sample.querySelector('h3').textContent;
+  chooser.add(new Option(button.textContent,i));
+  button.onclick=()=>jump(i);
+  rail.append(button);
+  sample.querySelector('.print').addEventListener('click',e=>{
+    if(current!==i){e.preventDefault();jump(i)}
+  });
+  return button;
+});
+function select(i){
+  if(current===i)return;
+  current=i;
+  chooser.value=i;
+  rail.style.setProperty('--left',stops[i].x+'px');rail.style.setProperty('--width',stops[i].w+'px');
+  controls.querySelector('output').value='0'+(i+1)+' / 0'+count;
+  samples.forEach((card,j)=>{
+    const selected=i===j;
+    card.classList.toggle('current',selected);
+    card.querySelector('.caption').inert=!selected;
+    card.querySelector('.print').tabIndex=selected?0:-1;
+    picks[j].setAttribute('aria-pressed',selected);
+  });
+}
+function paint(){
+  const p=wrap(position);
+  select(wrap(Math.round(p)));
+  samples.forEach((card,i)=>{
+    const d=wrap(i-p+count/2)-count/2, dist=Math.abs(d);
+    const x=d*(66+36*spread), y=dist*(1-spread)*8;
+    card.style.transform='translate3d('+x+'%,'+y+'%,0) rotate('+d*(1-spread)*7+'deg) scale('+(1-Math.min(1,dist)*.065)+')';
+    card.style.zIndex=Math.round(100-dist*30);
+    card.style.visibility=dist>1.85?'hidden':'visible';
+  });
+}
+// Keep the page on native scroll. Only the artwork follows with inertia.
+function tick(now){
+  const dt=last?Math.min(48,now-last):16;
+  last=now;
+  // Critical damping keeps velocity continuous across wheel events and pauses.
+  const rate=1/55, decay=Math.exp(-rate*dt);
+  const delta=position-target, slope=velocity+rate*delta;
+  position=target+(delta+slope*dt)*decay;
+  velocity=(velocity-rate*slope*dt)*decay;
+  if(Math.abs(target-position)<.00005 && Math.abs(velocity)<.000001){
+    position=target;
+    velocity=0;
+  }
+  paint();
+  frame=position===target?0:requestAnimationFrame(tick);
+  if(!frame)last=0;
+}
+function follow(value,immediate=false){
+  target=value;
+  if(immediate || !motion.matches){
+    cancelAnimationFrame(frame);
+    frame=last=velocity=0;position=target;paint();
+  }else if(!frame)frame=requestAnimationFrame(tick);
+}
+function scrollGallery(init=false){
+  if(!motion.matches)return;
+  const offset=scrollY-origin;
+  const f=clamp(1+offset/entry);
+  const entering=f!==spread;
+  if(init || entering){
+    spread=f;
+    controls.style.opacity=clamp(f*4-3);
+    controls.style.visibility=f<.75?'hidden':'visible';
+    gallery.style.setProperty('--fan',1-f);
+    one('.prints').style.transform='translate3d(0,'+(-lift*(1-f))+'px,0)';
+  }
+  const value=clamp(offset/travel)*(count-1);
+  if(!init && target===value){if(entering)paint();return}
+  follow(value,init || offset>travel+innerHeight || offset < -innerHeight);
+}
+function measure(){
+  root.classList.toggle('scroll-gallery',motion.matches);
+  const rect=gallery.getBoundingClientRect();
+  origin=scrollY+rect.top;
+  travel=rect.height-one('.reel').offsetHeight;
+  lift=Math.max(0,one('.prints').offsetTop-24);
+  entry=Math.min(one('.reel').offsetHeight*.55,one('.intro').offsetHeight);
+  stops=picks.map(el=>({x:el.offsetLeft,w:el.offsetWidth}));
+  if(current>=0){rail.style.setProperty("--left",stops[current].x+"px");rail.style.setProperty("--width",stops[current].w+"px")}
+  if(motion.matches)scrollGallery(true);
+  else{
+    spread=1;
+    controls.removeAttribute('style');
+    one('.prints').removeAttribute('style');
+    gallery.style.removeProperty('--fan');
+    follow(Math.max(current,0),true);
+  }
+}
+function jump(i){
+  const index=wrap(i);
+  if(!motion.matches){follow(index,true);return}
+  if(Math.abs(index-position)>count/2)position+=Math.sign(index-position)*count;
+  window.scrollTo({top:origin+travel*index/(count-1),behavior:'instant'});
+  scrollGallery();
+  follow(index);
+}
+chooser.onchange=()=>jump(Number(chooser.value));
+one('.prev').onclick=()=>jump(Math.round(target)-1);
+one('.next').onclick=()=>jump(Math.round(target)+1);
+gallery.addEventListener('keydown',e=>{
+  if(e.target===chooser)return;
+  if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
+  e.preventDefault();
+  const i=wrap(Math.round(target)+(e.key==='ArrowRight'?1:-1));
+  jump(i);
+  if(picks.includes(e.target))picks[i].focus({preventScroll:true});
+  else if(e.target.closest('.sample'))one('.next').focus({preventScroll:true});
+});
+let start;
+gallery.addEventListener('touchstart',e=>{start=e.touches[0]},{passive:true});
+gallery.addEventListener('touchend',e=>{
+  if(!start)return;
+  const dx=e.changedTouches[0].clientX-start.clientX;
+  if(Math.abs(dx)>45 && Math.abs(dx)>Math.abs(e.changedTouches[0].clientY-start.clientY)*1.5)jump(current-Math.sign(dx));
+  start=null;
+},{passive:true});
+motion.addEventListener('change',measure);
+addEventListener('resize',measure);
+addEventListener('pageshow',measure);
+document.fonts.ready.then(measure);
+addEventListener('scroll',()=>scrollGallery(),{passive:true});
+measure();
+
+
+const hour=one('#hour'), cities=$$('.cities b');
+function showTime(){
+  const time=Number(hour.value);
+  const local=[time,time-5,time-7];
+  const format=n=>String(Math.floor(n)).padStart(2,'0')+(n%1?':30':':00');
+  cities.forEach((b,i)=>b.textContent=format(local[i]));
+  one('.hours').style.setProperty('--time',(time-9)/13*100+'%');
+  hour.setAttribute('aria-valuetext',format(time)+' UTC');
+  const available=local.filter(n=>n>=9 && n<17).length;
+  one('#availability').textContent=available===3?'All three are at work':available+' of 3 within working hours';
+}
+hour.oninput=showTime;
+showTime();
+
+const divider=one('#compare');
+const pairs=one('.pairs'), both=one('#both');
+function compare(){
+  const side=pairs.classList.contains('both');
+  both.setAttribute('aria-pressed',side);
+  one('.pairs').style.setProperty('--cut',divider.value+'%');
+  divider.setAttribute('aria-valuetext',divider.value+'% without skill, '+(100-divider.value)+'% with skill');
+  $$('[data-cut]').forEach(button=>button.setAttribute('aria-pressed',!side && (button.dataset.cut===divider.value || (button.dataset.cut==='50' && +divider.value>0 && +divider.value<100))));
+}
+both.onclick=()=>{pairs.classList.add('both');compare()};
+divider.oninput=compare;
+compare();
+$$('[data-cut]').forEach(button=>button.onclick=()=>{pairs.classList.remove("both");divider.value=button.dataset.cut;compare()});
+
+const said = (b, ok) => { const [a, c] = b.querySelector('.swap').children; clearTimeout(b.t); if (!ok) return;
+  a.classList.remove('on'); c.classList.add('on'); b.t = setTimeout(() => { c.classList.remove('on'); a.classList.add('on'); }, 2600); };
+const copy = async (b, text) => { try { await navigator.clipboard.writeText(text); said(b, true); } catch { prompt('Copy this:', text); } };
+$$('[data-copy]').forEach(b => { b.setAttribute('aria-live', 'polite'); b.addEventListener('click', () => copy(b, b.dataset.copy)); });
+
+$$('[data-slide]').forEach(g => {
+  const t = document.createElement('i'); t.className = 'thumb'; t.setAttribute('aria-hidden', 'true'); g.prepend(t);
+  const place = () => { const a = g.querySelector(':checked').parentElement, r = a.getBoundingClientRect(), b = g.getBoundingClientRect();
+    for (const [k, v] of [['--x', r.left - b.left], ['--y', r.top - b.top], ['--w', r.width], ['--h', r.height]]) t.style.setProperty(k, v + 'px'); };
+  place(); requestAnimationFrame(() => requestAnimationFrame(() => g.classList.add('ready')));
+  g.addEventListener('change', e => { place(); compare(); $$('.pair').forEach(p => p.classList.toggle('on', p.dataset.p === e.target.value)); });
+  new ResizeObserver(place).observe(g); document.fonts?.ready.then(place);
+});
+
+const form = document.querySelector('.empty'), made = document.getElementById('made');
+const text = () => { const n = form.n.value.trim(), w = form.w.value.trim().replace(/\.$/, ''); return `Landing page for ${n || 'your product'}, ${w || 'what it does and who it’s for'}.`; };
+form.addEventListener('input', () => { made.textContent = text(); });
+form.addEventListener('submit', e => { e.preventDefault(); const miss = [form.n, form.w].find(x => !x.value.trim()); if (miss) return miss.focus(); copy(form.querySelector('[type=submit]'), text()); });
 </script>
 </body>
 </html>
