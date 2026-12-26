@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clipnest — Clipboard history for Mac & Windows</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#221f20;--gold:#ffcf48;--paper:#fffcf4;scroll-behavior:smooth}
+body{margin:auto;background:var(--paper);color:var(--ink);font:17px/1.5 "Segoe UI",system-ui,sans-serif}
+header,main{width:min(86%,1160px);margin:auto}
+header,nav,.logo,.buy,.platform,.tray,.row,.search,.perks,article{display:flex;align-items:center}
+header{height:104px;justify-content:space-between}
+nav{gap:36px;font-weight:600;font-size:16px}
+a{color:inherit;text-decoration:none}
+nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.logo{font-size:30px;font-weight:800;letter-spacing:-1px;gap:8px}
+.logo svg{width:42px;transform:rotate(-10deg)}
+button,input{color:inherit;font:inherit;border:0;background:none;padding:0}
+button,summary{cursor:pointer}
+.buy{border:2px solid;border-radius:40px;padding:12px 24px;font-weight:700;gap:18px;transition:.16s}
+nav button:hover{background:#ffedaf}
+.hero{display:grid;grid-template-columns:48% 52%;align-items:center;padding:56px 0 84px}
+h1{font-size:min(7.15vw,96px);line-height:1.02;letter-spacing:-.048em;margin:0;font-weight:800}
+u{position:relative;text-decoration:none}
+u svg{position:absolute;width:103%;left:-1%;bottom:-1%;z-index:-1}
+p{margin:0;color:#504b48}
+.intro p{font-size:clamp(18px,1.58vw,22px);max-width:22em;line-height:1.52;margin:34px 7% 32px 0;letter-spacing:-.015em}
+.intro button,dialog .buy{background:var(--gold);font-size:20px;letter-spacing:-.02em;box-shadow:3px 4px var(--ink);padding:16px 31px;gap:24px}
+.buy:active,.intro .buy:hover,dialog .buy:hover{transform:translate(2px,2px);box-shadow:1px 2px var(--ink)}
+.platform{margin-top:24px;gap:9px;font-size:15px;font-weight:600;color:#514e4b}
+.scene{position:relative;width:106%;margin-left:-1%;aspect-ratio:620/530;container-type:inline-size}
+.scene>svg{position:absolute;width:100%;height:100%;pointer-events:none}
+.tray,.app{background:white;border:.34cqw solid;border-radius:3cqw;position:absolute;box-shadow:.65cqw .85cqw var(--ink);font-weight:600}
+.tray{top:5%;left:36%;gap:2.4cqw;padding:0 3cqw 0 2cqw;height:8%;font-size:2.4cqw;border-radius:4cqw;box-shadow:.35cqw .38cqw}
+.tray button{display:grid;place-items:center;width:5.4cqw;height:5cqw;background:var(--gold);border-radius:1.4cqw}
+.tray button[aria-expanded=false]{background:#eee}
+.tray button svg{width:3.7cqw}
+.tray>svg{width:10cqw}
+.app{left:10%;width:66%;height:71%;top:17%;padding:2.8cqw 1.8cqw;font-size:2.62cqw;letter-spacing:-.02em}
+.app:before{content:"";position:absolute;background:white;left:45.7%;width:3.1cqw;height:3.1cqw;transform:rotate(45deg);top:-1.9cqw;border:.34cqw solid;border-right:none;border-bottom:none;border-radius:.5cqw}
+.search{padding:1.3cqw 1.9cqw;gap:1.5cqw;font-weight:400;background:#f6f5f2;border:.18cqw solid #dddad6;border-radius:1.7cqw;margin:0 .6cqw}
+.search svg{width:3.3cqw}
+input{width:85%;outline:none}
+.search:focus-within{border-color:#7055d3}
+.label{margin:2cqw 2cqw 1cqw;font-size:2.2cqw;color:#736f69}
+.row{width:100%;padding:1.65cqw 2cqw;gap:2cqw;border-radius:1.6cqw;text-align:left;letter-spacing:inherit}
+.row:nth-of-type(1),.row:hover,.row:focus-visible{background:#e8e3ff}
+.app:has(.row:hover) .row:not(:hover){background:none}
+.row i{display:grid;place-items:center;width:6cqw;height:6cqw;border-radius:1.25cqw;font:700 3.4cqw Georgia;background:#fff;color:#55449b}
+.row svg{width:4cqw}
+small{font-size:2.15cqw;margin-left:auto;margin-right:10cqw;color:#716b71;font-weight:400}
+.status{position:absolute;bottom:0;left:0;width:100%;border-top:1px solid #eee;padding:1.8cqw 4cqw;color:#655f60;font-size:2.22cqw}
+[hidden]{display:none}
+.perks{border-block:1.5px solid #cfc8ba;padding:40px 0;justify-content:space-between;gap:18px}
+article{gap:18px}
+article svg{width:62px;flex-shrink:0}
+h3{margin:0 0 4px;font-size:21px;letter-spacing:-.035em}
+article p{font-size:16px}
+section:not(.hero){max-width:760px;margin:auto;padding:80px 0}
+h2{font-size:42px;letter-spacing:-.05em;margin:0 0 24px}
+details{border-bottom:1px solid #ccc;padding:20px 0}
+summary{font-size:20px;font-weight:650}
+details p,dialog p{margin:14px 0}
+dialog{background:var(--paper);color:inherit;border:2px solid;border-radius:22px;box-shadow:5px 5px;width:min(90%,460px);padding:36px}
+dialog::backdrop{background:#221f2066}
+.close{float:right;font-size:26px}
+dialog .buy{margin-top:26px;font-size:17px}
+@media(max-width:1000px){article{display:block}.hero{padding-top:30px}.scene{width:110%;margin-left:-4%}}
+@media(max-width:790px){
+header,main{width:90%}header{height:78px}.logo{font-size:24px}.logo svg{width:34px}
+nav a{display:none}nav .buy{padding:8px 16px;font-size:14px}
+.hero{display:block;padding:36px 0}
+h1{font-size:min(14.5vw,82px)}
+.intro{text-align:center}.intro p{margin:26px auto}.intro button{margin:auto;font-size:18px;padding:13px 24px}.platform{justify-content:center;font-size:14px}
+.scene{margin:36px auto 0;width:min(100%,550px)}
+.perks{flex-direction:column;gap:28px;align-items:start;padding-left:6%}article{display:flex}
+}
+</style>
+<svg width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<g id="mark" stroke="#221f20" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<rect x="5" y="6" width="32" height="33" rx="7" fill="#ffcf48"/>
+<rect x="13" y="2" width="16" height="9" rx="3" fill="#fffdf8"/>
+<path d="M14 19v3m14-3v3m-11 5q4 5 8 0"/>
+</g>
+<path id="star" d="M0-20Q2-2 15 0Q2 3 0 19Q-2 2-15 0Q-2-2 0-20Z" stroke="#221f20" stroke-width="2.4" stroke-linejoin="round"/>
+</defs></svg>
+<header>
+<div class="logo"><svg viewBox="0 0 42 42"><use href="#mark"/></svg>Clipnest</div>
+<nav><a href="#how">How it works</a><a href="#faq">FAQ</a><button class="buy">Get Clipnest</button></nav>
+</header>
+<main>
+<section class="hero">
+<div class="intro">
+<h1>Copy now.<br>Paste <u>later.<svg viewBox="0 0 235 19"><path d="M3 15Q83-9 228 8Q241 15 225 15Q118 7 6 19Z" fill="#ab95f4"/></svg></u></h1>
+<p>Clipnest keeps your clipboard history in your menu bar, so you can easily find and reuse past clips.</p>
+<button class="buy">Get Clipnest for $9 <svg width="23" height="23" viewBox="0 0 24 24"><path d="M2 12h19m-8-8 8 8-8 8" stroke="currentColor" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<div class="platform">
+<svg width="46" height="20" viewBox="0 0 46 20" fill="#373331"><path d="M13.5 0Q14 4 9 5Q9 1 13.5 0M9 6C2 2-2 10 4 18C6 21 8 18 10 18S15 22 18 14Q12 10 17 7Q14 3 9 6M28 3L35 2V9H28ZM36 2L45 1V9H36ZM28 10H35V17L28 16ZM36 10H45V18L36 17Z"/></svg>For Mac &amp; Windows
+</div>
+</div>
+<div class="scene" aria-label="Interactive Clipnest preview">
+<svg viewBox="0 0 620 530" aria-hidden="true">
+<defs><filter id="grain"><feTurbulence baseFrequency=".6" numOctaves="3"/></filter>
+<clipPath id="blob"><path d="M45 325C-35 157 115 24 292 57C416 80 582 75 577 261C571 433 459 533 301 502C159 475 98 437 45 325Z"/></clipPath></defs>
+<g clip-path="url(#blob)"><path fill="#d2c5ff" d="M0 0H620V530H0Z"/><path filter="url(#grain)" opacity=".26" d="M0 0H620V530H0Z"/></g>
+<use href="#star" x="526" y="159" fill="#ffcf48"/><use href="#star" transform="translate(551 131) scale(.54)" fill="white"/>
+<use href="#star" x="46" y="409" fill="#ffcf48"/>
+<path fill="none" stroke="#221f20" stroke-width="4" stroke-linecap="round" d="M26 112l17 5M35 74l18 20M73 56l3 21"/>
+</svg>
+<div class="tray">
+<button aria-expanded="true" aria-controls="app" aria-label="Toggle Clipnest" id="toggle"><svg viewBox="0 0 42 42"><use href="#mark"/></svg></button>
+<svg viewBox="0 0 64 22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M2 7Q11-1 20 7M5 11Q11 6 17 11M9 15Q11 13 13 15L11 17Z"/><rect x="33" y="4" width="25" height="14" rx="3" stroke-width="1.5"/><path d="M61 9v4"/><rect x="35" y="6" width="19" height="10" rx="1" stroke="none" fill="currentColor"/></svg>9:41 AM</div>
+<div class="app" id="app">
+<label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="#716d69" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l7 7"/></svg><input type="search" placeholder="Search clips..." aria-label="Search clips"></label>
+<div class="label">Recent clips</div>
+<button class="row"><i>T</i>Pick up oat milk<small>Just now</small></button>
+<button class="row"><i style="background:#d7ebff"><svg viewBox="0 0 24 24" fill="none" stroke="#2167ae" stroke-width="2.3" stroke-linecap="round"><path d="M9 9l4-4a4.25 4.25 0 016 6l-4 4M9 9l-4 4a4.25 4.25 0 006 6l4-4M9 15l6-6"/></svg></i>figma.com/design<small>2 min</small></button>
+<button class="row"><i style="background:#ff9966"></i>#FF9966<small>8 min</small></button>
+<button class="row"><i style="background:#cff0db;color:#276b4a;font:600 2.8cqw Arial">@</i>hello@clipnest.app<small>14 min</small></button>
+<div class="status" role="status">Click a clip to copy</div>
+</div>
+<svg viewBox="0 0 620 530" aria-hidden="true">
+<ellipse cx="505" cy="487" rx="84" ry="7" fill="#211f21" opacity=".17"/>
+<g stroke="#211f21" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.6" fill="white">
+<path d="M464 411q-3 31-20 57m72-60q15 24 18 57M548 363q45-9 31-66M439 360q-58 6-37 56" fill="none" stroke-width="9"/>
+<path d="M577 312q-11-3-15-13c-12-29 5-23 8-12-10-38 9-30 10-7 0-28 17-28 10 4 16-21 22-4 4 15q-6 10-17 13Z"/>
+<path d="M571 287q10 3 10 11M565 310q12 4 26-9l3 9q-10 12-27 9Z"/>
+<path d="M436 458q9 5 18 4l-3 19q-17 7-51 0-4-17 27-16ZM525 463l18-4 8 7q24-5 25 15-23 5-51 0Z"/>
+<path d="M401 477q24 5 50-1M526 476q20 4 48 0" fill="none" stroke-width="2"/>
+<g transform="rotate(10 492 350)">
+<rect x="426" y="282" width="135" height="145" rx="23" fill="#e99729"/>
+<rect x="421" y="280" width="134" height="144" rx="23" fill="#ffcf48"/>
+<rect x="454" y="265" width="65" height="33" rx="10" fill="#fffdf6"/>
+<path d="M476 281h19" stroke-width="5"/>
+<ellipse cx="456" cy="345" rx="5" ry="10" fill="#211f21"/>
+<ellipse cx="502" cy="345" rx="5" ry="10" fill="#211f21"/>
+<path d="M462 366q17 8 34 0-6 32-27 16Z" fill="#211f21"/>
+<path d="M470 380q8-10 19-1-8 12-19 1" stroke="none" fill="#ff8566"/>
+<g fill="#ff9571" stroke="none"><ellipse cx="448" cy="365" rx="10" ry="6"/><ellipse cx="512" cy="365" rx="10" ry="6"/></g>
+</g>
+<path d="M391 409q5-7 17-6c8 2 17 19 13 23q-4 6-10-3 3 15-5 14-14 3-16-18Z"/>
+<path d="M388 414q11-7 23-5l-1-9q-16-1-24 6Z"/>
+<path d="M554 265l-12-14M569 251l-4-18M587 249l6-13" fill="none"/>
+</g></svg>
+</div>
+</section>
+<div class="perks">
+<article><svg viewBox="0 0 64 64" stroke="#221f20" stroke-width="2.6" stroke-linecap="round" fill="none"><g transform="rotate(-10 32 32)"><path d="M18 29V19a14 14 0 0128 0v10h-7V19a7 7 0 00-14 0v10Z" fill="white"/><rect x="9" y="25" width="46" height="33" rx="8" fill="#b9a2ff"/><circle cx="32" cy="39" r="3" fill="#221f20"/><path d="M32 41v6" stroke-width="4"/></g></svg><div><h3>Works offline</h3><p>Your clips stay on your device.</p></div></article>
+<article><svg viewBox="0 0 64 64" stroke="#221f20" stroke-width="2.6" stroke-linejoin="round" fill="#91dab8"><g transform="rotate(9 32 32)"><rect x="4" y="12" width="55" height="41" rx="7"/><circle cx="21" cy="28" r="6" fill="white"/><path d="M11 44a10 9 0 0120 0Z" fill="white"/><path d="M36 28h16M36 36h11"/></g></svg><div><h3>No account needed</h3><p>Just install and start copying.</p></div></article>
+<article><svg viewBox="0 0 64 64" stroke="#221f20" stroke-width="2.6" stroke-linejoin="round"><path fill="#ffcf48" d="M6 34L34 7l22 2 2 23-27 27Q29 62 25 58L6 39Z"/><circle cx="46" cy="19" r="4" fill="white"/><path d="M21 37l7 6 10-15" fill="none"/></svg><div><h3>Pay once, keep it</h3><p>Just $9. No subscriptions.</p></div></article>
+</div>
+<section id="faq">
+<h2>Questions?</h2>
+<details><summary>How do I use Clipnest?</summary><p>Copy as usual. Open Clipnest in your Mac menu bar or Windows system tray and click an earlier clip. Then paste with Command + V or Ctrl + V.</p></details>
+<details><summary>Can I try it here?</summary><p>Yes. Search the sample clips above and click one to copy its text. This preview never reads your clipboard.</p></details>
+<details><summary>Do my clips sync between devices?</summary><p>No. Your history stays on the computer where you copied it. Clipnest works offline.</p></details>
+</section>
+</main>
+<dialog><button class="close" aria-label="Close">×</button><h2></h2><p></p><button class="buy">Got it</button></dialog>
+<script>
+const $=s=>document.querySelector(s),dialog=$('dialog'),statusEl=$('.status'),rows=[...document.querySelectorAll('.row')]
+function show(title,message){
+dialog.querySelector('h2').textContent=title
+dialog.querySelector('p').textContent=message
+dialog.showModal()
+}
+$('nav a').onclick=e=>{e.preventDefault();show('How it works',$('details p').innerText||$('details p').textContent)}
+document.querySelectorAll('header .buy,main .buy').forEach(button=>button.onclick=()=>show('Get Clipnest','Clipnest costs $9 once for Mac or Windows. This is a preview and checkout isn’t connected yet.'))
+dialog.onclick=e=>{if(e.target.tagName==='BUTTON')dialog.close()}
+$('#toggle').onclick=()=>{$('#app').hidden=!$('#app').hidden;$('#toggle').setAttribute('aria-expanded',!$('#app').hidden)}
+const clip=r=>r.childNodes[1].textContent
+$('input').oninput=e=>{
+rows.forEach(r=>r.hidden=!clip(r).toLowerCase().includes(e.target.value.trim().toLowerCase()))
+statusEl.textContent=rows.every(r=>r.hidden)?'No matching clips':'Click a clip to copy'
+}
+rows.forEach(row=>row.onclick=async()=>{
+try{await navigator.clipboard.writeText(clip(row));statusEl.textContent='Copied! Ready to paste.'}
+catch{statusEl.textContent='Clipboard access blocked'}
+})
+</script>
+</html>

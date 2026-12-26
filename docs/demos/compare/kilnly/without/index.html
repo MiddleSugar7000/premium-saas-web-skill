@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kilnly — Kiln planning for shared studios</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#25251e;--clay:#bd4928;--paper:#fbf8ef;--blue:#254686}
+body{margin:0;color:var(--ink);background:var(--paper);font:17px/1.5 Arial,sans-serif}
+a,button{color:inherit;text-decoration:none;cursor:pointer;font:600 15px Arial;border:0;padding:0;background:none}
+a:hover,button:hover{color:var(--clay)}
+.wrap{width:min(87%,1280px);margin:auto}
+header,nav,.actions,.logo,.pill,.notice,footer,.row{display:flex;align-items:center}
+header,footer,.row{justify-content:space-between}
+header{height:102px}
+.logo{font-size:35px;font-weight:800;letter-spacing:-2px;gap:8px}
+.logo svg{width:42px}
+nav{gap:40px}
+.pill{display:inline-flex;justify-content:center;gap:17px;padding:0 23px;height:48px;border-radius:35px;background:var(--ink);color:white;transition:.18s}
+.pill:hover{color:white;background:var(--blue);transform:translateY(-2px)}
+.pill span{font-size:21px;font-weight:400}
+.hero{display:grid;grid-template-columns:47% 53%;align-items:center;padding:clamp(35px,4vw,70px) 0 clamp(65px,7vw,114px)}
+.label{font-size:12px;letter-spacing:1.75px;font-weight:bold;text-transform:uppercase;color:var(--clay);display:flex;gap:11px;align-items:center}
+.label svg{width:29px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(60px,7.6vw,112px);letter-spacing:-.065em;line-height:.98;margin:24px 0 25px -5px}
+em{font-family:Georgia,'Times New Roman',serif;color:var(--clay);font-weight:400;letter-spacing:-.07em;font-size:1.09em}
+p{color:#55544a}
+.hero p{font-size:clamp(18px,1.52vw,22px);max-width:23em;letter-spacing:-.02em;line-height:1.52}
+.actions{margin-top:34px;gap:27px}
+.red{background:var(--clay);height:57px;font-size:17px;padding:0 26px}
+.actions a{padding:8px 0;border-bottom:1px solid}
+.art{position:relative;width:106%;margin-left:-2%}
+.art>svg{width:100%;display:block;overflow:visible}
+.notice{position:absolute;right:3%;bottom:6%;gap:13px;border-radius:15px;background:#fffef9;box-shadow:0 10px 24px #44220e21,0 1px 3px #44220e20;padding:16px 21px 16px 16px;font-size:16px;line-height:1.4;transform:rotate(-4deg);letter-spacing:-.02em}
+.notice small{display:block;color:#65675f;margin-top:3px}
+.check{border-radius:50%;width:40px;height:40px;display:grid;place-items:center;background:#e1ebd9;color:#456237;font-size:24px}
+section{padding:80px 0}
+#how{background:#f1eddf;border-block:1px solid #dedacc;text-align:center;padding-top:61px}
+h2{font-size:clamp(40px,4vw,64px);line-height:1.08;letter-spacing:-.065em}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);margin-top:54px}
+article{padding:0 10%}
+article+article{border-left:1px solid #d5cdba}
+article svg{width:90px}
+h3{font-size:24px;letter-spacing:-1px;margin:17px 0 7px}
+#members{display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:center}
+#members p{margin:22px 0}
+.note{padding:36px 10%;background:#fffcf6;box-shadow:0 9px 45px #4d381216;transform:rotate(2deg);border:1px solid #eae3d8}
+#faq{border-top:1px solid #d5cdba;max-width:850px}
+details{border-bottom:1px solid #d5cdba;padding:21px 0}
+summary{cursor:pointer;font-size:20px;letter-spacing:-.5px;font-weight:bold;list-style:none}
+summary:after{content:'+';float:right}
+details[open] summary:after{content:'−'}
+details p{margin-top:14px}
+footer{padding:30px 0}
+dialog{background:var(--paper);color:var(--ink);border:0;border-radius:22px;width:min(92%,460px);padding:30px}
+dialog::backdrop{background:#26221999}
+dialog h3{margin-top:22px;font-size:30px}
+dialog p{font-size:15px}
+label{display:block;font-size:15px;font-weight:bold;margin:16px 0}
+input,select{display:block;width:100%;background:#fffef8;border:1px solid #cfc7b8;border-radius:8px;color:inherit;font:16px Arial;margin-top:5px;padding:12px}
+dialog .pill{width:100%;margin-top:14px}
+#close{font-size:25px}
+#preview{white-space:pre-line;margin:20px 0}
+@media(max-width:980px){
+nav{gap:22px}.actions{gap:18px}.red{font-size:15px;padding:0 18px}.notice{font-size:14px;bottom:2%;padding:12px}.hero p{font-size:17px}.wrap{width:90%}
+}
+@media(max-width:760px){
+header{height:78px}nav{display:none}.logo{font-size:29px}.logo svg{width:34px}header .pill{font-size:14px;height:41px;padding:0 16px}
+.hero,#members,.steps{grid-template-columns:1fr;gap:36px}
+.hero{text-align:center;padding:43px 0 54px}.actions,.label{justify-content:center}
+h1{font-size:clamp(54px,14.4vw,85px);margin:19px 0 20px}
+.hero p{margin:auto}.label{letter-spacing:1px;font-size:10px}
+.actions{margin-top:24px;gap:15px}.actions a{font-size:13px}.red{height:50px;gap:10px}
+.art{width:100%;margin:auto;max-width:485px}.notice{right:1%;font-size:12px;gap:8px}.check{width:30px;height:30px;font-size:18px}
+article+article{border:none}section{padding:54px 0}
+}
+</style>
+<header class="wrap">
+<a class="logo" href="#"><svg viewBox="0 0 48 44" fill="#bd4928"><path d="M1 21a23 23 0 0 0 46 0M21 0q-1 6-7 11t0 8q-1-3 5-7T21 0M29 2q2 5-5 10t0 7q-1-2 5-5t0-12M36 8q1 2-3 6t1 5q-1-1 3-4t-1-7"/></svg>Kilnly</a>
+<nav><a href="#how">How it works</a><a href="#members">For members</a><a href="#faq">FAQ</a></nav>
+<button class="pill demo">Open demo <span>↗</span></button>
+</header>
+<main>
+<div class="hero wrap">
+<div>
+<div class="label"><svg viewBox="0 0 32 32" stroke="currentColor" stroke-width="2.6"><path d="M16 1v30M1 16h30M5 5l22 22M5 27 27 5M10 2l12 28M2 10l28 12M2 22 30 10M10 30 22 2"/></svg>For shared pottery studios</div>
+<h1>Less admin.<br><em>More clay.</em></h1>
+<p>Plan kiln firings, track pieces, and let members know when their work is ready to pick up.</p>
+<div class="actions"><button class="pill red demo">Plan a firing <span>→</span></button><a href="#how">See how it works ↓</a></div>
+</div>
+<div class="art">
+<svg viewBox="0 0 640 520" role="img" aria-label="Hand-painted pottery with olive branches, a terracotta vase, and a blue-striped bowl">
+<defs>
+<filter id="rough" x="-6%" y="-6%" width="112%" height="112%">
+<feTurbulence baseFrequency=".095" numOctaves="3" result="w"/>
+<feDisplacementMap in="SourceGraphic" in2="w" scale="4" result="art"/>
+<feTurbulence baseFrequency=".51" numOctaves="4" stitchTiles="stitch" result="n"/>
+<feColorMatrix values="0 0 0 0 .25 0 0 0 0 .16 0 0 0 0 .06 2 0 0 0 -.83" in="n" result="dark"/>
+<feComposite in="dark" in2="art" operator="atop" result="speck"/>
+<feColorMatrix values="0 0 0 0 1 0 0 0 0 .94 0 0 0 0 .82 0 2 0 0 -.92" in="n"/>
+<feComposite in2="speck" operator="atop"/>
+</filter>
+<path id="bowl" d="M49 355Q55 446 166 468L170 484Q216 492 260 484L266 468Q363 442 374 355Z"/>
+<clipPath id="cut"><use href="#bowl"/></clipPath>
+<path id="leaf" d="M0 0Q-25-49 10-98Q30-40 0 0"/>
+<path id="spark" d="M0-29Q2-2 21 0Q3 3 0 29Q-3 2-22 0Q-2-2 0-29"/>
+</defs>
+<g filter="url(#rough)">
+<path fill="#e1cfaf" d="M9 452q80-38 314-32t304 30q-5 32-297 44T9 452"/>
+<g fill="#4a5734">
+<path fill="none" stroke="#424c30" stroke-width="4" d="M422 202Q442 94 584 39M448 188Q534 98 612 124M423 197Q414 72 346 15"/>
+<use href="#leaf" transform="translate(455 126) rotate(-6)"/>
+<use href="#leaf" transform="translate(486 96) rotate(13) scale(.91)"/>
+<use href="#leaf" transform="translate(527 72) rotate(55) scale(.97)"/>
+<use href="#leaf" transform="translate(491 92) rotate(83) scale(.77)"/>
+<use href="#leaf" transform="translate(531 134) rotate(113) scale(.88)"/>
+<use href="#leaf" transform="translate(545 129) rotate(81) scale(.86)"/>
+<use href="#leaf" transform="translate(405 120) rotate(-55)"/>
+<use href="#leaf" transform="translate(394 83) rotate(-34)"/>
+<use href="#leaf" transform="translate(400 93) rotate(-4) scale(.88)"/>
+</g>
+<path fill="#d76035" d="M367 149q49-10 110 0l-4 74c10 36 96 37 96 139q0 52-67 93q-80 14-168-2q-80-48-62-124c13-71 88-76 96-108Z"/>
+<path fill="#aa3b21" d="M461 153l16-4-4 74c10 36 96 37 96 139q0 52-67 93l-63 2q136-105 33-200q-20-20-11-104"/>
+<path fill="#863418" d="M367 149q55-12 110 0q-49 10-110 0"/>
+<path stroke="#f8c08f" stroke-width="7" fill="none" d="M368 177q54 8 108 0M368 193q54 8 107 0"/>
+<g fill="#234698">
+<path d="M114 227C8 186 28 320 117 313L110 289C55 291 55 221 112 251Z"/>
+<path d="M96 204Q165 185 292 209L272 332Q191 352 115 328Z"/>
+</g>
+<path fill="#152953" d="M96 204Q167 182 292 209Q220 225 96 204"/>
+<path fill="none" stroke="#fcdfad" stroke-width="11" d="M109 267q24-62 45 4t45 0t45 3t24 5"/>
+<path fill="#d3964e" d="M84 316Q195 342 342 307Q332 390 216 397Q104 403 84 316"/>
+<path fill="#955928" d="M84 316Q187 290 342 307Q252 350 84 316"/>
+<use href="#bowl" fill="#f3d9aa"/>
+<g clip-path="url(#cut)" fill="none" stroke="#214799" stroke-width="19">
+<path d="M60 350Q72 423 116 466M104 351Q112 427 151 469M149 356Q153 427 181 471M194 356L205 473M240 357L230 475M284 353Q277 433 256 470M326 359Q311 432 283 469M365 357Q354 423 319 462"/>
+<path stroke="#b1673e" stroke-width="20" d="M146 482h127"/>
+</g>
+<path fill="#bf9266" stroke="#244489" stroke-width="8" d="M49 355C63 327 357 333 374 355Q230 395 49 355"/>
+<path fill="#efd5a1" d="M80 357Q226 340 350 357Q229 380 80 357"/>
+<g fill="#cf552b"><use href="#spark" transform="translate(175 91)"/><use href="#spark" transform="translate(218 126) scale(.55)"/></g>
+<g stroke="#29281e" stroke-width="5" stroke-linecap="round"><path d="M33 176l33 18M75 143l15 33M596 253l26-18M573 226l12-30"/></g>
+</g></svg>
+<div class="notice"><div class="check">✓</div><div><b>Ready for pickup!</b><small>3 pieces · Glaze firing #42</small></div></div>
+</div></div>
+<section id="how"><div class="wrap"><h2>How it works</h2>
+<div class="steps">
+<article><svg viewBox="0 0 100 80" fill="none" stroke="#c6502a" stroke-width="5" transform="rotate(-7)"><path d="M12 14H88V74H12ZM12 32H88M30 4V22M70 4V22M23 47H32M45 47H54M66 47H75M23 61H32M45 61H54"/></svg><h3>Plan a firing</h3><p>Choose a date and set the firing type for your next kiln load.</p></article>
+<article><svg viewBox="0 0 100 80" fill="#28488b"><path d="M5 38H95Q89 66 64 69V75H36V69Q12 65 5 38M27 5H65V11Q94 5 86 23Q81 32 65 29V33H27ZM65 17V23Q92 20 65 17"/></svg><h3>Log the pieces</h3><p>Record how many pieces belong to each member in the load.</p></article>
+<article><svg viewBox="0 0 100 80" fill="none" stroke="#4a5734" stroke-width="5" transform="rotate(8)"><path d="M8 13H92V70H8ZM8 14L50 47L92 14M8 70L40 40M92 70L60 40"/></svg><h3>Notify members</h3><p>Once the kiln has cooled, mark the load ready to send pickup emails.</p></article>
+</div></div></section>
+<section class="wrap" id="members"><div><h2>Save members a trip.</h2><p>Members get a pickup email when their work is ready. They can check their inbox before heading to the studio.</p><button class="pill demo">Try the demo <span>↗</span></button></div>
+<div class="note"><b>From Kilnly</b><h3>Your pieces are ready!</h3><p>Hi Jules, your 3 pieces from glaze firing #42 are ready to pick up. Stop by during studio hours to collect your work.</p></div></section>
+<section class="wrap" id="faq"><h2>FAQ</h2>
+<details><summary>Can I plan both bisque and glaze firings?</summary><p>Yes. Choose bisque or glaze when you schedule each firing.</p></details>
+<details><summary>Do members need an account?</summary><p>No. Pickup notices go directly to their email.</p></details>
+<details><summary>Does the demo send emails?</summary><p>No. You can try scheduling a load and preview a pickup email using sample studio data. Everything resets when you refresh the page.</p></details>
+</section>
+</main>
+<footer class="wrap"><strong>Kilnly</strong><a href="#">Back to top ↑</a></footer>
+<dialog>
+<div class="row"><strong class="label">Studio demo · #43</strong><button id="close" aria-label="Close">×</button></div>
+<form><h3>Plan a firing</h3><p>Try a sample load. No emails will be sent.</p>
+<label>Firing date<input type="date" required></label>
+<label>Firing type<select><option>Glaze</option><option>Bisque</option></select></label>
+<label>Member<select><option>Jules</option><option>Alex</option><option>Robin</option></select></label>
+<label>Pieces<input type="number" min="1" max="999" value="3" required></label>
+<button class="pill red">Schedule firing →</button></form>
+<div hidden id="result"><h3 id="status"></h3><p id="preview"></p><button id="next" class="pill red"></button><button id="edit" class="pill">Edit load</button></div>
+</dialog>
+<script>
+const $=q=>document.querySelector(q),dialog=$('dialog'),form=$('form'),[date,type,member,count]=form.elements
+date.valueAsDate=new Date(Date.now()-new Date().getTimezoneOffset()*60000)
+date.min=date.value
+document.querySelectorAll('.demo').forEach(b=>b.onclick=()=>dialog.showModal())
+$('#close').onclick=()=>dialog.close()
+$('#edit').onclick=()=>{form.hidden=false;$('#result').hidden=true}
+form.onsubmit=e=>{
+ e.preventDefault()
+ form.hidden=true;$('#result').hidden=false
+ const pieces=count.valueAsNumber===1?'1 piece':count.valueAsNumber+' pieces'
+ $('#status').textContent=type.value+' firing scheduled'
+ $('#preview').textContent=date.valueAsDate.toLocaleDateString('en-US',{dateStyle:'long',timeZone:'UTC'})+' · '+member.value+' · '+pieces+'\n\nSkip ahead to when the kiln is cool and the pieces are on the pickup shelf.'
+ const next=$('#next')
+ next.textContent='Mark ready & preview email'
+ next.onclick=()=>{
+ $('#status').textContent='Pickup email preview'
+ $('#preview').textContent='Hi '+member.value+', your '+pieces+' from '+type.value.toLowerCase()+' firing #43 '+(count.valueAsNumber===1?'is':'are')+' ready to pick up. Stop by during studio hours to collect your work.\n\nDemo only. No email was sent.'
+ next.textContent='Done'
+ next.onclick=()=>{dialog.close();$('#edit').click()}
+ }
+}
+</script>
+</html>

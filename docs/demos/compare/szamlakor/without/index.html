@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="hu">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Számlakör – Online számlázó kisvállalkozásoknak</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#221c2b;--red:#ff7052;--cream:#fff9ee;--mint:#a7e8c9;--purple:#c7b5ff;--gold:#ffda64}
+html{scroll-behavior:smooth;scroll-padding-top:35px}
+body{margin:0;color:var(--ink);background:var(--cream);font:17px/1.5 Arial,sans-serif}
+a,button{color:inherit;text-decoration:none;cursor:pointer;font:inherit;font-weight:700}
+button{border:none;background:none;padding:0}
+.wrap{width:min(1190px,88%);margin:auto}
+header,nav,.actions,.logo,.btn,footer .wrap{display:flex;align-items:center}
+header,footer .wrap{justify-content:space-between}
+header{height:100px}
+.logo{gap:9px;letter-spacing:-1.6px;font-size:29px;font-weight:900}
+.logo svg{width:39px}
+nav{gap:43px;font-size:16px}
+nav a:hover,footer a:hover{text-decoration:underline;text-underline-offset:6px}
+.btn{justify-content:center;gap:14px;border:2px solid;border-radius:12px;padding:15px 24px;background:var(--red);box-shadow:3px 4px var(--ink);transition:.16s}
+.btn:hover{box-shadow:1px 2px var(--ink);transform:translate(2px,2px)}
+header .btn{font-size:16px;padding:10px 20px;background:#fffdf9;box-shadow:2px 3px}
+.btn svg{width:22px}
+.hero{display:grid;grid-template-columns:50% 50%;align-items:center;padding:35px 0 74px}
+.eyebrow{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:bold}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(48px,6.45vw,88px);line-height:1.02;letter-spacing:-.058em;margin:23px 0 36px}
+em{display:inline-block;font-style:normal;position:relative;color:#ed5636}
+em svg{position:absolute;width:96%;left:0;top:97%}
+.copy>p{font-size:clamp(18px,1.56vw,21px);line-height:1.53;max-width:480px;color:#49434c;letter-spacing:-.3px}
+.actions{gap:28px;margin:32px 0 21px}
+.play,.note{display:flex;align-items:center;gap:9px}
+.play{font-size:16px}
+.play:hover{text-decoration:underline}
+.note{font-size:14px;color:#514856}
+.art{width:105%;margin-left:-1%;display:block}
+section{padding:80px 0;border-top:2px solid}
+#funkciok{background:#fff}
+h2{text-align:center;font-size:clamp(35px,3.8vw,56px);letter-spacing:-.06em;line-height:1.09}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:45px}
+article,.plan{padding:34px;border:2px solid;border-radius:22px;background:#e4dcff;box-shadow:4px 5px}
+article:nth-child(2){background:#ffedab}
+article:last-child{background:#c9f3dc}
+article svg{width:72px;margin-bottom:25px;stroke:currentColor;fill:white;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+h3{font-size:26px;letter-spacing:-1px;margin-bottom:10px}
+.plan{max-width:710px;margin:38px auto 0;background:white;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.plan strong{display:block;font-size:32px;letter-spacing:-1.2px}
+#gyik{background:#e5ddff}
+details{max-width:735px;border-bottom:1.5px solid;margin:auto}
+details:first-of-type{margin-top:30px}
+summary{cursor:pointer;list-style:none;padding:22px 0;display:flex;justify-content:space-between;font-size:20px;font-weight:bold;gap:15px}
+summary:after{content:'+'}
+details[open] summary:after{content:'−'}
+details p{padding:0 20px 22px 0}
+footer{padding:35px 0}
+dialog{background:var(--cream);border:2px solid;border-radius:22px;width:min(480px,94%);padding:34px;color:inherit;box-shadow:5px 6px}
+dialog::backdrop{background:#21162bb3}
+.close{position:absolute;right:16px;top:9px;font-size:27px}
+input{display:block;width:100%;border:1.5px solid;border-radius:8px;font:inherit;padding:9px;color:inherit;margin:4px 0 16px}
+label,dialog small{font-size:14px}
+dialog .btn{margin:20px auto 10px;width:100%}
+dialog small{display:block;text-align:center}
+.paper{background:white;border:2px solid;border-radius:12px;padding:20px;overflow-wrap:anywhere}
+.paper p{margin:18px 0}
+@media(max-width:1050px){
+.actions{gap:18px}.actions .btn{padding:13px;font-size:16px}.play{font-size:14px}
+article{padding:23px}.hero{padding-top:55px}
+}
+@media(max-width:870px){
+.hero{display:block;padding:53px 0 40px}.copy{max-width:580px;text-align:center;margin:auto}
+.eyebrow,.actions,.note{justify-content:center}.copy>p{margin:auto}
+.art{width:100%;max-width:565px;margin:35px auto 0}
+h1{font-size:clamp(42px,10.9vw,76px)}
+nav{gap:20px}.cards{grid-template-columns:1fr;max-width:540px;margin:32px auto}
+section{padding:60px 0}
+}
+@media(max-width:680px){
+header{height:auto;flex-wrap:wrap;padding-top:20px}
+.logo{font-size:23px;gap:5px}.logo svg{width:31px}
+nav{order:3;justify-content:center;width:100%;padding-top:22px;font-size:14px;gap:29px}
+header .btn{font-size:14px;padding:8px 12px;gap:7px}
+.hero{padding-top:42px}
+.eyebrow{font-size:13px}
+h1{margin:18px 0 26px}.actions{flex-direction:column;margin:25px 0 14px;gap:21px}
+.actions .btn{padding:14px 26px;font-size:17px}
+.note{font-size:12px}.plan{flex-direction:column;text-align:center;padding:24px}
+.art{width:110%;margin-left:-5%}footer .wrap{font-size:14px}
+}
+@media print{body>*:not(dialog),dialog button{display:none!important}dialog[open]{box-shadow:none;border:0;width:100%;position:static}}
+</style>
+<svg style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<g id="mark" stroke="#221c2b" stroke-width="2.2"><circle cx="21" cy="21" r="19" fill="#ff7052"/><path d="M10 15h18l-5 5H10zm4 8h18v5H9z" fill="#fff9ee" stroke="none"/></g>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<path id="star" d="M0-29Q3-3 23 0Q3 3 0 29Q-3 3-23 0Q-3-3 0-29Z"/>
+</defs></svg>
+<header class="wrap" id="top">
+<a class="logo" href="#top"><svg viewBox="0 0 42 42"><use href="#mark"/></svg>Számlakör</a>
+<nav><a href="#funkciok">Funkciók</a><a href="#arak">Árak</a><a href="#gyik">GYIK</a></nav>
+<button class="btn" onclick="start()">Kipróbálom <svg viewBox="0 0 24 24"><use href="#arrow" width="22" height="22"/></svg></button>
+</header>
+<main>
+<div class="hero wrap">
+<div class="copy">
+<div class="eyebrow"><svg width="26" height="26" viewBox="0 0 28 28"><path d="M14 1v26M1 14h26M5 5l18 18M5 23 23 5" stroke="#ed5636" stroke-width="4"/></svg>Online számlázó kisvállalkozásoknak</div>
+<h1>Számlázz pár<br><em>kattintással.<svg viewBox="0 0 480 20"><path d="M5 17Q192 -7 475 10Q483 12 474 14Q182 7 6 20Z" fill="#ff7052"/></svg></em></h1>
+<p>Állíts ki számlát, küldd el az ügyfelednek, és kövesd a fizetéseket egy helyen. A Számlakörrel több időd marad a vállalkozásodra.</p>
+<div class="actions">
+<button class="btn" onclick="start()">Ingyen kipróbálom <svg viewBox="0 0 24 24"><use href="#arrow"/></svg></button>
+<a class="play" href="#funkciok"><svg width="25" height="25" viewBox="0 0 26 26"><circle cx="13" cy="13" r="12" fill="white" stroke="currentColor" stroke-width="2"/><path d="M8 11l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg>Hogyan működik?</a></div>
+<div class="note"><svg width="18" height="18"><path d="M2 9l5 5 9-10" fill="none" stroke="currentColor" stroke-width="2"/></svg>Regisztráció és bankkártya nélkül</div>
+</div>
+<svg class="art" viewBox="0 0 610 540" role="img" aria-label="Elküldött számla 127 000 forintról" stroke="#221c2b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="#221c2b">
+<path fill="#c7b5ff" stroke="none" d="M85 189C-12 81 142-9 225 70C270-40 427-9 430 84C548 10 616 140 527 215C661 245 612 400 510 379C561 514 433 544 373 470C320 592 182 523 204 443C94 518 6 414 87 339C-20 334-20 214 85 189"/>
+<g transform="translate(165 36) rotate(7)">
+<rect x="7" y="7" width="335" height="421" rx="17"/>
+<rect width="335" height="421" rx="17" fill="#fff"/>
+<g stroke="none" font-size="15">
+<text x="29" y="59" font-size="34" font-weight="bold" letter-spacing="-2">Számla</text>
+<text x="30" y="84">SZK-2026-042</text>
+<use href="#mark" x="228" y="30"/>
+<text x="30" y="145" font-size="13">Vevő</text>
+<text x="30" y="169" font-weight="bold" font-size="18">Kisliget Kft.</text>
+<text x="30" y="231">Arculattervezés</text><text x="305" y="231" text-anchor="end">100 000 Ft</text>
+<text x="30" y="267">ÁFA (27%)</text><text x="305" y="267" text-anchor="end">27 000 Ft</text>
+<rect x="22" y="303" width="291" height="65" rx="9" fill="#fff0b7"/>
+<text x="36" y="342" font-weight="bold">Összesen</text><text x="299" y="345" text-anchor="end" font-size="26" font-weight="bold" letter-spacing="-1">127 000 Ft</text>
+</g>
+<path d="M30 109H305M30 194H305" stroke-width="1.7"/>
+<path d="M30 392H305" stroke-width="2" stroke-dasharray="6 7"/>
+</g>
+<use href="#star" x="99" y="70" fill="#ffda64"/>
+<use href="#star" transform="translate(571 239) scale(.7)" fill="#fff"/>
+<path d="M68 291C-3 247 13 182 61 200C106 217 50 265 42 210Q32 153 126 148L103 134M126 148L106 170" fill="none" stroke-width="4"/>
+<g transform="translate(24 376) rotate(-6)">
+<rect x="5" y="6" width="241" height="73" rx="37"/>
+<rect width="241" height="73" rx="37" fill="#a7e8c9"/>
+<circle cx="39" cy="36" r="19" fill="white"/>
+<path d="M30 36l7 7 12-14" fill="none" stroke-width="4"/>
+<text x="71" y="43" font-weight="bold" font-size="19" letter-spacing="-.6" stroke="none">Számla elküldve!</text></g>
+<g transform="translate(505 118) rotate(14)">
+<path fill="#ffda64" d="M0-76L15-58L38-66L42-42L66-38L58-15L76 0L58 15L66 38L42 42L38 66L15 58L0 76L-15 58L-38 66L-42 42L-66 38L-58 15L-76 0L-58-15L-66-38L-42-42L-38-66L-15-58Z"/>
+<ellipse cx="-15" cy="-12" rx="4" ry="12"/><ellipse cx="15" cy="-12" rx="4" ry="12"/>
+<path d="M-30 6C-22 40 22 40 30 6M-35 9l10-6M25 3l10 6" fill="none" stroke-width="4"/>
+</g>
+<g transform="translate(438 394) rotate(14)" stroke-width="4">
+<path d="M6 6L34 111L52 76L87 111L108 90L72 55L108 39Z"/>
+<path d="M0 0L28 105L46 70L81 105L102 84L66 49L102 33Z" fill="#ff7052"/>
+<path d="M-8-9l-16-16M-12 10l-18 4M10-9l5-21"/>
+</g></svg>
+</div>
+<section id="funkciok"><div class="wrap">
+<h2>A számlától a fizetésig</h2>
+<div class="cards">
+<article><svg viewBox="0 0 72 72"><g transform="rotate(-9 36 36)"><rect x="12" y="6" width="44" height="60" rx="5"/><path d="M22 20h24M22 31h17M22 42h10"/><path fill="#ffda64" d="M34 57l3-12 23-22 8 8-23 23z"/></g></svg><h3>Írd meg a számlát</h3><p>Válaszd ki az ügyfelet, add meg a tételeket, és a Számlakör kiszámolja a végösszeget.</p></article>
+<article><svg viewBox="0 0 72 72"><path d="M3 27L68 5 49 65 32 46 20 57 19 36Z"/><path fill="#ff7052" d="M19 36L68 5 27 41 20 57Z"/><path d="M27 41l5 5"/></svg><h3>Küldd el e-mailben</h3><p>Az elkészült számlát egy kattintással elküldheted közvetlenül a Számlakörből.</p></article>
+<article><svg viewBox="0 0 72 72"><circle cx="38" cy="38" r="30" fill="#221c2b"/><circle cx="34" cy="34" r="30"/><path fill="#a7e8c9" d="M14 35l8-8 9 9 16-18 8 8-24 26Z"/></svg><h3>Kövesd a fizetést</h3><p>Jelöld a beérkezett utalásokat, és nézd meg, melyik ügyfelednek kell még fizetési emlékeztetőt küldened.</p></article>
+</div></div></section>
+<section id="arak"><div class="wrap"><h2>Próbáld ki ingyen</h2><div class="plan"><div><strong>0 Ft</strong>Mintaszámla készítése és mentése PDF-ben</div><button class="btn" onclick="start()">Kipróbálom</button></div></div></section>
+<section id="gyik"><div class="wrap"><h2>Gyakori kérdések</h2>
+<details><summary>Kell regisztrálnom a kipróbáláshoz?</summary><p>Nem. A mintaszámlát azonnal elkészítheted a böngésződben. Az adatokat nem küldjük el szerverre.</p></details>
+<details><summary>Használhatom a mintát valódi számlaként?</summary><p>Nem. A bemutatóban készült minta nem minősül számlának, és nem kerül be a NAV rendszerébe.</p></details>
+<details><summary>Hogyan menthetem el a mintát?</summary><p>Az előnézetben kattints a Nyomtatás gombra, majd a nyomtatók közül válaszd a mentést PDF-ként.</p></details>
+</div></section></main>
+<footer><div class="wrap"><a class="logo" href="#top"><svg viewBox="0 0 42 42"><use href="#mark"/></svg>Számlakör</a><a href="#top">Vissza fel ↑</a></div></footer>
+<dialog id="demo" aria-label="Mintaszámla">
+<button class="close" aria-label="Bezárás" onclick="demo.close()">×</button>
+<form id="edit"><h3>Mintaszámla</h3>
+<label>Vevő<input required maxlength="60" value="Kisliget Kft."></label>
+<label>Tétel<input required maxlength="80" value="Arculattervezés"></label>
+<label>Nettó összeg (Ft)<input type="number" required min="1" max="999999999" value="100000"></label>
+<button class="btn">Előnézet →</button></form>
+<div id="preview" hidden><div class="paper"><h3>Mintaszámla</h3><b></b><p></p><div></div><h3></h3></div>
+<button class="btn" onclick="print()">Nyomtatás</button><button onclick="start()">← Szerkesztés</button></div>
+<small>A minta nem minősül számlának.</small></dialog>
+<script>
+function start(){edit.hidden=false;preview.hidden=true;demo.showModal()}
+edit.onsubmit=e=>{
+e.preventDefault()
+let [buyer,item,n]=Array.from(edit.elements,x=>x.value)
+let vat=Math.round(n*.27),ft=x=>Number(x).toLocaleString('hu-HU')+' Ft'
+let cells=preview.firstElementChild.children
+cells[1].textContent=buyer
+cells[2].textContent=item+' · '+ft(n)
+cells[3].textContent='ÁFA (27%) '+ft(vat)
+cells[4].textContent='Összesen '+ft(+n+vat)
+edit.hidden=true;preview.hidden=false
+}
+</script>
+</html>

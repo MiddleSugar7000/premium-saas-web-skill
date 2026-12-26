@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en" data-volume="quiet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flowpilot — AI agents for team follow-ups</title>
+<style>
+:root{--ink:#101729;--paper:#fff;--blue:#2456ea;--grey:#545e72;--line:#dde3ef;--ease:cubic-bezier(.22,1,.36,1);--space:24px;--radius:16px;--size:clamp(54px,6.65vw,112px)}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 "Segoe UI",Arial,sans-serif}
+html{scroll-behavior:smooth}
+a{text-decoration:none;color:inherit}
+button,input{font:inherit;color:inherit}
+button,a{cursor:pointer;transition:background .16s,color .16s,border-color .16s}
+button{border:none;background:none;padding:0}
+a:hover,button:hover{color:var(--blue)}
+nav,footer,.wrap{width:min(88%,1280px);margin:auto}
+nav,footer,.brand,.cta,.row,.actions{display:flex;align-items:center}
+nav,footer{justify-content:space-between;height:88px;font-weight:500;font-size:15px}
+.brand{min-height:44px;font-size:26px;font-weight:700;letter-spacing:-1.3px;gap:8px}
+.brand svg{color:var(--blue);width:36px;height:36px}
+nav .row{gap:36px}
+.cta{justify-content:center;gap:10px;font-weight:600;letter-spacing:-.02em;color:white;background:var(--blue);box-shadow:inset 0 2px 3px #ffffff38,0 2px 4px #14358522;border:1px solid #1346ce;padding:13px 23px;border-radius:99px}
+.cta:hover{background:#1544c8;color:white}
+nav .cta{background:#111829;border-color:#0a1020;padding:9px 18px}
+nav .cta:hover{background:#323b51}
+header{text-align:center;padding:clamp(56px,6vw,112px) 18px 0}
+h1,h2{font-weight:600;line-height:1.04;letter-spacing:-.065em;margin:0;text-wrap:balance}
+h1{font-size:var(--size);animation:appear .72s var(--ease)}
+em{font:italic 1.07em/.98 Georgia,serif;color:var(--blue);letter-spacing:-.065em}
+p{margin:0;color:var(--grey)}
+header p{font-size:clamp(18px,1.48vw,24px);max-width:31em;letter-spacing:-.022em;margin:24px auto 28px;text-wrap:balance}
+.actions{justify-content:center;gap:24px;animation:appear .7s .08s var(--ease) backwards}
+.actions a{font-weight:500;display:flex;gap:8px;align-items:center}
+.actions button{min-width:169px}
+@keyframes appear{from{opacity:0;transform:translateY(12px)}}
+#demo{position:relative;isolation:isolate;padding:42px 0 34px;background:linear-gradient(white,#f3f7ff 60%,#f7faff);border-bottom:1px solid var(--line);animation:appear .85s .14s var(--ease) backwards}
+#demo:before{content:"";position:absolute;inset:0;background:radial-gradient(#9fb9ea83 1px,transparent 1.2px) center/20px 20px;mask-image:linear-gradient(transparent,black 25%,black 80%,transparent);z-index:-1}
+.map{width:min(86%,1240px);margin:auto;position:relative;height:336px;display:grid;grid-template-columns:29% 42% 29%;grid-template-rows:1fr 1fr;align-items:center;gap:0}
+.routes{position:absolute;width:100%;height:100%;z-index:-1;overflow:visible}
+.routes path{fill:none;stroke:#85a9fc;stroke-width:2;vector-effect:non-scaling-stroke}
+.routes .motion{stroke:#275df6;stroke-width:3;stroke-dasharray:10 90;animation:travel 2.4s linear 1 forwards}
+@keyframes travel{from{stroke-dashoffset:11}to{stroke-dashoffset:-100}}
+.card{background:white;border:1px solid #dfe5f1;border-radius:var(--radius);box-shadow:0 12px 30px -12px #29498725,0 3px 6px #34456c08,0 0 0 4px #ffffff83;padding:20px 22px;position:relative;font-size:15px;letter-spacing:-.015em}
+.card:before{content:"";position:absolute;width:9px;height:9px;border-radius:50%;border:2px solid #729bfd;background:white;left:-7px;top:calc(50% - 6px)}
+.in{grid-row:span 2}
+.in:before{right:-7px;left:auto}
+.card svg{width:24px;height:24px}
+.row{gap:10px}
+.row b{font-size:16px;font-weight:600}
+small{font-size:13px;color:var(--grey);margin-left:auto}
+.card p{margin-top:11px;overflow-wrap:anywhere}
+.card strong{display:block;margin:10px 0 3px;font-weight:600;overflow-wrap:anywhere}
+.card strong+p{margin:0}
+.agent{grid-row:span 2;display:grid;place-items:center;position:relative}
+.engine{display:grid;place-items:center;width:116px;height:116px;border-radius:30%;background:linear-gradient(150deg,#6eabff,#2e67ff 50%,#1440da);border:1px solid #285fec;box-shadow:inset 0 3px 6px #fff8,0 5px 0 #123ecb,0 12px 28px #164ed654;position:relative;color:white}
+.engine svg{width:70%;height:70%}
+.engine:before,.engine:after{content:"";position:absolute;inset:-22px;border:1px solid #c1d5ff;background:#e4eeffcd;border-radius:50%;z-index:-1}
+.engine:after{inset:-44px;background:transparent;border:1.5px dashed #abc4ff}
+.agent b{position:absolute;top:calc(100% + 56px);font-size:17px;font-weight:600;letter-spacing:-.025em}
+#note{text-align:center;font-size:14px;margin-top:16px}
+.done .out small{color:#14744f}
+.wrap{padding:112px 0;display:grid;grid-template-columns:42% 1fr;gap:7%}
+h2{font-size:clamp(40px,4vw,70px)}
+.wrap p{margin:20px 0;max-width:390px;font-size:18px}
+#examples button{width:100%;text-align:left;padding:22px 0;border-bottom:1px solid var(--line);display:flex;align-items:center;font-size:21px;font-weight:600;letter-spacing:-.025em}
+#examples button:first-child{border-top:1px solid var(--line)}
+#examples small{display:block;font-weight:400;font-size:16px;letter-spacing:0;margin-top:4px}
+#examples i{margin-left:auto;font-style:normal;color:var(--blue)}
+#build{background:#f3f7ff}
+form{display:grid;gap:18px}
+label{font-weight:600}
+input{display:block;width:100%;border:1px solid #cbd4e4;border-radius:10px;padding:11px 15px;margin-top:6px;font-weight:400}
+form button{justify-self:start}
+@media(max-width:1020px){
+.map{width:93%;grid-template-columns:31% 38% 31%}
+.card{padding:12px;font-size:14px}
+.engine{width:92px;height:92px}
+}
+@media(max-width:740px){
+nav,footer{height:74px;width:90%}
+nav .row{display:none}
+.brand{font-size:22px;gap:4px}
+.brand svg{width:30px}
+nav .cta{min-height:44px;font-size:13px;padding:9px 14px}
+header{padding-top:46px}
+h1{font-size:clamp(43px,11.9vw,66px)}
+header p{font-size:17px;margin:18px auto 24px}
+.actions{gap:16px;font-size:14px}
+.actions button{min-width:138px;padding:12px 16px}
+.routes,.card:before{display:none}
+.map{display:flex;flex-direction:column;height:auto;gap:26px;width:min(87%,400px)}
+.map:before{content:"";position:absolute;inset:0 50%;border-left:2px solid #89acff;z-index:-1}
+.card{width:100%;padding:16px 18px}
+.agent{display:flex;justify-content:center;gap:14px;background:#edf4ff;border:1px solid #c9daff;padding:9px 20px 9px 10px;border-radius:99px}
+.engine{width:46px;height:46px;box-shadow:inset 0 3px 6px #fff8,0 2px 0 #123ecb}
+.agent b{position:static}
+.engine:before,.engine:after{display:none}
+.wrap{display:block;padding:68px 0}
+.wrap p{margin-bottom:30px;font-size:16px}
+#examples button{font-size:19px;gap:14px}
+#examples small{font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="wing" viewBox="0 0 40 40"><path fill="currentColor" d="M1 12 39 2 24 38 17 23 32 9 13 20ZM9 23l4 2-9 9zm6 4 2 4-9 6z"/></symbol>
+<symbol id="arm"><path d="M10 10H6a4 4 0 1 1 4-4Z"/><rect x="12" width="8" height="20" rx="4"/></symbol>
+</svg>
+<nav>
+<a class="brand" href="#"><svg><use href="#wing"/></svg>Flowpilot</a>
+<div class="row"><a href="#demo">How it works</a><a href="#examples">Use cases</a></div>
+<a class="cta" href="#build">Build a workflow <span>↗</span></a>
+</nav>
+<main>
+<header>
+<h1>Put follow-ups on <em>autopilot.</em></h1>
+<p>Flowpilot’s AI agents turn Slack conversations into Notion tasks and Gmail drafts for your team.</p>
+<div class="actions">
+<button class="cta" id="run"><svg width="14" height="14" viewBox="0 0 14 14"><path fill="currentColor" d="M2 1Q2 0 3 0L13 6Q14 7 13 8L3 14Q2 14 2 13Z"/></svg><span>Run demo</span></button>
+<a href="#examples">Use cases <span>↓</span></a>
+</div>
+</header>
+<section id="demo" data-subject aria-label="Sample workflow">
+<div class="map">
+<svg class="routes" viewBox="0 0 1000 336" preserveAspectRatio="none" aria-hidden="true">
+<path pathLength="100" d="M275 168H500 C610 168 560 84 660 84H730"/>
+<path pathLength="100" d="M275 168H500 C610 168 560 252 660 252H730"/>
+</svg>
+<div class="card in">
+<div class="row"><svg viewBox="0 0 44 44" aria-label="Slack"><use href="#arm" fill="#36c5f0"/><use href="#arm" transform="rotate(90 22 22)" fill="#2eb67d"/><use href="#arm" transform="rotate(180 22 22)" fill="#ecb22e"/><use href="#arm" transform="rotate(270 22 22)" fill="#e01e5a"/></svg><b id="channel"># design</b><small>9:41 AM</small></div>
+<p id="source">“Can you send Lena the homepage mockups by Friday?”</p>
+</div>
+<div class="agent"><div class="engine"><svg><use href="#wing"/></svg></div><b id="state">Follow-up agent</b></div>
+<div class="card out">
+<div class="row"><svg viewBox="0 0 32 34" aria-label="Notion"><path d="M1 3 23 1 31 6V31L8 33 1 26Z"/><path fill="white" d="M3 4 23 2 28 6 8 7ZM8 9 29 8V30L8 31Z"/><path d="M10 12 16 11 23 22V12H21V11L27 10V11L25 12V27L22 28 14 15V26H16V27L10 28V27L12 26V13Z"/></svg><b>Notion</b><small>New task</small></div>
+<strong id="task">Send homepage mockups to Lena</strong><p id="due">Due Friday</p>
+</div>
+<div class="card out">
+<div class="row"><svg viewBox="0 0 32 24" aria-label="Gmail"><path fill="#4285f4" d="M0 5 6 9V24H2Q0 24 0 22Z"/><path fill="#34a853" d="M32 5 26 9V24H30Q32 24 32 22Z"/><path fill="#ea4335" d="M6 2 16 10 26 2V10L16 18 6 10Z"/><path fill="#c5221f" d="M0 6V3Q0 -2 6 2V10Z"/><path fill="#fbbc04" d="M32 6V3Q32 -2 26 2V10Z"/></svg><b>Gmail</b><small>Draft</small></div>
+<p id="email">Hi Lena, I’ll send the homepage mockups by Friday.</p>
+</div>
+</div>
+<p id="note" role="status">Interactive demo with sample data</p>
+</section>
+<section class="wrap" id="examples">
+<div><h2>Pick a handoff.</h2><p>Choose a request to see the task and email your agent prepares.</p></div>
+<div>
+<button><span>Design handoff<small>Share homepage mockups with Lena.</small></span><i>↗</i></button>
+<button><span>Sales proposal<small>Get revised pricing to Omar by Tuesday.</small></span><i>↗</i></button>
+<button><span>Client onboarding<small>Send Priya the kickoff agenda.</small></span><i>↗</i></button>
+</div>
+</section>
+<section id="build"><div class="wrap">
+<div><h2>Try your own handoff.</h2><p>Fill in a sample Slack request to preview the workflow. This demo uses templates in your browser. Nothing gets sent or saved.</p></div>
+<form autocomplete="off">
+<label>Who’s waiting?<input required maxlength="15" value="Lena"></label>
+<label>What will you send?<input required maxlength="30" value="homepage mockups"></label>
+<label>By when?<input required maxlength="15" value="Friday"></label>
+<button class="cta">Preview workflow ↑</button>
+</form>
+</div></section>
+</main>
+<footer><a href="#" class="brand"><svg><use href="#wing"/></svg>Flowpilot</a><a href="#">Back to top ↑</a></footer>
+<script>
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],fields=all('input'),motion=!matchMedia('(prefers-reduced-motion: reduce)').matches
+let timers=[],current=['Lena','homepage mockups','Friday']
+function play(values=current){
+timers.forEach(clearTimeout)
+current=values
+const [who,item,day]=values
+fields.forEach((f,i)=>f.value=values[i])
+const swap=(s,t)=>{
+ const el=$(s);el.textContent=t
+ if(motion)el.animate([{opacity:.15},{opacity:1}],{duration:320})
+}
+$('#demo').scrollIntoView({block:'center'})
+$('#demo').classList.remove('done')
+swap('#source','“Can you send '+who+' the '+item+' by '+day+'?”')
+swap('#channel','# '+(['design','sales','clients'][samples.findIndex(x=>x===values)]||'team'))
+swap('#state','Reading Slack…')
+swap('#note','Running a sample workflow…')
+swap('#run span','Run again')
+all('.motion').forEach(el=>el.remove())
+all('.routes path').forEach(el=>{const line=el.cloneNode();line.classList.add('motion');el.after(line)})
+const cards=all('.out')
+cards.forEach(c=>{c.style.transition='opacity .22s';c.style.opacity=.25})
+timers=[setTimeout(()=>{
+swap('#task','Send '+item+' to '+who);swap('#due','Due '+day)
+cards[0].style.opacity=1;swap('#state','Drafting email…')
+},motion?940:0),setTimeout(()=>{
+swap('#email','Hi '+who+', I’ll send the '+item+' by '+day+'.')
+cards[1].style.opacity=1;swap('#state','Follow-up ready')
+$('#demo').classList.add('done')
+swap('#note','Demo complete. No email was sent.')
+},motion?1850:0)]
+}
+const samples=[current,['Omar','revised pricing','Tuesday'],['Priya','kickoff agenda','tomorrow']]
+all('#examples button').forEach((el,i)=>el.onclick=()=>play(samples[i]))
+$('#run').onclick=()=>play()
+$('form').onsubmit=e=>{e.preventDefault();play(fields.map(f=>f.value.trim()))}
+fields.forEach(el=>el.pattern='.*\\S.*')
+</script>
+</html>

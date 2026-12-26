@@ -21,7 +21,7 @@
 
 <link rel="preload" href="fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","name":"premium-saas-web","description":"A free, open-source Agent Skill that teaches AI coding agents to design and build premium websites for SaaS products, AI tools, apps, agencies and portfolios. It works out a concept and a style from the product itself, then checks the finished page in a real browser.","codeRepository":"https://github.com/MiddleSugar7000/premium-saas-web-skill","programmingLanguage":["HTML","CSS","JavaScript","Markdown"],"license":"https://opensource.org/licenses/MIT","author":{"@type":"Person","name":"MiddleSugar7000","url":"https://github.com/MiddleSugar7000"},"keywords":"agent skill, SKILL.md, Claude Code skill, landing page design, AI website design, SaaS landing page, Codex skill, Cursor skill, Antigravity skill","version":"2.0.0","dateModified":"2026-12-26"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is premium-saas-web?","acceptedAnswer":{"@type":"Answer","text":"A free, open-source Agent Skill: a folder of instructions that teaches AI coding agents to design and build websites for software products, apps, agencies and portfolios. It finds a concept and a style in the product itself, then checks the finished page in a real browser."}},{"@type":"Question","name":"Will my page look like one of these six?","acceptedAnswer":{"@type":"Answer","text":"It shouldn’t. The skill works out a new style for each product and is told not to repeat the last one. It does carry seven worked style examples, which it opens when one truly fits or when you ask for it."}},{"@type":"Question","name":"Does it work with my stack?","acceptedAnswer":{"@type":"Answer","text":"Yes. In an existing Next.js, React, Vue, Svelte or Astro project it follows your components and conventions. In an empty folder it writes one HTML file."}},{"@type":"Question","name":"What does a page cost?","acceptedAnswer":{"@type":"Answer","text":"The skill is free, also for client work. Building the six pages above used $2.67 to $3.44 of Claude Opus 5.6 each. Most took 9 to 13 minutes, one took about 27."}},{"@type":"Question","name":"Which agents can use it?","acceptedAnswer":{"@type":"Answer","text":"Any agent that reads the SKILL.md format. There are guides for Claude Code, Codex, Cursor and Antigravity, but so far it has only been tested in Claude Code."}},{"@type":"Question","name":"Will it invent customers or numbers?","acceptedAnswer":{"@type":"Answer","text":"It is told never to. It uses the facts you give, labels sample data, and ends with a list of what it assumed, for you to confirm."}}]}]}
+{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","name":"premium-saas-web","description":"A free, open-source Agent Skill that teaches AI coding agents to design and build premium websites for SaaS products, AI tools, apps, agencies and portfolios. It works out a concept and a style from the product itself, then checks the finished page in a real browser.","codeRepository":"https://github.com/MiddleSugar7000/premium-saas-web-skill","programmingLanguage":["HTML","CSS","JavaScript","Markdown"],"license":"https://opensource.org/licenses/MIT","author":{"@type":"Person","name":"MiddleSugar7000","url":"https://github.com/MiddleSugar7000"},"keywords":"agent skill, SKILL.md, Claude Code skill, landing page design, AI website design, SaaS landing page, Codex skill, Cursor skill, Antigravity skill","version":"2.0.0","dateModified":"2026-12-26"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is premium-saas-web?","acceptedAnswer":{"@type":"Answer","text":"A free, open-source Agent Skill: a folder of instructions that teaches AI coding agents to design and build websites for software products, apps, agencies and portfolios. It finds a concept and a style in the product itself, then checks the finished page in a real browser."}},{"@type":"Question","name":"Will my page look like one of these six?","acceptedAnswer":{"@type":"Answer","text":"It shouldn’t. The skill works out a new style for each product and is told not to repeat the last one. It does carry seven worked style examples, which it opens when one truly fits or when you ask for it."}},{"@type":"Question","name":"Does it work with my stack?","acceptedAnswer":{"@type":"Answer","text":"Yes. In an existing Next.js, React, Vue, Svelte or Astro project it follows your components and conventions. In an empty folder it writes one HTML file."}},{"@type":"Question","name":"What does a page cost?","acceptedAnswer":{"@type":"Answer","text":"The skill is free, also for client work. Building the six original gallery pages used $2.67 to $3.44 of Claude Opus 5.6 each. Most took 9 to 13 minutes, one took about 27."}},{"@type":"Question","name":"Which agents can use it?","acceptedAnswer":{"@type":"Answer","text":"Any agent that reads the SKILL.md format. There are guides for Claude Code, Codex, Cursor and Antigravity, but so far it has only been tested in Claude Code."}},{"@type":"Question","name":"Will it invent customers or numbers?","acceptedAnswer":{"@type":"Answer","text":"It is told never to. It uses the facts you give, labels sample data, and ends with a list of what it assumed, for you to confirm."}}]}]}
 </script>
 <style>
 @font-face{font-family:Schibsted;src:url(fonts/schibsted-grotesk.woff2) format("woff2");font-weight:400 700;font-display:swap}
@@ -234,24 +234,28 @@ h2{font-size:clamp(44px,5.4vw,108px);letter-spacing:-.07em;font-weight:530;line-
 .pair figcaption{order:-1;min-height:0;padding:0 0 12px;color:#dddcd6;font-size:15px;font-weight:550}
 .pair figure{display:flex;flex-direction:column}
 .pair figure:nth-child(2) figcaption:before{content:"";display:inline-block;background:var(--accent);border-radius:50%;width:8px;height:8px;margin-right:8px}
-.both .brief{margin-top:0}
+
 .js .both .split{display:none}
 
 @media(max-width:1100px){.versions button{padding-inline:10px}}
 @media(max-width:760px){.versions{display:grid;grid-template-columns:repeat(4,1fr)}.versions button{padding:0 1px!important;font-size:clamp(11px,3vw,14px)!important}}
 
 .js .pairs:not(.both) .pair figure:first-child img{position:absolute;inset:0 auto auto 0;z-index:1;clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
-.brief{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px 32px;flex-wrap:wrap;margin-top:18px;font-size:16px}
-.brief p{max-width:65ch;color:var(--ink-2)}
-.brief b{color:white;margin-right:10px}
-.brief a{display:inline-flex;min-height:44px;align-items:center;font-weight:600;white-space:nowrap}
+.open-pair,.prompt{grid-column:1/-1}
+.open-pair{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:12px 0}
+.both .open-pair{margin:-6px 0 0}
+.open-pair a{min-height:44px;display:inline-flex;align-items:center;font-size:clamp(13px,1.15vw,17px);font-weight:550;text-underline-offset:5px;text-decoration-color:#ffffff60}
+.open-pair a:hover{text-decoration-color:white}
+.prompt,.method{border-color:#fff3}
+.prompt p{max-width:70ch;line-height:1.55;color:var(--ink-2);margin-bottom:18px}
+@media(min-width:761px){.both .open-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.both .open-pair a{justify-self:start}}
 .split{display:none;position:absolute;top:0;width:100%;aspect-ratio:1.6;z-index:2}
 .js .split{display:block}
 .split:before,.split i{content:"";position:absolute;top:0;bottom:0;left:clamp(0px,var(--cut),calc(100% - 2px));width:2px;background:white;box-shadow:0 0 4px #0005}
 .split i{width:48px;height:48px;display:grid;place-items:center;top:50%;left:clamp(24px,var(--cut),calc(100% - 24px));transform:translate(-50%,-50%);border-radius:50%;font:24px Schibsted;color:#191917}
 #compare{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
 .split:has(:focus-visible) i{outline:3px solid var(--accent)}
-.method{margin-top:36px;border-color:#fff3}
+.method{margin-top:0;border-color:#fff3}
 .limits{margin:8px 0;font-size:16px;color:var(--ink-2)}
 .lab{max-width:min(1440px,156svh);margin:auto}
 .tested .lead,.method{max-width:min(1440px,156svh);margin-inline:auto}
@@ -298,7 +302,7 @@ details[open]>summary:after{content:"−"}
  .pair figcaption{padding:0;font-size:15px}
  .pair span{font-size:15px}
  .seg span{font-size:clamp(12px,3.55vw,14px);padding:0 1px}
- .versions button{padding:0 7px;font-size:clamp(12px,3.55vw,14px)}.brief{font-size:15px;gap:4px}
+ .versions button{padding:0 7px;font-size:clamp(12px,3.55vw,14px)}
  .split i{width:36px;height:36px}
  .setup{margin-top:36px}
  .cities{font-size:12px}
@@ -403,8 +407,8 @@ details[open]>summary:after{content:"−"}
 </section>
 <section class="tested" id="tested">
   <div class="wrap">
-    <div class="lead"><h2>Same brief.<br><em>With and without.</em></h2>
-      <p>Compare a first pass without a design skill with the finished premium-saas-web demo. Choose Slider to drag between the two.</p></div>
+    <div class="lead"><h2>Same model.<br><em>Same prompt.</em></h2>
+      <p>Each brief went to GPT-6 twice. One run used the updated premium-saas-web skill. The other worked without it. Open either page to try it yourself.</p></div>
     <div class="lab">
       <div class="tools">
         <div class="seg" data-slide role="radiogroup" aria-label="Product to compare"><label><input type="radio" name="duel" value="clipnest" checked><span>Clipnest</span></label><label><input type="radio" name="duel" value="kilnly"><span>Kilnly</span></label><label><input type="radio" name="duel" value="flowpilot"><span>Flowpilot</span></label><label><input type="radio" name="duel" value="szamlakor"><span>Számlakör</span></label></div>
@@ -417,32 +421,72 @@ details[open]>summary:after{content:"−"}
       </div>
       <div class="pairs both">
       <div class="pair on" data-p="clipnest">
-        <figure><img src="img/site/clipnest-plain.jpg" width="1600" height="1000" loading="lazy" alt="Clipnest without the skill"><figcaption>Without skill</figcaption></figure>
-        <figure><img src="img/site/clipnest-live.jpg" width="1600" height="1000" loading="lazy" alt="Clipnest with premium-saas-web"><figcaption>With skill</figcaption></figure>
-        <div class="brief"><p><b>Clipnest</b> A $9 clipboard manager for Mac and Windows. One payment, offline, no account.</p><a href="demos/v2/clipnest/">Open demo ↗</a></div>
+        <figure>
+          <img src="demos/compare/clipnest/without/preview.jpg" width="1600" height="1000" loading="lazy" alt="Clipnest without the design skill">
+          <figcaption>Without skill</figcaption>
+        </figure>
+        <figure>
+          <img src="demos/compare/clipnest/with/preview.jpg" width="1600" height="1000" loading="lazy" alt="Clipnest with the design skill">
+          <figcaption>With skill</figcaption>
+        </figure>
+        <div class="open-pair">
+          <a href="demos/compare/clipnest/without/" aria-label="Open Clipnest without skill">Open without skill ↗</a>
+          <a href="demos/compare/clipnest/with/" aria-label="Open Clipnest with skill">Open with skill ↗</a>
+        </div>
+        <details class="prompt"><summary>Read the Clipnest prompt</summary><p lang="en">Make a landing page for Clipnest, a $9 one-time-purchase clipboard manager for Mac and Windows that lives in the menu bar. It's offline, no account. I want it to feel friendly and trustworthy, not corporate.</p><p>Put everything in a single index.html file in this folder.</p></details>
       </div>
       <div class="pair" data-p="kilnly">
-        <figure><img src="img/site/kilnly-plain.jpg" width="1600" height="1000" loading="lazy" alt="Kilnly without the skill"><figcaption>Without skill</figcaption></figure>
-        <figure><img src="img/site/kilnly.webp" width="2000" height="1250" loading="lazy" alt="Kilnly with premium-saas-web"><figcaption>With skill</figcaption></figure>
-        <div class="brief"><p><b>Kilnly</b> Help pottery studios plan firings and tell members when their pieces are ready.</p><a href="demos/v2/kilnly/">Open demo ↗</a></div>
+        <figure>
+          <img src="demos/compare/kilnly/without/preview.jpg" width="1600" height="1000" loading="lazy" alt="Kilnly without the design skill">
+          <figcaption>Without skill</figcaption>
+        </figure>
+        <figure>
+          <img src="demos/compare/kilnly/with/preview.jpg" width="1600" height="1000" loading="lazy" alt="Kilnly with the design skill">
+          <figcaption>With skill</figcaption>
+        </figure>
+        <div class="open-pair">
+          <a href="demos/compare/kilnly/without/" aria-label="Open Kilnly without skill">Open without skill ↗</a>
+          <a href="demos/compare/kilnly/with/" aria-label="Open Kilnly with skill">Open with skill ↗</a>
+        </div>
+        <details class="prompt"><summary>Read the Kilnly prompt</summary><p lang="en">Landing page for Kilnly, software that helps shared pottery studios plan kiln firings and tells members when their pieces are ready to pick up.</p><p>Put everything in a single index.html file in this folder.</p></details>
       </div>
       <div class="pair" data-p="flowpilot">
-        <figure><img src="img/site/flowpilot-plain.jpg" width="1600" height="1000" loading="lazy" alt="Flowpilot without the skill"><figcaption>Without skill</figcaption></figure>
-        <figure><img src="img/site/flowpilot.webp" width="2000" height="1250" loading="lazy" alt="Flowpilot with premium-saas-web"><figcaption>With skill</figcaption></figure>
-        <div class="brief"><p><b>Flowpilot</b> Automate team workflows across Slack, Notion and Gmail with AI agents.</p><a href="demos/v2/flowpilot/">Open demo ↗</a></div>
+        <figure>
+          <img src="demos/compare/flowpilot/without/preview.jpg" width="1600" height="1000" loading="lazy" alt="Flowpilot without the design skill">
+          <figcaption>Without skill</figcaption>
+        </figure>
+        <figure>
+          <img src="demos/compare/flowpilot/with/preview.jpg" width="1600" height="1000" loading="lazy" alt="Flowpilot with the design skill">
+          <figcaption>With skill</figcaption>
+        </figure>
+        <div class="open-pair">
+          <a href="demos/compare/flowpilot/without/" aria-label="Open Flowpilot without skill">Open without skill ↗</a>
+          <a href="demos/compare/flowpilot/with/" aria-label="Open Flowpilot with skill">Open with skill ↗</a>
+        </div>
+        <details class="prompt"><summary>Read the Flowpilot prompt</summary><p lang="en">Make a website for a software called Flowpilot. It uses AI agents to automate teams' work in Slack, Notion and Gmail.</p><p>Put everything in a single index.html file in this folder.</p></details>
       </div>
       <div class="pair" data-p="szamlakor">
-        <figure><img src="img/site/szamlakor-plain.jpg" width="1600" height="1000" loading="lazy" alt="Számlakör without the skill"><figcaption>Without skill</figcaption></figure>
-        <figure><img src="img/site/szamlakor.webp" width="2000" height="1250" loading="lazy" alt="Számlakör with premium-saas-web"><figcaption>With skill</figcaption></figure>
-        <div class="brief"><p><b>Számlakör</b> Build a Hungarian landing page for an invoicing tool for small businesses.</p><a href="demos/v2/szamlakor/">Open demo ↗</a></div>
+        <figure>
+          <img src="demos/compare/szamlakor/without/preview.jpg" width="1600" height="1000" loading="lazy" alt="Számlakör without the design skill">
+          <figcaption>Without skill</figcaption>
+        </figure>
+        <figure>
+          <img src="demos/compare/szamlakor/with/preview.jpg" width="1600" height="1000" loading="lazy" alt="Számlakör with the design skill">
+          <figcaption>With skill</figcaption>
+        </figure>
+        <div class="open-pair">
+          <a href="demos/compare/szamlakor/without/" aria-label="Open Számlakör without skill">Open without skill ↗</a>
+          <a href="demos/compare/szamlakor/with/" aria-label="Open Számlakör with skill">Open with skill ↗</a>
+        </div>
+        <details class="prompt"><summary>Read the Számlakör prompt</summary><p lang="hu">Csinálj landing page-et a Számlakör nevű online számlázó programhoz kisvállalkozásoknak.</p><p>Put everything in a single index.html file in this folder.</p></details>
       </div>
         <div class="split"><i aria-hidden="true">↔</i><input id="compare" aria-label="Reveal more of the page without the skill" type="range" min="0" max="100" value="50"></div>
       </div>
     </div>
     <details class="method"><summary>How these previews were made</summary>
       <div class="limits">
-        <p>For each product, we gave the original brief to a fresh Codex session without design skills or reference pages. The right side shows the existing skill demo. We refined Clipnest’s opening screen after the original build.</p>
-        <p>The builds used different models and editing time, so these examples illustrate design choices. The <a href="https://github.com/MiddleSugar7000/premium-saas-web-skill/blob/main/benchmark/v2/README.md">original blind test</a> compared versions 1.4 and 2 of the skill.</p>
+        <p>Eight fresh Codex sessions, one per page. Each pair received the exact same product prompt, tools and implementation budget. Only the skill files differed. Each run could review its own work once and make one correction pass. No external assets, hand edits or selection from multiple attempts.</p>
+        <p>We captured each first screen in Chrome at 1600 × 1000 with reduced motion. These four briefs have been used in earlier development, and the skill includes clipboard examples. One pair per product illustrates possible results. The gallery above shows earlier work.</p>
       </div>
     </details>
   </div>
@@ -464,9 +508,9 @@ details[open]>summary:after{content:"−"}
     <button type="submit" class="btn"><span class="swap"><span class="on">Copy my prompt</span><span>Copied</span></span></button>
   </form></div>
 </section>
-<section class="qs" id="questions"><div class="wrap"><h2>Questions<em>?</em></h2><div class="qa"><details><summary>How does it check the finished page?</summary><p>A script opens the page at five widths. A separate reviewer checks screenshots against the claims on the page. One test caught a 356 px headline on a 320 px screen. <a href="img/site/cut-320.webp">See the original screenshot ↗</a></p></details><details><summary>What is premium-saas-web?</summary><p>A free, open-source Agent Skill: a folder of instructions that teaches AI coding agents to design and build websites for software products, apps, agencies and portfolios. It finds a concept and a style in the product itself, then checks the finished page in a real browser.</p></details><details><summary>Will my page look like one of these six?</summary><p>It shouldn’t. The skill works out a new style for each product and is told not to repeat the last one. It does carry seven worked style examples, which it opens when one truly fits or when you ask for it.</p></details><details><summary>Does it work with my stack?</summary><p>Yes. In an existing Next.js, React, Vue, Svelte or Astro project it follows your components and conventions. In an empty folder it writes one HTML file.</p></details><details><summary>What does a page cost?</summary><p>The skill is free, also for client work. Building the six pages above used $2.67 to $3.44 of Claude Opus 5.6 each. Most took 9 to 13 minutes, one took about 27.</p></details><details><summary>Which agents can use it?</summary><p>Any agent that reads the SKILL.md format. There are guides for Claude Code, Codex, Cursor and Antigravity, but so far it has only been tested in Claude Code.</p></details><details><summary>Will it invent customers or numbers?</summary><p>It is told never to. It uses the facts you give, labels sample data, and ends with a list of what it assumed, for you to confirm.</p></details></div></div></section>
+<section class="qs" id="questions"><div class="wrap"><h2>Questions<em>?</em></h2><div class="qa"><details><summary>How does it check the finished page?</summary><p>A script opens the page at five widths. A separate reviewer checks screenshots against the claims on the page. One test caught a 356 px headline on a 320 px screen. <a href="img/site/cut-320.webp">See the original screenshot ↗</a></p></details><details><summary>What is premium-saas-web?</summary><p>A free, open-source Agent Skill: a folder of instructions that teaches AI coding agents to design and build websites for software products, apps, agencies and portfolios. It finds a concept and a style in the product itself, then checks the finished page in a real browser.</p></details><details><summary>Will my page look like one of these six?</summary><p>It shouldn’t. The skill works out a new style for each product and is told not to repeat the last one. It does carry seven worked style examples, which it opens when one truly fits or when you ask for it.</p></details><details><summary>Does it work with my stack?</summary><p>Yes. In an existing Next.js, React, Vue, Svelte or Astro project it follows your components and conventions. In an empty folder it writes one HTML file.</p></details><details><summary>What does a page cost?</summary><p>The skill is free, also for client work. Building the six original gallery pages used $2.67 to $3.44 of Claude Opus 5.6 each. Most took 9 to 13 minutes, one took about 27.</p></details><details><summary>Which agents can use it?</summary><p>Any agent that reads the SKILL.md format. There are guides for Claude Code, Codex, Cursor and Antigravity, but so far it has only been tested in Claude Code.</p></details><details><summary>Will it invent customers or numbers?</summary><p>It is told never to. It uses the facts you give, labels sample data, and ends with a list of what it assumed, for you to confirm.</p></details></div></div></section>
 </main>
-<footer class="foot wrap"><p>Free and open source, MIT license. The six products are made up.</p><p><a href="https://github.com/MiddleSugar7000/premium-saas-web-skill">GitHub</a><a href="https://github.com/MiddleSugar7000/premium-saas-web-skill/blob/main/benchmark/v2/README.md">Benchmark</a><a href="https://github.com/MiddleSugar7000/premium-saas-web-skill/issues">Report a page that looks generic</a></p></footer>
+<footer class="foot wrap"><p>Free and open source, MIT license. All products are fictional.</p><p><a href="https://github.com/MiddleSugar7000/premium-saas-web-skill">GitHub</a><a href="https://github.com/MiddleSugar7000/premium-saas-web-skill/blob/main/benchmark/v2/README.md">Benchmark</a><a href="https://github.com/MiddleSugar7000/premium-saas-web-skill/issues">Report a page that looks generic</a></p></footer>
 <script>
 const $$ = (s, r = document) => [...r.querySelectorAll(s)], root = document.documentElement;
 const one = s => document.querySelector(s);

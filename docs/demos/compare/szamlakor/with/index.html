@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="hu" data-volume="quiet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Számlakör – Online számlázás kisvállalkozásoknak</title>
+<style>
+/* Bankjegy finom vonalai, bankszámlakivonat sorai, körbe záródó befizetések. */
+:root{--ink:#102e27;--green:#00694e;--mint:#e4f7ed;--dim:#516561;--line:#e1e9e5;--ease:cubic-bezier(.16,1,.3,1);--step:8px;--radius:18px;--body:16px;--small:14px}
+*{box-sizing:border-box}
+body{margin:0;background:#fafbf8;font:var(--body)/1.5 "Segoe UI",Arial,sans-serif;color:var(--ink)}
+a,button{color:inherit;text-decoration:none;cursor:pointer;font:inherit;transition:background .28s,color .28s,border-color .28s}
+button{border:none;background:none;padding:0}
+a:hover,button:hover{color:var(--green)}
+:focus-visible{outline:3px solid #129373;outline-offset:3px}
+.row,nav,.logo,.btn,header,footer{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header,footer,.faq{width:min(88%,1216px);margin:auto}
+header{height:94px}
+.logo{min-height:44px;font-size:26px;font-weight:700;letter-spacing:-1.3px;gap:8px}
+.logo svg{width:37px;color:var(--green)}
+nav{gap:38px;font-weight:500;font-size:15px}
+.btn{display:inline-flex;justify-content:center;gap:14px;background:var(--green);color:white;border-radius:100px;padding:15px 26px;font-weight:600;box-shadow:inset 0 1px 2px #ffffff42,0 2px 3px #002d2015}
+.btn:hover{background:#084737;color:white}
+.btn svg{width:20px;fill:none;stroke:currentColor;stroke-width:1.8}
+header .btn,.app .btn{font-size:var(--small);padding:11px 20px;gap:8px}
+header .btn{background:transparent;color:var(--ink);border:1px solid #aebeb6;box-shadow:none}
+.intro{text-align:center;padding:clamp(32px,3vw,60px) 16px 42px}
+h1,h2,p{margin:0}
+h1{font:600 clamp(54px,6.45vw,108px)/1.04 "Segoe UI",Arial,sans-serif;letter-spacing:-.058em}
+em{font:italic 1.06em/1 Georgia,serif;letter-spacing:-.05em;color:var(--green)}
+.intro p,.faq p{max-width:575px;margin:24px auto 28px;color:var(--dim);font-size:clamp(17px,1.38vw,21px);line-height:1.5;letter-spacing:-.015em}
+small{font-size:13px;font-weight:400;color:var(--dim)}
+.intro small{display:block;margin-top:12px}
+.stage{position:relative;isolation:isolate;padding-bottom:76px;background:linear-gradient(transparent 46%,#d1efdf 46%);scroll-margin-top:32px}
+#waves{position:absolute;z-index:-1;top:-150px;width:100%;height:calc(46% + 152px);pointer-events:none}
+.app{width:min(85%,1140px);margin:auto;padding:30px 36px;background:white;border-radius:24px;border:1px solid #dfeae3;box-shadow:0 0 0 8px #ffffff80,0 3px 8px #13382b12,0 24px 60px #123e2d18}
+.app>.row{padding-bottom:24px;border-bottom:1px solid var(--line)}
+h2{font-size:26px;letter-spacing:-.045em;font-weight:600;line-height:1.2}
+.app h2 small{margin-left:14px;letter-spacing:0;vertical-align:middle}
+.app .btn{border-radius:10px;padding:11px 16px}
+.dashboard{display:grid;grid-template-columns:34% 1fr;margin-top:28px}
+.summary{border-right:1px solid var(--line);padding-right:9%}
+.list{padding-left:5%}
+h3{margin:0;font-size:18px;font-weight:600;letter-spacing:-.03em}
+.chart{width:min(100%,284px);margin:26px auto 12px;position:relative;text-align:center}
+.chart svg{display:block;width:100%;overflow:visible}
+circle,path{transition:stroke-dasharray .6s var(--ease)}
+.total{position:absolute;bottom:2%;left:0;right:0;font-weight:650;font-size:clamp(22px,2.1vw,32px);letter-spacing:-.05em;line-height:1.2}
+.total small{display:block;margin-bottom:6px;letter-spacing:0}
+.legend{padding-top:8px;font-size:14px}
+.legend span,.status{display:flex;align-items:center;gap:8px}
+.legend span:before,.status:before{content:"";width:9px;height:9px;background:var(--dot);border-radius:100%}
+.paid{--dot:#13aa77;--color:#006044;--bg:#e2f8ee}
+.wait{--dot:#f7b844;--color:#815300;--bg:#fff5da}
+.late{--dot:#f57e68;--color:#ab392b;--bg:#ffede8}
+.entry{overflow-wrap:anywhere;display:grid;align-items:center;grid-template-columns:40px 1fr auto 112px 18px;gap:14px;text-align:left;width:100%;min-height:74px;border-bottom:1px solid var(--line);font-size:15px;font-weight:600}
+.entry:last-child{border:0}
+.entry:hover,.all:hover{background:#f5faf7}
+.entry small{display:block;margin-top:2px}
+.money{font-variant-numeric:tabular-nums}
+.status{background:var(--bg);color:var(--color);font-size:12px;padding:5px 10px;justify-self:end;border-radius:100px;gap:6px}
+.status:before{width:6px;height:6px}
+.ico{display:grid;place-items:center;border-radius:100%;width:40px;height:40px;background:var(--tint,#ebf0ec)}
+.ico svg{width:23px}
+.all{color:var(--green);font-size:14px;padding:8px;font-weight:600}
+#rows{max-height:300px;overflow:auto;scrollbar-width:thin}
+.faq{display:grid;grid-template-columns:42% 1fr;padding:110px 0;scroll-margin-top:20px}
+.faq h2{font-size:clamp(38px,4.4vw,70px);letter-spacing:-.06em;line-height:1.04}
+details{margin-bottom:14px;background:white;border-radius:var(--radius);padding:0 24px}
+summary{display:flex;align-items:center;justify-content:space-between;cursor:pointer;list-style:none;padding:22px 0;gap:12px;font-size:18px;font-weight:600}
+summary:after{content:"";width:8px;height:8px;border:solid;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .32s var(--ease);flex-shrink:0}
+details[open] summary:after{transform:rotate(225deg)}
+details::details-content{block-size:0;overflow:hidden;transition:block-size .38s var(--ease),content-visibility .38s allow-discrete;interpolate-size:allow-keywords}
+details[open]::details-content{block-size:auto}
+.faq p{font-size:17px;margin:0;padding:0 0 24px}
+footer{padding:30px 0;border-top:1px solid var(--line)}
+dialog{color:inherit;width:min(92%,460px);border:0;padding:28px;border-radius:24px;opacity:0;transform:scale(.97);transition:all .28s var(--ease) allow-discrete}
+dialog[open]{opacity:1;transform:none}
+@starting-style{dialog[open]{opacity:0;transform:scale(.97)}}
+dialog::backdrop{background:#072f2566}
+dialog .btn{width:100%;margin:26px 0 10px}
+label,dialog p{display:block;margin-top:16px}
+input{display:block;border:1px solid #b5c6bf;border-radius:10px;font:inherit;padding:12px;width:100%;margin-top:5px;color:inherit}
+.close{font-size:27px;width:38px}
+#info{overflow-wrap:anywhere}
+#info strong{display:block;font-size:30px}
+@keyframes enter{from{opacity:0;transform:translateY(7px)}}
+.intro,.app,#rows,.legend,.total{animation:enter .65s var(--ease) both}
+.app{animation-delay:.11s}
+@media(min-width:941px){html{scroll-behavior:smooth}}
+@media(max-width:1100px){
+.app{padding:24px;width:92%}.entry{gap:9px;grid-template-columns:36px 1fr auto 100px 12px;font-size:14px}
+}
+@media(max-width:940px){
+.dashboard{display:block}.summary{display:grid;grid-template-columns:46% 1fr;gap:0 5%;align-items:center;padding:0 0 24px;border:none}.summary h3{grid-column:span 2}.list{padding:0}.faq{display:block;padding:65px 0}.faq h2{margin-bottom:34px}.faq br{display:none}.chart{max-width:236px}
+}
+@media(max-width:730px){
+nav{display:none}header{height:74px;width:90%}.logo{font-size:21px}.logo svg{width:30px}header .btn{font-size:13px;padding:9px 14px}
+.intro{padding:40px 14px 52px}h1{font-size:clamp(28px,8.94vw,60px)}em{font-size:1.28em;line-height:1.2}
+.intro p{max-width:420px;margin:16px auto 24px;font-size:16px}
+.app{padding:18px;width:91%;border-radius:18px}.app h2{font-size:20px}.app h2 small{display:block;margin:4px 0 0}.app .btn{white-space:nowrap;font-size:13px;padding:10px}
+.app>.row{padding-bottom:16px}.dashboard{margin-top:16px}.summary{display:block}.total{font-size:26px}.chart{margin:18px auto 10px;max-width:220px}
+.entry{grid-template-columns:1fr auto;gap:0 4px;padding:9px 0}.ico,.end{display:none}.status{grid-column:2;padding:2px 7px}.entry span:nth-child(2){grid-row:span 2;overflow-wrap:anywhere}.all{font-size:12px}.list>.row{gap:4px}h3{font-size:16px}
+.stage{padding-bottom:40px}#waves{height:calc(46% + 80px);top:-78px}details{padding:0 18px}summary{font-size:16px}footer{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+<body id="top">
+<header><a class="logo" href="#top"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="6"><path d="M37 20a17 17 0 1 1-17-17M3 20h17a8.5 8.5 0 1 1-8 11M37 20H20a8.5 8.5 0 1 1 8-11"/></svg>Számlakör</a>
+<nav><a href="#demo">Áttekintés</a><button class="new">Számlakészítés</button><a href="#faq">Kérdések</a></nav>
+<button class="btn new">Kipróbálom <svg viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></button></header>
+<main>
+<section class="intro">
+<h1>Számlázz egyszerűen.<br><em>Lásd, ki fizetett.</em></h1>
+<p>Online számlázó kisvállalkozásoknak. Állíts ki számlát, és kövesd egy helyen a beérkezett és a várható utalásokat.</p>
+<button class="btn new">Készítek egy mintaszámlát <svg viewBox="0 0 24 24"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></button>
+<small>Regisztráció nélkül kipróbálhatod.</small>
+</section>
+<section class="stage" id="demo">
+<svg id="waves" viewBox="0 0 1440 400" preserveAspectRatio="none" aria-hidden="true"></svg>
+<div class="app" data-subject>
+<div class="row"><h2>Áttekintés <small>Bemutató mintaadatokkal</small></h2><button class="new btn"><svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg>Új számla</button></div>
+<div class="dashboard">
+<div class="summary"><h3>Számlák összege</h3>
+<div class="chart"><svg viewBox="0 0 260 130" fill="none" stroke-width="26"><path d="M14 130A116 116 0 0 1 246 130" pathLength="100" stroke="#f57e68"/><path id="amber" d="M14 130A116 116 0 0 1 246 130" pathLength="100" stroke="#f7b844"/><path id="jade" d="M14 130A116 116 0 0 1 246 130" pathLength="100" stroke="#13aa77"/></svg><div class="total" aria-live="polite"><small>Összesen</small><span id="sum">742 000 Ft</span></div></div>
+<div id="legend"></div></div>
+<div class="list"><div class="row"><h3>Legutóbbi számlák</h3><button class="all" id="filter">Mind mutatása</button></div><div id="rows"></div></div></div></div>
+</section>
+<section class="faq" id="faq"><h2>Gyakori <br><em>kérdések</em></h2>
+<div><details open><summary>Hogyan próbálhatom ki a számlázást?</summary><p>Az „Új számla” gombbal add meg a vevő nevét, a munka leírását és a végösszeget. A mintaszámla rögtön megjelenik az áttekintésben.</p></details>
+<details><summary>Hogyan jelzem, ha megjött az utalás?</summary><p>Nyisd meg a számlát a listában, és jelöld fizetettnek. Az összeg azonnal átkerül a kifizetett számlák közé a diagramon is.</p></details>
+<details><summary>Mi történik a megadott adatokkal?</summary><p>A bemutató csak ebben a böngészőablakban működik. Frissítéskor visszaállnak a mintaadatok. Valódi számla nem készül, és a vevőnek sem küldünk semmit.</p></details></div></section>
+</main><footer><b>Számlakör</b><a href="#top">Vissza az elejére ↑</a></footer>
+<dialog id="modal" aria-labelledby="heading"><div class="row"><h2 id="heading">Új mintaszámla</h2><button class="close" aria-label="Bezárás">×</button></div>
+<form><label>Vevő neve<input required maxlength="35" pattern=".*\S.*" value="Liget Kávézó"></label><label>Megnevezés<input required maxlength="55" pattern=".*\S.*" value="Termékfotózás"></label><label>Bruttó összeg (Ft)<input type="number" required min="1" max="9999999" value="45000"></label><button class="btn">Mintaszámla létrehozása</button></form>
+<div id="info"></div><small>Bemutató. Valódi számla nem készül.</small></dialog>
+<script>
+const $=s=>document.querySelector(s), money=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' Ft'
+for(let i=0;i<=72;i++){
+let y=10+i*5.4
+$('#waves').innerHTML+='<path d="M-5 '+y+' C240 '+(y+28-i*3)+' 310 '+(y+400)+' 720 '+(y+270)+' S1150 '+(y-76+i*2)+' 1445 '+(y+62)+' V410H-5Z" fill="#d1efdf" stroke="#fafbf8" stroke-width="'+(1.75-i*.024)+'"/>'
+}
+const data=[['Berek Stúdió',185000,0,'Arculattervezés'],['Kertzug Kft.',96000,1,'Fotózás'],['Forma Műhely',74000,2,'Kiadványtervezés'],['Pékudvar Bt.',159000,0,'Csomagolástervezés'],['Menta Design',68000,1,'Illusztráció'],['Hársfa Kft.',160000,0,'Webdesign']]
+const colors=['paid','wait','late'],states=['Fizetve','Függőben','Lejárt'],modal=$('dialog'),form=$('form')
+const logos=['M3 18 10 4v14M11 18 18 4v14','M11 20Q-2 14 6 4Q13 7 11 20M12 18Q10 7 20 4Q22 15 12 18','M4 4H20L4 20ZM12 20 20 12V20Z','M3 19V12a9 9 0 0 1 18 0v7ZM9 19V12a3 3 0 0 1 6 0v7']
+let more=false
+const serial=i=>'SZK-2026-'+String(data.length-i+60).padStart(3,'0')
+function render(){
+let sums=states.map((_,i)=>data.reduce((s,d)=>s+(d[2]==i?d[1]:0),0)),total=sums.reduce((a,b)=>a+b)
+$('#sum').textContent=money(total)
+$('#jade').style.strokeDasharray=sums[0]/total*100+' 110'
+$('#amber').style.strokeDasharray=(100-sums[2]/total*100)+' 110'
+$('#legend').innerHTML=states.map((s,i)=>'<div class="row legend '+colors[i]+'"><span>'+s+'</span><b>'+money(sums[i])+'</b></div>').join('')
+$('#filter').textContent=more?'Kevesebb':'Összes ('+data.length+')'
+$('#rows').replaceChildren()
+data.slice(0,more?data.length:4).forEach(([name,n,state],i)=>{
+let b=document.createElement('button'),j=(i+6000-data.length+6)%4
+b.className='entry'
+b.innerHTML='<span class="ico" style="--tint:'+['#e3e3fc','#dcf1db','#ffe6cc','#ece5d9'][j]+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="'+logos[j]+'"/></svg></span><span><small>'+serial(i)+'</small></span><span class="money">'+money(n)+'</span><span class="status '+colors[state]+'">'+states[state]+'</span><span class="end">›</span>'
+b.children[1].prepend(name)
+b.onclick=()=>openInvoice(i)
+$('#rows').append(b)
+})
+}
+function openInvoice(i){
+let d=data[i]
+form.hidden=true
+$('#heading').textContent=serial(i)
+$('#info').innerHTML='<p></p><p></p><strong>'+money(d[1])+'</strong>'+states[d[2]]+'<button class="btn">'+(d[2]?'Fizetettnek jelölöm':'Fizetés visszavonása')+'</button>'
+$('#info p').textContent=d[0]
+$('#info p+p').textContent=d[3]
+$('#info button').onclick=()=>{d[2]=d[2]?0:d[4]||1;modal.close();render()}
+if(!modal.open)modal.showModal()
+}
+data.forEach(d=>d[4]=d[2])
+document.querySelectorAll('.new').forEach(b=>b.onclick=()=>{
+$('#heading').textContent='Új mintaszámla'
+$('#info').replaceChildren()
+form.hidden=false;modal.showModal();form[0].select()
+})
+form.onsubmit=e=>{
+e.preventDefault()
+data.unshift([form[0].value,+form[2].value,1,form[1].value])
+form.reset();more=false;render();$('#rows').scrollTop=0;openInvoice(0);$('#demo').scrollIntoView();$('.close').focus({preventScroll:true})
+}
+$('.close').onclick=()=>modal.close()
+$('#filter').onclick=()=>{more=!more;render();$('#rows').scrollTop=more?$('#rows').scrollHeight:0}
+render()
+</script>
+</body></html>

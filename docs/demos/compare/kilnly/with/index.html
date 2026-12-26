@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en" data-volume="scenic">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kilnly — Firing schedules for shared pottery studios</title>
+<style>
+:root{--ink:#172e5c;--blue:#234ca8;--clay:#d9562e;--paper:#fffaf0;--ease:cubic-bezier(.18,.75,.22,1);--title:clamp(74px,8vw,130px);--body:clamp(17px,1.45vw,22px);--gap:24px;--round:20px;scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 Arial,sans-serif}
+a,button{color:inherit;text-decoration:none;transition:background .2s,color .2s;cursor:pointer}
+a:hover{color:var(--clay)}
+header,footer,.line,.brand,.pill,nav{display:flex;align-items:center;justify-content:space-between;gap:var(--gap)}
+header,footer{margin:auto;width:min(88%,1500px);padding:26px 0}
+.brand{font:bold 40px Georgia;letter-spacing:-.07em;gap:8px;color:var(--blue)}
+.brand svg{width:42px}
+nav{gap:40px}
+.pill,button{border:none;border-radius:50px;background:var(--blue);color:white;font:bold 16px Arial;justify-content:center;padding:18px 26px;width:fit-content}
+.pill:hover,button:hover{background:#173376;color:white}
+header .pill{padding:13px 22px;background:none;color:var(--blue);border:1.5px solid}
+header .pill:hover{background:var(--blue);color:white}
+.hero{position:relative;text-align:center;overflow:hidden;padding:clamp(60px,6vw,120px) 20px clamp(115px,11vw,200px)}
+h1,h2,h3,p{margin:0}
+h1,h2{font:normal var(--title)/.92 Georgia;letter-spacing:-.065em}
+em{color:var(--blue);letter-spacing:-.06em}
+p{font-size:var(--body);line-height:1.5;letter-spacing:-.014em}
+.hero p{margin:28px auto;max-width:23em;text-wrap:balance}
+.hero .pill{margin:auto;gap:14px}
+.copy{position:relative;animation:arrive .7s var(--ease) both}
+@keyframes arrive{from{opacity:0;transform:translateY(12px)}}
+.art{position:absolute;width:100%;height:auto;bottom:0;left:0;fill:var(--blue);color:var(--blue);animation:arrive .78s var(--ease) both}
+#demo{padding:clamp(58px,7vw,125px) 6%;background:#e5edfc;display:grid;grid-template-columns: .85fr 1.15fr;gap:7%;align-items:center;padding-inline:max(6%,(100% - 1190px)/2)}
+h2{font-size:clamp(46px,4.7vw,77px);line-height:1.02;letter-spacing:-.055em}
+#demo p{margin-top:24px;max-width:32em}
+.panel{padding:clamp(18px,3vw,42px);background:white;border-radius:var(--round);box-shadow:0 12px 40px #19377611}
+.line{gap:10px}
+h3{font-size:22px;letter-spacing:-.035em}
+small{font-size:14px;color:#516284}
+#day{margin:20px 0;display:grid;grid-template-columns:repeat(3,1fr);padding:4px;background:#eef2fa;border-radius:14px;position:relative;isolation:isolate}
+#day:before{content:'';position:absolute;inset:4px;width:calc((100% - 8px)/3);background:white;box-shadow:0 1px 5px #122e6020;border-radius:11px;transform:translateX(var(--x,0));transition:transform .35s var(--ease);z-index:-1}
+#day button{background:none;color:#516284;width:100%;padding:14px 0;font-size:15px}
+#day button:is(:hover,[aria-pressed=true]){color:var(--blue)}
+#list .line{padding:13px 0;border-bottom:1px solid #dfe5f2}
+#list span:last-child{color:#516284}
+#list svg{width:36px;height:36px;fill:currentColor}
+#list strong{flex:1}
+#stage{margin-top:22px;width:100%}
+#notice{background:#eaf4e9;color:#23503e;padding:16px;border-radius:14px;margin-top:18px}
+#faq{max-width:840px;margin:auto;padding:100px 6% 80px;box-sizing:content-box}
+#faq h2{margin-bottom:40px}
+details{padding:18px 0}
+summary{font-size:clamp(19px,2vw,24px);cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;letter-spacing:-.035em}
+summary:after{content:'⌄';color:var(--blue);transition:rotate .35s var(--ease)}
+details[open] summary:after{rotate:180deg}
+details p{padding:14px 0;font-size:18px}
+details::details-content{interpolate-size:allow-keywords;overflow:hidden;height:0;opacity:0;transition:height .35s var(--ease),opacity .35s,content-visibility .35s allow-discrete}
+details[open]::details-content{opacity:1;height:auto}
+footer{border-top:1px solid #172e5c33}
+@media(max-width:900px){
+#demo{grid-template-columns:1fr;gap:36px;padding:60px max(6%,(100% - 570px)/2)}
+.hero{padding-top:48px;padding-bottom:126px}
+.hero p{max-width:21em}
+nav{gap:18px}
+}
+@media(max-width:690px){
+nav{display:none}
+header{padding:18px 0}
+.brand{font-size:31px;gap:4px}
+.brand svg{width:34px}
+header .pill{font-size:14px;padding:11px 16px}
+.hero{padding:32px 16px 65vw}
+h1{font-size:clamp(56px,15vw,80px)}
+.hero p{margin:20px auto}
+.art{width:150%;left:-25%}
+#left{transform:translateX(218px)}
+#right{transform:translateX(-213px)}
+#sun{display:none}
+h3{font-size:18px}
+.panel, #list{font-size:14px}
+#day button,small{font-size:13px}
+#faq{padding-block:58px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after,details::details-content{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.brand{min-height:44px}
+@media(min-width:691px){.hero{min-height:45.8vw}}
+@media(min-width:691px) and (max-width:900px){#sun{transform:translate(1210px,140px)}}
+</style>
+<body id="top">
+<header>
+<a href="#top" class="brand"><svg viewBox="0 0 46 44" fill="currentColor"><path id="logo" d="M1 22Q22 27 45 22Q41 38 32 39V42H14V39Q4 35 1 22M10 19Q5 13 16 6Q13 13 20 20M22 20Q14 11 28 0Q24 10 29 11Q34 16 28 20M32 20Q37 17 35 10Q44 17 37 19"/></svg>Kilnly</a>
+<nav><a href="#demo">How it works</a><a href="#faq">FAQs</a></nav>
+<a class="pill" href="#demo">Try the demo</a>
+</header>
+<main>
+<section class="hero">
+<svg class="art" data-subject aria-hidden="true" viewBox="0 0 1440 660">
+<defs>
+<filter id="print" x="-4%" y="-4%" width="108%" height="108%">
+<feTurbulence baseFrequency=".095" numOctaves="3" result="w"/>
+<feDisplacementMap in="SourceGraphic" in2="w" scale="4" xChannelSelector="R" yChannelSelector="G"/>
+</filter>
+<filter id="dust"><feTurbulence baseFrequency=".54" numOctaves="3" stitchTiles="stitch"/></filter>
+<pattern id="dash" width="17" height="13" patternUnits="userSpaceOnUse"><path d="M1 4l14 -1M6 9h6" stroke="#fffaf0" stroke-width="2"/></pattern>
+<path id="leaf" d="M0 0Q-47 -4 -69 -53Q-9 -44 0 0M-4 -5L-56 -44L-21 -12" fill-rule="evenodd"/>
+<g id="twig"><path d="M0 0Q20 -133 -104 -243" stroke="currentColor" stroke-width="4" fill="none"/>
+<use href="#leaf" x="-101" y="-239"/><use href="#leaf" transform="translate(-72 -208) rotate(44)"/><use href="#leaf" transform="translate(-59 -190) rotate(-23)"/><use href="#leaf" transform="translate(-29 -140) rotate(71) scale(.92)"/><use href="#leaf" transform="translate(-16 -115) rotate(-20) scale(1.14)"/><use href="#leaf" transform="translate(-5 -66) rotate(85)"/>
+</g>
+<g id="bowl">
+<path d="M0 0Q95 9 213 -2Q194 60 146 66V75H67V67Q15 58 0 0"/>
+<path d="M9 10Q103 19 203 9Q180 56 142 60H68Q27 48 9 10" fill="var(--paper)"/>
+<path d="M27 21l31 26 -6 -24 27 31 4 -29 23 30 17 -30 11 28 21 -31 2 24 28 -26" stroke="currentColor" stroke-width="7" fill="none"/>
+</g>
+<g id="flower" fill="var(--paper)">
+<path id="petal" d="M0 -10Q-29 -58 2 -55Q31 -48 0 -10"/>
+<use href="#petal" transform="rotate(60)"/><use href="#petal" transform="rotate(120)"/><use href="#petal" transform="rotate(180)"/><use href="#petal" transform="rotate(240)"/><use href="#petal" transform="rotate(300)"/>
+<circle r="8"/>
+</g>
+<g id="cup" fill="var(--clay)">
+<path d="M0 0Q66 9 129 1L119 99Q65 110 12 99Z"/>
+<path d="M119 22C198 -13 173 86 119 73" fill="none" stroke="var(--clay)" stroke-width="14"/>
+<use href="#flower" transform="translate(66 53) scale(.71)"/>
+</g>
+</defs>
+<g filter="url(#print)">
+<path d="M-5 600Q500 597 885 603T1448 601V667H-5" fill="#bfd0ef"/>
+<path d="M-5 600Q500 597 885 603T1448 601" fill="none" stroke="currentColor" stroke-width="4"/>
+<g id="left">
+<use href="#twig" transform="translate(171 365) rotate(-4)"/>
+<use href="#twig" transform="translate(171 354) rotate(30) scale(.98)"/>
+<use href="#twig" transform="translate(176 355) rotate(63) scale(.83)"/>
+<path d="M113 315Q168 304 227 316L220 366C222 393 311 388 302 486Q297 551 242 599H96C-15 468 72 411 106 390Q130 376 113 315"/>
+<path fill="url(#dash)" d="M121 322H218V363H121ZM100 563H240V592H100Z"/>
+<path d="M90 424Q170 391 256 425M80 437Q171 409 268 438M90 541Q168 558 260 541" stroke="var(--paper)" stroke-width="5" fill="none"/>
+<use href="#flower" transform="translate(169 486) scale(.94)"/>
+<use href="#flower" transform="translate(80 487) scale(.46 .81)"/>
+<use href="#flower" transform="translate(261 488) scale(.46 .81)"/>
+<use href="#cup" x="309" y="498"/>
+</g>
+<g id="right">
+<path stroke="var(--clay)" stroke-width="28" fill="none" d="M1300 336C1440 260 1426 478 1324 501"/>
+<path fill="var(--clay)" d="M1110 263Q1224 271 1316 262Q1302 330 1317 372C1349 427 1385 501 1311 600H1152Q1068 492 1144 367Q1165 329 1110 263"/>
+<path d="M1158 309Q1226 319 1306 309M1160 323Q1220 333 1302 323M1129 413Q1223 441 1330 411M1126 425Q1225 453 1334 424" stroke="var(--paper)" stroke-width="6" fill="none"/>
+<path d="M1158 345q12 74 31 0q20 87 36 0q16 81 39 0q18 79 35 -2" stroke="var(--paper)" stroke-width="8" fill="none"/>
+<use href="#flower" transform="translate(1252 516) scale(1.23)"/>
+<use href="#bowl" x="961" y="527"/><use href="#bowl" x="959" y="473"/>
+</g>
+<g id="sun" fill="var(--clay)" transform="translate(1120 155)">
+<circle r="49"/>
+<circle r="75" fill="none" stroke="var(--clay)" stroke-width="31" stroke-dasharray="5 24.45"/>
+</g>
+</g>
+<path d="M0 0H1440V660H0Z" filter="url(#dust)" opacity=".065" style="mix-blend-mode:multiply"/>
+</svg>
+<div class="copy">
+<h1>From kiln<br>to <em>pickup.</em></h1>
+<p>Kilnly helps shared pottery studios plan firings and lets members know when their pieces are ready to collect.</p>
+<a class="pill" href="#demo">Try a sample firing <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 10H18M11 3L18 10L11 17"/></svg></a>
+</div>
+</section>
+<section id="demo">
+<div>
+<h2>Who’s in the next glaze firing?</h2>
+<p>Pick a day for this load and see whose pieces are going in. Once you’ve unloaded the kiln, mark the pieces ready to preview a member’s pickup note.</p>
+</div>
+<div class="panel">
+<div class="line"><h3>Kiln 2 · Cone 6</h3><small>Sample studio</small></div>
+<div id="day" role="group" aria-label="Firing day in May">
+<button aria-pressed="true">Mon 12</button><button aria-pressed="false">Wed 14</button><button aria-pressed="false">Fri 16</button>
+</div>
+<div id="list">
+<div class="line"><svg viewBox="-20 -44 222 176"><use href="#cup"/></svg><strong>2 mugs</strong><span>Nora Bell</span></div>
+<div class="line"><svg viewBox="0 -66 216 218"><use href="#bowl"/></svg><strong>Serving bowl</strong><span>Kit Rao</span></div>
+</div>
+<div aria-live="polite">
+<div id="notice" hidden></div>
+<button id="stage">Schedule for May 12</button>
+</div>
+</div>
+</section>
+<section id="faq">
+<h2>Studio questions</h2>
+<details open><summary>Who gets the pickup note?</summary><p>Kilnly uses the list of pieces in each firing to notify just the members with work in that load.</p></details>
+<details><summary>Do members get notified on the firing date?</summary><p>The studio decides when the work is ready to collect. Mark the pieces ready after unloading so members know when to come in.</p></details>
+<details><summary>Will the demo send a real message?</summary><p>No. The sample studio runs in your browser. You can try different dates and preview a pickup note as often as you like.</p></details>
+</section>
+</main>
+<footer><a href="#top" class="brand"><svg viewBox="0 0 46 44" fill="currentColor"><use href="#logo"/></svg>Kilnly</a><a href="#demo">Try the demo ↑</a></footer>
+<script>
+const days=document.querySelector('#day'),notice=document.querySelector('#notice'),stage=document.querySelector('#stage');
+let step=0,date=12;
+function update(){
+notice.hidden=!step;
+notice.innerHTML=step===1?'<b>Scheduled for May '+date+'</b><br>After unloading, mark all three pieces ready.':step===2?'<b>Pickup preview for Nora</b><br>Hi Nora, your two mugs from the May '+date+' firing are ready! You’ll find them on shelf B.':'';
+stage.textContent=['Schedule for May '+date,'Mark ready for pickup','Try another firing'][step];
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
+for(const el of [notice,stage])el.animate([{opacity:.55},{opacity:1}],{duration:280})
+}
+Array.from(days.children).forEach((btn,i)=>btn.onclick=()=>{
+if(btn.getAttribute('aria-pressed')==='true')return;
+for(const b of days.children)b.setAttribute('aria-pressed',b===btn);
+days.style.setProperty('--x',100*i+'%');step=0;date=12+2*i;update()
+});
+stage.onclick=()=>{step=(step+1)%3;update()};
+</script>
+</body></html>

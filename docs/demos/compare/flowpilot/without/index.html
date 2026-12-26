@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flowpilot — AI agents for team workflows</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#191914;--gold:#ffda43}
+body{margin:0;color:var(--ink);background:#faf9f2;font:16px Arial,sans-serif}
+html{scroll-behavior:smooth;scroll-padding-top:30px}
+button,a,select,input{font:inherit;color:inherit;cursor:pointer}
+a{text-decoration:none}button{background:none;border:none;padding:0}
+header,nav,.actions,.bar,.title,.brand,.btn,footer,.tabs{display:flex;align-items:center}
+header,footer,.bar{justify-content:space-between}
+header,footer{max-width:1250px;margin:auto;padding:25px 5%}
+.brand{font-size:28px;letter-spacing:-1.6px;font-weight:800;gap:6px}
+nav{gap:36px;font-size:15px;font-weight:500}
+nav a:hover,footer a:hover{text-decoration:underline;text-underline-offset:5px}
+.btn{justify-content:center;gap:10px;font-size:16px;font-weight:600;letter-spacing:-.3px;background:white;border:1.6px solid var(--ink);border-radius:11px;padding:0 23px;height:53px;transition:transform .18s,box-shadow .18s}
+.btn:hover{transform:translateY(-2px);box-shadow:2px 3px var(--ink)}
+.dark{background:var(--ink);color:white;height:44px;font-size:15px;padding:0 19px}
+.gold{background:var(--gold);box-shadow:2px 3px var(--ink)}
+.gold:hover{box-shadow:3px 5px var(--ink)}
+.hero{position:relative;text-align:center;max-width:1450px;margin:auto;padding:68px 0 84px;overflow:hidden}
+h1{font-size:clamp(74px,8.35vw,121px);letter-spacing:-.075em;line-height:.96;margin:0;font-weight:750}
+mark{position:relative;background:none;color:inherit}
+mark svg{position:absolute;width:101%;left:3%;bottom:-4%;z-index:-1}
+p{line-height:1.55;color:#55554d}
+.hero p{margin:33px auto 28px;max-width:535px;font-size:20px;letter-spacing:-.45px}
+.actions{justify-content:center;gap:15px}
+.art{position:absolute;width:27%;top:48%;transform:translateY(-50%);left:0;pointer-events:none}
+.right{left:auto;right:0;top:51%}
+.board{margin:0 auto;width:88%;max-width:1110px;background:white;border:1.6px solid;border-radius:20px;overflow:hidden;box-shadow:0 5px 0 #191914,0 16px 42px #5745200e}
+.bar{border-bottom:1.3px solid;padding:15px 24px;gap:15px}
+.tabs{gap:7px}
+.tabs button{padding:10px 15px;border-radius:9px;font-size:15px;font-weight:600;letter-spacing:-.3px;color:#686862}
+.tabs button:hover{background:#f4f4ef}
+.tabs button.active{background:#fff1b2;color:#191914}
+#run{height:39px;font-size:14px;padding:0 15px;border-radius:9px}
+.canvas{background:radial-gradient(#d5d4cb .9px, transparent 1px) center/16px 16px,#f8f8f3;padding:60px 5%;display:flex;align-items:center;justify-content:center}
+article{position:relative;background:white;border:1.5px solid;border-radius:14px;padding:21px;width:28%;box-shadow:0 3px #191914;transition:transform .3s,box-shadow .3s}
+article:nth-child(3){background:#ffe375}
+.title{font-size:18px;font-weight:bold;gap:10px;letter-spacing:-.6px}
+article p{margin:16px 0 0;font-size:15px}
+.line{width:8%;border-top:2px dashed;position:relative}
+.line:after,.line:before{content:'';position:absolute;top:-6px;background:white;border:1.5px solid;width:8px;height:8px;border-radius:50%;z-index:1}
+.line:before{left:-6px}.line:after{right:-6px}
+article.on{transform:translateY(-5px);box-shadow:0 0 0 5px #ffe166}
+article.done:after{content:'✓';position:absolute;right:14px;top:23px;background:#bcf3c5;border-radius:99px;width:23px;text-align:center;line-height:23px}
+#log{padding:16px 25px;border-top:1px solid #dddcd2;color:#58584f;font-size:15px}
+section{margin:110px auto;width:88%;max-width:800px}
+h2{font-size:clamp(36px,4vw,60px);letter-spacing:-.065em;margin:0 0 32px}
+details,.step{border-top:1px solid #cacac2;padding:22px 0;font-size:18px}
+summary{cursor:pointer;font-weight:bold}
+.step b{background:var(--gold);padding:4px 8px;border-radius:6px;margin-right:8px}
+.step p,details p{margin:12px 0 0}
+footer{border-top:1px solid #cacac2}
+dialog{background:#faf9f2;color:inherit;border:2px solid;border-radius:18px;padding:36px;width:min(440px,93%)}
+dialog::backdrop{background:#19191480}
+dialog h2{font-size:34px;margin-bottom:12px}
+#close{float:right;font-size:25px}
+input,select{display:block;width:100%;margin:8px 0 23px;padding:12px;border:1px solid;border-radius:8px;background:white}
+@media(max-width:950px){
+.art{width:24%;top:33%}.hero p{max-width:450px;font-size:18px}
+.board{width:94%}.bar{padding:12px}.tabs button{padding:9px;font-size:14px}.canvas{padding:48px 3%}article{padding:15px}.title{font-size:16px}article.done:after{top:-10px;right:-5px}}
+@media(max-width:730px){
+nav{display:none}.brand{font-size:23px}.dark{font-size:13px;padding:0 12px;height:39px}
+header{padding:17px 5%}.hero{padding:34px 0 50px}
+.art{width:33%;position:relative;transform:none;display:inline-block;margin:0 3% 15px}
+h1{font-size:14.5vw}.hero p{width:89%;margin:23px auto;font-size:17px}
+.actions{gap:10px}.actions .btn{white-space:nowrap;gap:6px;font-size:clamp(12px,3.55vw,15px);padding:0 10px;height:46px}
+.bar{flex-wrap:wrap;justify-content:center;gap:10px}.tabs{gap:0;justify-content:center}.tabs button{font-size:13px}
+.canvas{flex-direction:column;padding:30px 6%}article{width:100%;max-width:380px}article p{margin-top:7px}.line{width:0;height:35px;border:none;border-left:2px dashed}.line:before,.line:after{left:-6px}.line:after{top:auto;bottom:-6px}section{margin:70px auto}}
+</style>
+<svg width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg"><defs>
+<g id="plane" stroke="#191914" stroke-linejoin="round" stroke-width="2.8" fill="#ffda43"><path d="M2 14 38 3 25 36 17 24 11 31 12 20Z"/><path d="M11 31 17 24 38 3 12 20Z" fill="#191914"/></g>
+<g id="eyes" fill="#191914" stroke="none"><ellipse rx="6" ry="15"/><ellipse cx="25" rx="6" ry="15"/><path d="M-9 19Q12 48 36 16Q17 35 -9 19"/></g>
+<g id="spark" fill="#191914" stroke="none"><path d="M0 -21 Q2 -2 14 0 Q2 3 0 21 Q-2 2 -14 0Q-2 -2 0 -21"/></g>
+<g id="shoe" fill="#fffdf5" stroke-width="3"><path d="M-15 -8Q0 -4 16 -9 L22 5 C54 -9 68 23 49 29 L-15 29Q-23 27 -15 -8Z"/><path d="M-16 20Q42 26 56 18M-14 3L17 2M29 4L34 11M36 3L41 10" fill="none"/></g>
+<g id="hand" fill="#fffdf6" stroke-width="3"><path d="M-14 -9Q-19 -15 -11 -19Q-20 -39 -9 -41Q-5 -54 6 -47Q19 -50 20 -36Q32 -29 18 -15Q23 -5 11 -7Z"/><path d="M-11 -19L18 -15M-9 -41L-8 -35M6 -47L7 -38M20 -36Q1 -42 4 -29L13 -26" fill="none"/></g>
+<path id="arrow" d="M4 14 14 4M4 4H14V14" fill="none" stroke="currentColor" stroke-width="2"/>
+</defs></svg>
+<header><a class="brand" href="#"><svg width="39" height="39"><use href="#plane"/></svg>Flowpilot</a>
+<nav><a href="#how">How it works</a><a href="#templates">Templates</a><a href="#faq">FAQ</a></nav>
+<button class="btn dark" onclick="build()">Get started <svg width="18" height="18"><use href="#arrow"/></svg></button></header>
+<main><div class="hero">
+<svg class="art" viewBox="0 0 350 360" fill="none" stroke="#191914" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" aria-hidden="true">
+<path d="M-5 333Q75 346 93 284C112 221 30 242 68 279Q97 305 157 226" stroke-dasharray="7 9" stroke-width="2"/>
+<use href="#spark" transform="translate(78 103)"/><use href="#spark" transform="translate(57 128) scale(.5)"/><use href="#spark" transform="translate(291 277) scale(.65)"/>
+<path d="M101 172L62 181M83 189L41 203M250 77L253 58M265 80L277 61M280 89L296 81"/>
+<path stroke-width="11" d="M200 205Q185 270 146 283M162 194Q146 237 107 216"/>
+<use href="#shoe" transform="translate(145 282) rotate(34) scale(.84)"/>
+<use href="#shoe" transform="translate(111 217) rotate(100) scale(.74)"/>
+<path fill="#ffda43" d="M81 161L302 106 244 246 180 206 138 235 146 187Z"/>
+<path fill="#eaa726" d="M146 187L302 106 180 206 138 235Z"/>
+<path fill="#191914" d="M180 206L138 235 166 198Z"/>
+<path d="M166 198L302 106"/>
+<use href="#eyes" transform="translate(229 178) rotate(17) scale(.88)"/>
+<path d="M173 166Q147 94 105 145" stroke-width="10"/>
+<use href="#hand" transform="translate(110 136) rotate(-127) scale(.81)"/>
+<path d="M259 219Q310 240 302 194" stroke-width="10"/>
+<use href="#hand" transform="translate(302 204) rotate(11) scale(.85)"/>
+</svg>
+<svg class="art right" viewBox="0 0 350 360" fill="none" stroke="#191914" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" aria-hidden="true">
+<use href="#spark" transform="translate(78 64) scale(.9)"/><use href="#spark" transform="translate(273 239) scale(.65)"/>
+<path d="M351 45Q261 24 265 76C268 124 337 74 283 67Q247 63 206 103" stroke-dasharray="7 9" stroke-width="2"/>
+<ellipse cx="153" cy="307" rx="97" ry="5" fill="#191914" stroke="none"/>
+<path d="M107 202Q45 221 94 270M160 214Q178 277 226 256" stroke-width="12"/>
+<use href="#shoe" transform="translate(94 266) rotate(-13) scale(-.97 .97)"/>
+<use href="#shoe" transform="translate(223 256) rotate(-63) scale(.94)"/>
+<g transform="rotate(10 155 150)">
+<path d="M79 205V96Q79 84 89 84H136L150 99H222Q234 99 234 110V211Z" fill="#ffbd2d"/>
+<path d="M100 153 94 64H195V161Z" fill="white" transform="rotate(-17 145 120)"/>
+<path d="M119 150 112 57H194L217 78V154Z" fill="white"/>
+<path d="M194 57V78H217M130 80H172M131 92H197M132 104H184"/>
+<path d="M78 220Q68 220 66 210L50 132Q48 120 59 120H213Q224 120 225 130L239 209Q241 220 229 220Z" fill="#ffda43"/>
+<use href="#eyes" transform="translate(99 161) rotate(-9)"/>
+</g>
+<path d="M49 162Q12 166 35 128M188 179Q222 138 255 172" stroke-width="11"/>
+<use href="#hand" transform="translate(30 135) rotate(20) scale(.88)"/>
+<use href="#hand" transform="translate(249 164) rotate(136) scale(.87)"/>
+<path d="M275 135L312 131M290 146H326M266 269L303 271"/>
+</svg>
+<h1>Work flows.<br>You <mark>focus.<svg viewBox="0 0 340 30"><path fill="#ffda43" d="M2 15Q146 -8 331 8L337 18Q155 11 19 30Z"/></svg></mark></h1>
+<p>Flowpilot’s AI agents take care of busywork across Slack, Notion, and Gmail so your team can stay in flow.</p>
+<div class="actions"><button class="btn gold" onclick="build()">Build your agent <svg width="18" height="18"><use href="#arrow"/></svg></button><button class="btn" onclick="play()"><span>▶</span> See it in action</button></div>
+</div>
+<div class="board" id="templates">
+<div class="bar"><div class="tabs"></div><button class="btn dark" id="run" onclick="play()">▶ &nbsp;Run demo</button></div>
+<div class="canvas"></div><div id="log" aria-live="polite"></div></div>
+<section id="how"><h2>How it works</h2>
+<div class="step"><b>1</b> Pick a trigger<p>Start with a message in Slack, a new page in Notion, or an email in Gmail.</p></div>
+<div class="step"><b>2</b> Give your agent a job<p>Ask it to pull out deadlines, summarize a conversation, or turn a bug report into steps to reproduce it.</p></div>
+<div class="step"><b>3</b> Choose where the work goes<p>Preview the result as a task, a channel update, or an email draft.</p></div>
+<button class="btn gold" onclick="build()">Build your agent ↗</button></section>
+<section id="faq"><h2>FAQ</h2>
+<details><summary>Can I try an agent without signing in?</summary><p>Yes. Choose a template and run the demo to see sample input and output.</p></details>
+<details><summary>Will it send a real email or message?</summary><p>This interactive preview uses sample data. It never connects to your accounts or sends messages.</p></details>
+<details><summary>Where are my agents saved?</summary><p>Your latest custom agent is saved in this browser when local storage is available.</p></details>
+</section></main>
+<footer><strong>Flowpilot</strong><a href="#">Back to top ↑</a></footer>
+<dialog id="builder"><button id="close" aria-label="Close" onclick="builder.close()">×</button><h2>Build your agent</h2><p>Customize a template to try with sample data.</p>
+<form><label>Agent name<input required maxlength="30" pattern=".*\S.*" placeholder="My assistant"></label><label>Workflow<select></select></label><button class="btn gold">Create & run demo ↗</button></form></dialog>
+<script>
+const $=q=>document.querySelector(q),builder=$('dialog')
+const icons={
+Slack:'<g stroke-width="6" stroke-linecap="round"><path stroke="#36c5f0" d="M3 12H12M12 3V4"/><path stroke="#2eb67d" d="M20 3V12M29 12H28"/><path stroke="#ecb22e" d="M29 20H20M20 29V28"/><path stroke="#e01e5a" d="M12 29V20M3 20H4"/></g>',
+Notion:'<path d="M2 3 24 1 30 6V29L7 31 2 25Z"/><path fill="white" d="M4 4 24 3 28 6 8 7ZM8 9 28 8V27L8 29Z"/><text x="10" y="26" font-family="Georgia" font-size="21" font-weight="bold">N</text>',
+Gmail:'<path fill="#4285f4" d="M0 6H6V28H0Z"/><path fill="#34a853" d="M26 6H32V28H26Z"/><path fill="#ea4335" d="M0 6Q1 2 5 5L16 13 27 5Q31 2 32 6V12L16 21 0 12Z"/>',
+'AI agent':'<use href="#plane" transform="scale(.8)"/>'}
+const tasks=[
+['Task capture','Slack','New message in #project','Identify action items','Notion','Create a task','“Sam, can you review the brief by Friday?”','Review the brief · Sam · Friday'],
+['Meeting recap','Notion','Meeting notes added','Summarize decisions','Gmail','Draft a recap','“Launch Monday. Mia owns QA. No pricing changes.”','Monday launch confirmed. Mia handles QA. Pricing stays the same.'],
+['Bug triage','Gmail','New support email','Classify the issue','Slack','Alert #engineering','“Exporting a large CSV crashes my dashboard.”','High priority · Dashboard crashes on large CSV exports.']]
+let active=0, timer, custom
+function draw(i){
+clearInterval(timer);active=i;$('#run').disabled=false
+const [name,a,b,c,d,e]=tasks[i]
+$('.tabs').replaceChildren(...tasks.map(([label],j)=>{
+let btn=document.createElement('button');btn.textContent=label;btn.className=i===j?'active':'';btn.onclick=()=>draw(j);return btn}))
+$('.canvas').innerHTML=[[a,b],['AI agent',c],[d,e]].map(([app,job])=>'<article><div class="title"><svg width="29" height="29" viewBox="0 0 32 32">'+icons[app]+'</svg>'+app+'</div><p>'+job+'</p></article>').join('<div class="line"></div>')
+$('#log').textContent=(custom?.i===i?custom.name:name)+' · Ready to run with sample data'
+}
+function play(){
+draw(active);$('#templates').scrollIntoView({block:'center'})
+const t=tasks[active],cards=document.querySelectorAll('article')
+$('#run').disabled=true
+let n=0
+function next(){
+if(n) cards[n-1].className='done'
+if(n<3)cards[n].className='on'
+$('#log').textContent=[t[1]+' · '+t[6],t[3]+'…',t[4]+' · '+t[5]+'…','✓ '+t[4]+' preview · '+t[7]][n++]
+if(n===4){clearInterval(timer);$('#run').disabled=false}}
+next();timer=setInterval(next,1450)}
+$('select').innerHTML=tasks.map(t=>'<option>'+t[0]+'</option>').join('')
+function build(){$('select').selectedIndex=active;$('input').value=custom?.name||'';builder.showModal()}
+$('form').onsubmit=e=>{e.preventDefault();custom={name:$('input').value.trim(),i:$('select').selectedIndex};try{localStorage.flowpilot=JSON.stringify(custom)}catch{}builder.close();active=custom.i;play()}
+try{custom=JSON.parse(localStorage.flowpilot)}catch{}
+draw(custom?.i||0)
+</script></html>

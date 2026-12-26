@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en" data-volume="quiet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clipnest • Clipboard history for Mac and Windows</title>
+<style>
+:root{--ink:#172538;--paper:#fcfbf7;--blue:#245bd7;--muted:#49596b;--edge:max(6vw,(100vw - 1540px)/2);--ease:cubic-bezier(.16,1,.3,1);--h:clamp(54px,6.1vw,105px);--body:clamp(18px,1.42vw,23px);--small:15px;--unit:8px;--pill:100px;--r:16px;--curve:36px;--s:8px;scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 "Segoe UI",sans-serif}
+button,a{font:inherit;color:inherit;cursor:pointer;background:none;border:0;text-decoration:none;transition:background .22s,color .22s; padding:0}
+:focus-visible{outline:3px solid #e57120;outline-offset:2px}
+nav,.brand,footer,.bar,.title,.cta,.clip,.buy{display:flex;align-items:center}
+nav,footer{margin:0 var(--edge);gap:36px;padding:26px 0;font-weight:600}
+.brand{font-size:29px;font-weight:750;letter-spacing:-1.6px;gap:7px;margin-right:auto}
+.bird{width:48px;height:44px}
+nav a:hover,footer a:hover{color:var(--blue)}
+.buy{background:var(--ink);color:white;padding:11px 22px;border-radius:var(--pill);font-weight:600;justify-content:center}
+.buy:hover{background:#364d69}
+.hero{display:grid;grid-template-columns:46% 54%;padding:clamp(52px,5.6vw,104px) 0 0 var(--edge);overflow:hidden}
+.intro{padding:clamp(32px,3.8vw,72px) 22px clamp(76px,8vw,144px) 0;animation:enter .72s var(--ease)}
+h1,h2{font:normal var(--h)/1 Georgia,serif;letter-spacing:-.06em;margin:0}
+em{color:var(--blue);position:relative}
+em svg{position:absolute;width:100%;height:13%;bottom:-6%;left:0}
+p{font-size:var(--body);line-height:1.55;color:var(--muted);max-width:38ch;margin:30px 0 34px;text-wrap:pretty}
+.cta{gap:16px;flex-wrap:wrap}
+.cta .buy,dialog .buy{background:var(--blue);font-size:18px;padding:16px 27px;box-shadow:inset 0 1px 2px #ffffff65,0 2px 0 #15429e,0 5px 12px #19449123;gap:18px}
+.cta .buy:hover,dialog .buy:hover{background:#174ab8}
+small{display:block;color:var(--muted);font-size:var(--small);margin-top:19px}
+@keyframes enter{from{opacity:0;transform:translateY(15px)}}
+.desk{position:relative;min-height:570px;isolation:isolate;border-radius:var(--curve) 0 0;border:12px solid #101217;border-width:12px 0 0 12px;margin:4px 0 0 4px;box-shadow:0 0 0 2px #797d81,0 0 0 4px #bfc2c6,-12px 16px 48px #293e681c;overflow:hidden;background:#98d2ff;animation:enter .9s .09s var(--ease) backwards;--popup:min(51%,390px);--right:14%}
+.wall{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.bar{height:36px;background:#d1e9ff91;justify-content:flex-end;gap:16px;padding-right:5%;font-weight:600;font-size:14px}
+.bar .bird{height:32px;width:40px;padding:3px;background:#ffffff75;border-radius:var(--s);filter:brightness(.21)}
+.panel,.note{background:#fffffff5;border-radius:var(--r);box-shadow:0 15px 38px #12396633,0 2px 6px #11355b22,inset 0 0 0 1px white;backdrop-filter:blur(14px);position:absolute}
+.panel{right:var(--right);width:var(--popup);top:48px;padding:10px}
+.panel:before{content:"";position:absolute;top:-9px;right:26%;border:10px solid transparent;border-top:0;border-bottom-color:white}
+.title{font-size:18px;font-weight:650;gap:8px;margin:2px 8px 10px}
+.title .bird{width:32px;height:32px}
+.title span{font-size:13px;font-weight:500;margin-left:auto;color:var(--muted)}
+.clip{position:relative;text-align:left;width:100%;gap:12px;padding:0 10px;height:54px;font-weight:500}
+.clip svg{flex:none;width:23px;height:23px;stroke:var(--blue);stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.clip time{margin-left:auto;font-size:13px;color:var(--muted)}
+.rows{position:relative;isolation:isolate}
+.rows:before{content:"";position:absolute;width:100%;height:54px;background:#dfebff;border-radius:var(--s);transform:translateY(var(--pos,100%));transition:transform .35s var(--ease)}
+.hint{text-align:center;border-top:1px solid #dfe4eb;color:#345071;font-size:14px;padding:10px 0 2px;margin-top:8px}
+.note{top:370px;left:8%;width:min(82%,386px);padding:16px 24px 24px;background:#fffef9}
+.chrome{display:flex;gap:7px;align-items:center;color:#596270;font-size:13px;font-weight:600;margin-bottom:12px}
+.chrome i{background:#fc695e;width:12px;height:12px;border-radius:50%;box-shadow:19px 0 #febd41,38px 0 #46c850;margin-right:54px}
+.note strong{font-size:22px;letter-spacing:-.7px}
+#paste{color:#154ba9;min-height:25px}
+#paste:after{content:"";border-right:2px solid #2672de;margin-left:2px}
+.undo{position:absolute;right:10px;top:6px;color:var(--blue);font-size:14px;font-weight:600;padding:10px;transition:opacity .2s}
+.undo:disabled{opacity:0;pointer-events:none}
+.info{background:white;display:grid;grid-template-columns:49% auto;padding:clamp(64px,7vw,120px) var(--edge);gap:30px}
+h2{font-size:clamp(42px,4.2vw,72px);line-height:1.07;letter-spacing:-.046em}
+.info p,dialog p{font-size:18px;margin:8px 0 30px;max-width:52ch}
+h3{margin:0;font-size:21px;letter-spacing:-.6px}
+footer{padding-block:46px}
+dialog{background:var(--paper);color:inherit;border:0;border-radius:var(--curve);padding:38px;max-width:min(440px,93%);transition:opacity .25s,transform .35s var(--ease),display .35s allow-discrete,overlay .35s allow-discrete}
+dialog::backdrop{background:#10233f80}
+dialog h2{font-size:40px;margin:14px 0}
+dialog:not([open]){transform:scale(.94);opacity:0;pointer-events:none}
+@starting-style{dialog[open]{transform:scale(.94);opacity:0}}
+@media(max-width:1150px){.desk{--popup:315px;--right:6%}.bar{padding-right:3%}.intro p{max-width:34ch}.clip{font-size:15px}}
+@media(max-width:900px){
+nav,footer{gap:20px;padding:18px 0}
+.hero{display:block;padding-top:30px}
+.intro{padding:0 var(--edge) 46px 0;text-align:center}
+.intro p{margin:22px auto 24px;max-width:39ch}
+h1{font-size:clamp(47px,11vw,76px)}
+.cta{justify-content:center}
+.desk{min-height:542px;margin-left:4%;--right:10%}
+.note{top:358px}
+.info{display:block}.info h2{margin-bottom:38px}
+footer a{display:none}
+}
+@media(max-width:580px){
+:root{--edge:5vw;--small:14px}
+nav a{display:none}
+.brand{font-size:24px}.bird{width:39px}
+nav .buy{padding:10px 16px;font-size:14px}
+.desk{margin-left:3px;--right:5%;--popup:min(91%,320px);min-height:455px;border-width:8px 0 0 8px}
+.clip,.rows:before{height:44px}
+.clip{font-size:14px;gap:8px;padding-inline:6px}
+.panel{top:40px;padding:6px}
+.title{margin-bottom:4px;font-size:16px}
+.bar{gap:11px;font-size:12px;height:30px}
+.bar .bird{height:28px}
+.note{top:288px;left:4%;width:91%;padding:12px 16px 16px;font-size:15px}
+.chrome{margin-bottom:6px}
+.note strong{font-size:20px}
+.hint{font-size:13px;padding:7px 0 3px;margin-top:4px}
+.intro{padding-bottom:36px}
+.intro p{font-size:17px}
+.cta .buy{font-size:17px;padding:13px 22px}
+small{margin-top:15px}
+footer{flex-direction:column}footer .brand{margin:auto}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="bird" viewBox="0 0 64 58">
+<path fill="#285fe1" d="M4 28l14 3C27 26 19 6 40 6c15 0 21 18 15 33C49 54 18 58 4 28"/>
+<path fill="#fffdf3" d="M24 50c2-20 23-26 31-13-3 12-18 17-31 13"/>
+<path fill="#163fa6" d="M2 19q9 7 28 7c17 3-10 34-28-7"/>
+<path fill="#f3a528" d="M52 22l12 5-12 5"/>
+<circle cx="44" cy="21" r="3.3" fill="#121d35"/><circle cx="45" cy="20" r="1" fill="white"/>
+</symbol></svg>
+<nav><div class="brand"><svg class="bird"><use href="#bird"/></svg>Clipnest</div><a href="#demo">Try it</a><a href="#questions">Questions</a><button class="buy">Buy for $9</button></nav>
+<main>
+<section class="hero">
+<div class="intro">
+<h1>Paste the one<br><em>before last.<svg viewBox="0 0 400 20" preserveAspectRatio="none"><path fill="#78a8ff" d="M2 15Q174 -8 390 9Q409 14 378 14Q192 6 4 20Z"/></svg></em></h1>
+<p>Clipnest keeps your clipboard history in the menu bar, so you can paste something you copied earlier on Mac or Windows.</p>
+<div class="cta"><button class="buy">Get Clipnest for $9 <svg width="20" height="20" viewBox="0 0 20 20"><path d="M1 10h17m-7-7 7 7-7 7" fill="none" stroke="white" stroke-width="2"/></svg></button></div>
+<small>Pay once. Works offline. No account needed.</small>
+</div>
+<div class="desk" id="demo" data-subject>
+<svg class="wall" viewBox="0 0 800 630" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#6baef6"/><stop offset=".58" stop-color="#ffeac4"/></linearGradient>
+<filter id="grain"><feTurbulence baseFrequency=".67" numOctaves="3"/></filter>
+<path id="pine" d="M0 0l-9 37 4-2-14 40 9-5-14 34h48L10 70l8 5-13-41 5 4Z"/>
+</defs>
+<rect width="800" height="630" fill="url(#sky)"/>
+<circle fill="#fff5c3" cx="157" cy="210" r="66"/>
+<path fill="#fffdf1" d="M0 185q38-19 45 4 42-9 50 21l80 8H0M0 238h252q-47-10-66-7-18-20-62-4L0 232M800 146q-62-15-64 48-27-12-52 27l-77 9h193"/>
+<path fill="none" stroke="#264465" stroke-width="3" stroke-linecap="round" d="M160 111q12 1 17 10 5-14 20-16m-77 31q9-2 14 6 3-9 14-11m74-47q8 0 11 6 5-10 14-9"/>
+<path fill="#6a9ec6" d="M0 284l65 10 114-27 90 14 141-36 390 66v319H0"/>
+<path fill="#3e79a1" d="M0 312Q118 342 345 290T800 358V630H0"/>
+<path fill="#89b988" d="M0 349Q275 292 495 403T800 396V630H0"/>
+<path fill="#3c8580" d="M800 283Q616 300 516 401T0 434V630H800"/>
+<g fill="#205968" id="forest"><path d="M0 535C267 535 533 535 800 375V630H0Z"/></g>
+<path fill="#16455a" d="M0 427Q400 644 800 423V630H0"/>
+<path fill="#102e47" d="M0 607Q617 548 800 475V630H0"/>
+<rect width="800" height="630" filter="url(#grain)" opacity=".15"/>
+</svg>
+<div class="bar" aria-hidden="true"><svg class="bird"><use href="#bird"/></svg><svg width="62" height="20"><path d="M1 7Q10 -1 19 7M4 10Q10 5 16 10M7 13Q10 10 13 13M10 15v2M60 8v4" stroke="currentColor" fill="none" stroke-width="2"/><rect x="34" y="4" width="23" height="12" rx="3" stroke="currentColor" fill="none"/><rect x="36" y="6" width="16" height="8" rx="1" fill="currentColor"/></svg>Fri 4:18 PM</div>
+<div class="panel">
+<div class="title"><svg class="bird"><use href="#bird"/></svg>Clipnest<span>Recent clips</span></div>
+<div class="rows">
+<button class="clip"><svg viewBox="0 0 24 24"><path d="M4 8V5h16v3M12 5v15m-4 0h8"/></svg><span>I’ll bring the peaches!</span><time>1m</time></button>
+<button class="clip"><svg viewBox="0 0 24 24"><path d="M12 22S4 14 4 10a8 8 0 1116 0c0 4-8 12-8 12Z"/><circle cx="12" cy="10" r="3"/></svg><span>Juniper Park, west gate</span><time>3m</time></button>
+<button class="clip"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg><span>Saturday at 12:30</span><time>8m</time></button>
+</div>
+<div class="hint">Try it! Pick a sample clip to paste.</div>
+</div>
+<div class="note"><div class="chrome"><i></i>Notes</div><button class="undo" disabled>Clear</button><strong>Picnic plans</strong><br>Hey Lou, here’s the plan!<div id="paste" aria-live="polite"></div></div>
+</div></section>
+<section class="info" id="questions"><h2>What happens<br>when I copy?</h2>
+<div><h3>Can I still paste as usual?</h3><p>Yes. Paste normally for your latest copy. For an older one, open Clipnest in your menu bar and pick the clip you want.</p>
+<h3>Where do my clips go?</h3><p>They stay on your computer. Clipnest works offline, even if you’re halfway through a train tunnel.</p>
+<h3>Is there a subscription?</h3><p>You pay $9 once. There’s no monthly bill or account to set up.</p></div></section>
+</main>
+<footer><div class="brand"><svg class="bird"><use href="#bird"/></svg>Clipnest</div><a href="#demo">Back to the demo ↑</a><button class="buy">Get Clipnest for $9</button></footer>
+<dialog aria-labelledby="order"><svg class="bird"><use href="#bird"/></svg><h2 id="order">Clipnest for $9</h2><p>One-time purchase for Mac or Windows.</p><p>This is a preview. Checkout and downloads aren’t connected yet.</p><button class="buy" id="close">Got it</button></dialog>
+<script>
+const $=q=>document.querySelector(q),dialog=$('dialog')
+document.querySelectorAll('.buy').forEach(b=>b.onclick=()=>dialog.open?dialog.close():dialog.showModal())
+const paste=$('#paste'),clear=$('.undo'),rows=$('.rows')
+function show(value){
+ paste.textContent=value;paste.scrollIntoView({block:'nearest'})
+ clear.disabled=!value
+ if(!matchMedia('(prefers-reduced-motion:reduce)').matches)paste.animate([{opacity:.2,transform:'translateY(4px)'},{opacity:1}],220)
+}
+let selected=1
+function highlight(i){rows.style.setProperty('--pos',i*100+'%')}
+document.querySelectorAll('.clip').forEach((b,i)=>{
+ b.onmouseenter=b.onfocus=()=>highlight(i)
+ b.onclick=()=>{highlight(selected=i);show(b.querySelector('span').textContent)}
+})
+rows.onmouseleave=()=>highlight(selected)
+clear.onclick=()=>{show('');rows.children[selected].focus()}
+for(let i=0;i<115;i++){
+ let x=i*7,s=.2+Math.sin(i*17)**6*1.1,y=538-160*(x/800)**3
+ $('#forest').insertAdjacentHTML('beforeend','<use href="#pine" transform="translate('+x+' '+(y-s*94)+') scale('+s+')"/>')
+}
+</script>
+</html>
